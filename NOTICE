@@ -1,0 +1,7 @@
+Airkt samples
+Copyright 2026 AirKt
+
+This repository includes Jetcaster, a sample app from android/compose-samples
+(https://github.com/android/compose-samples), Copyright The Android Open Source
+Project, licensed under the Apache License, Version 2.0. Files taken from it have
+been modified to run screens over the air with Airkt.
