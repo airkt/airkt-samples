@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+
+captures
+
+/local.properties
+
+# IDE
+.idea/
+gradle.xml
+*.iml
+
+# General
+.DS_Store
+.externalNativeBuild/
+.kotlin/
+
+# Signing
+/keystore.properties
+*.jks
+*.keystore

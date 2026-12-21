@@ -2,11 +2,11 @@
 
 Sample Android apps that update screens over the air with [Airkt](https://github.com/airkt/airkt). Each sample lives in its own folder and builds on its own.
 
-**Status:** early and private. No samples are in this repository yet.
+**Status:** early and private.
 
 ## Samples
 
-- **Jetcaster** (planned, first): the podcast app from [android/compose-samples](https://github.com/android/compose-samples), with Discover and Podcast details running over the air. This is the sample published on Google Play.
+- **AirCast** (`aircast/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), branded and adapted for [AirKt](https://github.com/airkt/airkt).
 
 ## Related repositories
 
@@ -15,4 +15,4 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 
 ## Licence
 
-Every sample in this repository is under the [Apache License 2.0](LICENSE). Jetcaster is based on code from android/compose-samples; see [NOTICE](NOTICE).
+Every sample in this repository is under the [Apache License 2.0](LICENSE). AirCast is based on Jetcaster from android/compose-samples; see [NOTICE](NOTICE).
