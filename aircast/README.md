@@ -2,6 +2,12 @@
 
 AirCast (`dev.airkt.app.aircast`) is an Android podcast app built with Jetpack Compose and Material 3, derived from Google's [Jetcaster](https://github.com/android/compose-samples) sample and branded for [AirKt](https://github.com/airkt/airkt).
 
+## Screenshots
+
+| Home | Podcast Details | Player | Speed & Skip Silence | Search |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="./assets/home.png" width="180" alt="Home screen" /> | <img src="./assets/podcast-details.png" width="180" alt="Podcast details screen" /> | <img src="./assets/player.png" width="180" alt="Player screen" /> | <img src="./assets/speed-silence.png" width="180" alt="Speed and skip silence sheet" /> | <img src="./assets/search.png" width="180" alt="Search screen" /> |
+
 ## Features
 
 - **Real audio playback** via Media3 ExoPlayer and `PlaybackService` (`MediaSessionService`) with background playback and media notification controls
