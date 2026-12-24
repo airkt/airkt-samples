@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -188,16 +190,26 @@ private fun NavigationItem(
             contentDescription = null,
             tint = contentColor
         )
-        Text(
-            text = stringResource(id = destination.textResourceId),
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MidrowTheme.typography.navigation
-        )
+        val density = LocalDensity.current
+        CompositionLocalProvider(
+            LocalDensity provides Density(
+                density = density.density,
+                fontScale = density.fontScale.coerceAtMost(MaxLabelFontScale)
+            )
+        ) {
+            Text(
+                text = stringResource(id = destination.textResourceId),
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MidrowTheme.typography.navigation
+            )
+        }
     }
 }
 
+/** The largest at which "Settings" and "Wishlist" still fit their fixed width. */
+private const val MaxLabelFontScale = 1.3f
 private val MinHeightWithMark = 480.dp
 
 /** Leaves the keyboard out, so it covers the bar instead of lifting it. */

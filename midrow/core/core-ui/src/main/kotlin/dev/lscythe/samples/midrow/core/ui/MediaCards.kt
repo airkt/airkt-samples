@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
@@ -74,7 +75,7 @@ fun MidrowPosterCard(item: MediaItem, onClick: () -> Unit, modifier: Modifier = 
         artwork = item.poster(ArtworkSize.SmallPoster),
         onClick = onClick
     ) {
-        SingleLine(text = item.title, style = MidrowTheme.typography.posterTitle)
+        CardText(text = item.title, style = MidrowTheme.typography.posterTitle)
         RatingAnd(rating = item.rating, detail = item.genreText())
     }
 }
@@ -106,7 +107,7 @@ fun MidrowPosterCell(
         artwork = posterPath?.let { Artwork(it, ArtworkSize.GridPoster) },
         onClick = onClick
     ) {
-        SingleLine(text = title, style = MidrowTheme.typography.label)
+        CardText(text = title, style = MidrowTheme.typography.label)
         RatingAnd(rating = rating, detail = detail)
     }
 }
@@ -178,7 +179,7 @@ fun MidrowRankedRow(
         ) {
             Text(
                 text = item.title,
-                maxLines = 2,
+                maxLines = maxLines(atNormalSize = 2),
                 overflow = TextOverflow.Ellipsis,
                 style = MidrowTheme.typography.listTitle
             )
@@ -214,7 +215,7 @@ fun MidrowUpcomingCard(item: MediaItem, onClick: () -> Unit, modifier: Modifier 
         ) {
             item.date?.let { DateBlock(date = it) }
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                SingleLine(text = item.title, style = MidrowTheme.typography.cardTitle)
+                CardText(text = item.title, style = MidrowTheme.typography.cardTitle)
                 QuietLine(text = item.genreText())
             }
         }
@@ -264,7 +265,7 @@ fun MidrowWideCard(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mo
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SingleLine(
+            CardText(
                 modifier = Modifier.weight(1f),
                 text = item.title,
                 style = MidrowTheme.typography.posterTitle
@@ -294,7 +295,7 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
         ) {
             Text(
                 text = item.title,
-                maxLines = 2,
+                maxLines = maxLines(atNormalSize = 2),
                 overflow = TextOverflow.Ellipsis,
                 style = MidrowTheme.typography.rowTitle
             )
@@ -303,7 +304,7 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 MidrowStarRating(rating = item.rating)
-                SingleLine(
+                CardText(
                     text = item.yearAndGenres(),
                     style = MidrowTheme.typography.smallMedium.copy(color = MidrowTheme.colors.quietText)
                 )
@@ -322,15 +323,19 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
 }
 
 @Composable
-internal fun SingleLine(text: String, style: TextStyle, modifier: Modifier = Modifier) {
+private fun CardText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     Text(
         modifier = modifier,
         text = text,
-        maxLines = 1,
+        maxLines = maxLines(atNormalSize = 1),
         overflow = TextOverflow.Ellipsis,
         style = style
     )
 }
+
+@Composable
+private fun maxLines(atNormalSize: Int) =
+    if (LocalDensity.current.fontScale > LargeFontScale) atNormalSize * 2 else atNormalSize
 
 @Composable
 private fun QuietLine(text: String) {
@@ -356,6 +361,7 @@ private fun MediaItem.poster(size: ArtworkSize) = posterPath?.let { Artwork(it, 
 @Composable
 internal fun posterCardWidth() = if (currentWindowWidth() == WindowWidth.Compact) 132.dp else 160.dp
 
+private const val LargeFontScale = 1.3f
 internal val UpcomingCardWidth = 300.dp
 internal val UpcomingCardHeight = 372.dp
 private val UpcomingArtHeight = 280.dp

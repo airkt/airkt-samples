@@ -113,7 +113,7 @@ private fun Title(
             modifier = Modifier.semantics { heading() },
             text = stringResource(id = titleResourceId),
             style = style,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
     }
