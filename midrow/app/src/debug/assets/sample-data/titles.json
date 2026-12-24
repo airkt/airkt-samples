@@ -2,7 +2,7 @@
   "lists": {
     "movie/upcoming": [7, 8, 9],
     "movie/top_rated": [1, 2, 3, 4, 6, 5],
-    "movie/popular": [4, 5, 6, 3, 1, 2, 9],
+    "movie/popular": [4, 5, 6, 2, 3, 1, 9, 7],
     "movie/now_playing": [5, 2, 4, 1, 6],
     "discover/movie": [3, 1, 6, 2, 5, 4, 8, 9],
     "trending/movie/day": [2, 5, 4, 7, 1, 6, 3],
@@ -108,17 +108,6 @@
       "poster_path": "/the-cold-ferry.webp"
     },
     {
-      "id": 4,
-      "title": "Last Bus to Lembah",
-      "overview": "The driver of the last night service counts eleven passengers aboard, and twelve getting off.",
-      "release_date": "2025-10-24",
-      "runtime": 97,
-      "vote_average": 7.6,
-      "genres": [{ "id": 53, "name": "Thriller" }],
-      "poster_path": "/last-bus-to-lembah.webp",
-      "backdrop_path": "/last-bus-to-lembah-wide.webp"
-    },
-    {
       "id": 5,
       "title": "Low Orbit Laundry",
       "overview": "Two sisters run the only laundromat on a mining moon, and the only one with a secret in the dryer.",
@@ -130,11 +119,22 @@
       "backdrop_path": "/low-orbit-laundry-wide.webp"
     },
     {
+      "id": 4,
+      "title": "Last Bus to Lembah",
+      "overview": "The driver of the last night service counts eleven passengers aboard, and twelve getting off.",
+      "release_date": "2025-10-24",
+      "runtime": 97,
+      "vote_average": 7.6,
+      "genres": [{ "id": 53, "name": "Thriller" }],
+      "poster_path": "/last-bus-to-lembah.webp",
+      "backdrop_path": "/last-bus-to-lembah-wide.webp"
+    },
+    {
       "id": 6,
       "title": "Salt Harbor Nights",
       "overview": "The last keeper of a lighthouse gets a new neighbour on the day it is due to be switched off.",
       "release_date": "2022-09-30",
-      "runtime": 109,
+      "runtime": 106,
       "vote_average": 7.5,
       "genres": [{ "id": 18, "name": "Drama" }, { "id": 10749, "name": "Romance" }],
       "poster_path": "/salt-harbor-nights.webp"
@@ -144,7 +144,7 @@
       "title": "Nine Lanterns",
       "overview": "Every lantern in the valley holds a promise. A boy sets out to return the one that was never kept.",
       "release_date": "2027-01-16",
-      "runtime": 96,
+      "runtime": 109,
       "vote_average": 0.0,
       "vote_count": 0,
       "status": "Post Production",
@@ -157,7 +157,7 @@
       "title": "Goat Season",
       "overview": "A city accountant inherits forty goats, one barn and a neighbour who wants all of them back.",
       "release_date": "2027-01-23",
-      "runtime": 94,
+      "runtime": 92,
       "vote_average": 0.0,
       "vote_count": 0,
       "status": "Post Production",
