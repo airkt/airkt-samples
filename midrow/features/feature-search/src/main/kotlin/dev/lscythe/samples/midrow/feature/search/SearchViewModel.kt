@@ -29,15 +29,12 @@ import dev.lscythe.samples.midrow.core.domain.usecase.GetTvShowsUseCase
 import dev.lscythe.samples.midrow.core.domain.usecase.SearchMoviesUseCase
 import dev.lscythe.samples.midrow.core.domain.usecase.SearchTvShowsUseCase
 import dev.lscythe.samples.midrow.core.model.MediaType
-import dev.lscythe.samples.midrow.core.model.Movie
-import dev.lscythe.samples.midrow.core.model.TvShow
 import dev.lscythe.samples.midrow.core.ui.common.EventHandler
 import dev.lscythe.samples.midrow.core.ui.mapper.asMediaTypeModel
 import dev.lscythe.samples.midrow.core.ui.mapper.asMovie
 import dev.lscythe.samples.midrow.core.ui.mapper.asTvShow
 import dev.lscythe.samples.midrow.core.ui.mapper.pagingMap
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,10 +55,7 @@ class SearchViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     private var searchJob: Job? = null
-
-    init {
-        loadContent()
-    }
+    private var contentJobs = loadContent()
 
     override fun onEvent(event: SearchEvent) = when (event) {
         is SearchEvent.ChangeQuery -> onQueryChange(event.value)
@@ -109,23 +103,16 @@ class SearchViewModel @Inject constructor(
         )
     }
 
-    private fun loadContent() {
-        val movieMediaTypes = listOf(
-            MediaType.Movie.Discover,
-            MediaType.Movie.Trending
-        )
-        movieMediaTypes.forEach(::loadMovies)
-
-        val tvShowMediaTypes = listOf(
-            MediaType.TvShow.Discover,
-            MediaType.TvShow.Trending
-        )
-        tvShowMediaTypes.forEach(::loadTvShows)
-    }
+    private fun loadContent() = listOf(
+        loadMovies(MediaType.Movie.Discover),
+        loadMovies(MediaType.Movie.Trending),
+        loadTvShows(MediaType.TvShow.Discover),
+        loadTvShows(MediaType.TvShow.Trending)
+    )
 
     private fun onRefresh() {
-        viewModelScope.coroutineContext.cancelChildren()
-        loadContent()
+        contentJobs.forEach(Job::cancel)
+        contentJobs = loadContent()
     }
 
     private fun onRetry() {
@@ -153,10 +140,6 @@ class SearchViewModel @Inject constructor(
                         movies = it.movies + (mediaType to movies.map(MovieModel::asMovie)),
                         loadStates = it.loadStates + (mediaType to false)
                     )
-                }
-
-                if (movies.isEmpty()) {
-                    onRefresh()
                 }
             }
             onFailure { error -> handleFailure(error = error, mediaType = mediaType) }
@@ -191,8 +174,6 @@ class SearchViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 error = error,
-                isOfflineModeAvailable = it.movies.values.all(List<Movie>::isNotEmpty) ||
-                    it.tvShows.values.all(List<TvShow>::isNotEmpty),
                 loadStates = it.loadStates + (mediaType to false)
             )
         }

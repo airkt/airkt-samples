@@ -18,17 +18,18 @@
 package dev.lscythe.samples.midrow.core.designsystem.component
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
 @OptIn(ExperimentalMaterialApi::class)
@@ -37,26 +38,30 @@ fun MidrowSwipeRefresh(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = MidrowTheme.colors.primarySoft,
-    contentColor: Color = MidrowTheme.colors.primaryBlue,
-    indicatorPadding: PaddingValues = PaddingValues(0.dp),
-    indicatorAlignment: Alignment = Alignment.TopCenter,
-    scale: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val state = rememberPullRefreshState(refreshing = isRefreshing, onRefresh = onRefresh)
+    var isPulled by remember { mutableStateOf(false) }
+    LaunchedEffect(isRefreshing) {
+        if (!isRefreshing) isPulled = false
+    }
+    val isSpinning = isPulled && isRefreshing
+    val state = rememberPullRefreshState(
+        refreshing = isSpinning,
+        onRefresh = {
+            isPulled = true
+            onRefresh()
+        }
+    )
     Box(modifier = modifier.pullRefresh(state = state)) {
         content()
 
         PullRefreshIndicator(
-            modifier = Modifier
-                .padding(indicatorPadding)
-                .align(indicatorAlignment),
-            refreshing = isRefreshing,
+            modifier = Modifier.align(Alignment.TopCenter),
+            refreshing = isSpinning,
             state = state,
-            backgroundColor = backgroundColor,
-            contentColor = contentColor,
-            scale = scale
+            backgroundColor = MidrowTheme.colors.surface,
+            contentColor = MidrowTheme.colors.accent,
+            scale = true
         )
     }
 }

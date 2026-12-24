@@ -38,17 +38,7 @@ data class MidrowColors(
     val error: Color,
     val status: Color,
     val onStatus: Color
-) {
-    val primaryDark get() = ground
-    val primarySoft get() = surface
-    val primaryBlue get() = accent
-    val secondaryGreen get() = accent
-    val secondaryOrange get() = star
-    val secondaryRed get() = error
-    val white get() = text
-    val whiteGrey get() = quietText
-    val grey get() = quietText
-}
+)
 
 internal val DarkMidrowColors = MidrowColors(
     ground = Color(0xFF0E211C),

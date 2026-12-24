@@ -16,13 +16,20 @@
 
 package dev.lscythe.samples.midrow.core.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -31,6 +38,7 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -48,6 +56,14 @@ fun MidrowRatingSeats(
     seatHeight: Dp = 24.dp
 ) {
     val label = ratingLabel(rating)
+    val isPreview = LocalInspectionMode.current
+    var isLit by rememberSaveable { mutableStateOf(isPreview) }
+    LaunchedEffect(Unit) { isLit = true }
+    val lit = animateFloatAsState(
+        targetValue = if (isLit) 1f else 0f,
+        animationSpec = tween(durationMillis = 700, delayMillis = 150),
+        label = "seats"
+    )
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -58,8 +74,13 @@ fun MidrowRatingSeats(
             color = MidrowTheme.colors.accent,
             style = numberStyle
         )
-        Seats(fills = seatFills(rating), height = seatHeight)
+        Seats(fills = { seatFills(rating * lit.value) }, height = seatHeight)
     }
+}
+
+@Composable
+fun MidrowRatingSeatsSkeleton() {
+    Seats(fills = { seatFills(NotRated) }, height = 30.dp)
 }
 
 @Composable
@@ -77,18 +98,18 @@ internal fun seatFills(rating: Double): List<Float> =
     List(SeatCount) { index -> (rating - index).coerceIn(0.0, 1.0).toFloat() }
 
 @Composable
-private fun Seats(fills: List<Float>, height: Dp) {
+private fun Seats(fills: () -> List<Float>, height: Dp) {
     val lit = MidrowTheme.colors.accent
     val unlit = MidrowTheme.colors.raised
     Canvas(
         modifier = Modifier
-            .height(height)
+            .heightIn(max = height)
             .aspectRatio(RowWidth / SeatHeight, matchHeightConstraintsFirst = true)
     ) {
         val unit = size.height / SeatHeight
         val mirror = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f
         scale(scaleX = mirror, scaleY = 1f) {
-            fills.forEachIndexed { index, fill ->
+            fills().forEachIndexed { index, fill ->
                 val left = index * SeatPitch * unit
                 val seat = seatPath(left = left, unit = unit)
                 drawPath(path = seat, color = unlit)

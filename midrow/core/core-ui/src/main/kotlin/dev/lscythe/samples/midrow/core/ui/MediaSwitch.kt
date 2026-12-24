@@ -17,32 +17,35 @@
 
 package dev.lscythe.samples.midrow.core.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
-import kotlinx.coroutines.launch
 
 @Composable
 fun MidrowMediaSwitch(
@@ -50,6 +53,13 @@ fun MidrowMediaSwitch(
     onSelect: (MediaTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val position = animateFloatAsState(
+        targetValue = selected.ordinal.toFloat(),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "switch"
+    )
+    val thumbColor = MidrowTheme.colors.accent
+    val thumbShape = MidrowTheme.shapes.control
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -58,8 +68,20 @@ fun MidrowMediaSwitch(
                 shape = MidrowTheme.shapes.segmentedSwitch
             )
             .padding(4.dp)
+            .drawBehind {
+                val gap = SegmentGap.toPx()
+                val thumb = Size((size.width - gap) / 2, size.height)
+                val fromStart = position.value * (thumb.width + gap)
+                val isRtl = layoutDirection == LayoutDirection.Rtl
+                translate(left = if (isRtl) size.width - thumb.width - fromStart else fromStart) {
+                    drawOutline(
+                        outline = thumbShape.createOutline(thumb, layoutDirection, this),
+                        color = thumbColor
+                    )
+                }
+            }
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(SegmentGap)
     ) {
         MediaTab.entries.forEach { tab ->
             Segment(
@@ -79,47 +101,23 @@ private fun Segment(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val color by animateColorAsState(
+        targetValue = if (selected) MidrowTheme.colors.onAccent else MidrowTheme.colors.quietText,
+        label = "segment"
+    )
     Box(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(MidrowTheme.shapes.control)
-            .background(if (selected) MidrowTheme.colors.accent else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = stringResource(id = tab.titleResourceId),
-            color = if (selected) MidrowTheme.colors.onAccent else MidrowTheme.colors.quietText,
+            color = color,
             style = MidrowTheme.typography.label
         )
     }
 }
 
-@Composable
-fun MediaTabPager(
-    moviesTabContent: @Composable () -> Unit,
-    tvShowsTabContent: @Composable () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val coroutineScope = rememberCoroutineScope()
-    val pagerState = rememberPagerState(pageCount = MediaTab.entries::size)
-
-    Column(modifier = modifier.fillMaxSize()) {
-        MidrowMediaSwitch(
-            modifier = Modifier.padding(horizontal = 20.dp),
-            selected = MediaTab.entries[pagerState.currentPage],
-            onSelect = { tab ->
-                coroutineScope.launch { pagerState.animateScrollToPage(tab.ordinal) }
-            }
-        )
-        HorizontalPager(
-            modifier = Modifier.fillMaxSize(),
-            state = pagerState
-        ) { page ->
-            when (MediaTab.entries[page]) {
-                MediaTab.Movies -> moviesTabContent()
-                MediaTab.TvShows -> tvShowsTabContent()
-            }
-        }
-    }
-}
+private val SegmentGap = 4.dp

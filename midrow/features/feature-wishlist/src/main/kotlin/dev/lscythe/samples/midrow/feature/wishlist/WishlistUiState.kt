@@ -23,8 +23,10 @@ import dev.lscythe.samples.midrow.core.model.TvShowDetails
 data class WishlistUiState(
     val movies: List<MovieDetails> = emptyList(),
     val tvShows: List<TvShowDetails> = emptyList(),
-    val isMoviesLoading: Boolean = false,
-    val isTvShowsLoading: Boolean = false,
-    val error: Throwable? = null,
-    val isOfflineModeAvailable: Boolean = false
+    val isMoviesLoading: Boolean = true,
+    val isTvShowsLoading: Boolean = true,
+    val error: Throwable? = null
 )
+
+internal val WishlistUiState.hasContent: Boolean
+    get() = movies.isNotEmpty() || tvShows.isNotEmpty()

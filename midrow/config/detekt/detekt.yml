@@ -7,6 +7,8 @@ complexity:
   LongParameterList:
     functionThreshold: 10
     ignoreDefaultParameters: true
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: [ 'Composable' ]
 
 naming:
   FunctionNaming:
@@ -17,6 +19,7 @@ naming:
 style:
   MagicNumber:
     ignorePropertyDeclaration: true
+    ignoreAnnotated: [ 'Composable' ]
   UnnecessaryAbstractClass:
     ignoreAnnotated: [ 'Database', 'Module' ]
   UnusedPrivateMember:

@@ -26,9 +26,15 @@ import dev.lscythe.samples.midrow.core.model.MediaType.Common.TopRated
 import dev.lscythe.samples.midrow.core.model.MediaType.Common.Trending
 import dev.lscythe.samples.midrow.core.model.MediaType.Common.Upcoming
 import dev.lscythe.samples.midrow.core.ui.R
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 
 @StringRes
-internal fun MediaType.Common.asTitleResourceId() = mediaTypesTitleResources.getValue(this)
+internal fun MediaType.Common.asTitleResourceId(tab: MediaTab) =
+    if (this == NowPlaying && tab == MediaTab.TvShows) {
+        R.string.on_the_air
+    } else {
+        mediaTypesTitleResources.getValue(this)
+    }
 
 private val mediaTypesTitleResources = mapOf(
     Upcoming to R.string.upcoming_movies,

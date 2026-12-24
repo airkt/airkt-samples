@@ -62,6 +62,7 @@ class ListViewModel @Inject constructor(
 
         return ListUiState(
             mediaType = mediaType,
+            initialTab = ListDestination.initialTab(savedStateHandle),
             movies = movies,
             tvShows = tvShows
         )

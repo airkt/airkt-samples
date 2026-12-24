@@ -71,19 +71,6 @@ class MidrowTypography {
     val caption = figtree(13.sp, 1.3.em)
     val captionTitle = figtree(13.sp, 1.3.em, FontWeight.SemiBold)
     val navigation = figtree(12.sp, 1.3.em, FontWeight.SemiBold)
-
-    val regular = Scale(FontWeight.Normal)
-    val medium = Scale(FontWeight.Medium)
-    val semiBold = Scale(FontWeight.SemiBold)
-
-    @Immutable
-    class Scale(weight: FontWeight) {
-        val h3 = figtree(18.sp, 1.22.em, weight)
-        val h4 = figtree(16.sp, 1.22.em, weight)
-        val h5 = figtree(14.sp, 1.22.em, weight)
-        val h6 = figtree(12.sp, 1.22.em, weight)
-        val h7 = figtree(10.sp, 1.22.em, weight)
-    }
 }
 
 private fun gabarito(

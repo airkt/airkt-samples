@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.maximillianleonov:cinemax",
+  "name": "Cinemax",
+  "description": "Copyright 2022 Afig Aliyev",
+  "website": "https://github.com/AfigAliyev/Cinemax",
+  "developers": [{ "name": "Afig Aliyev" }],
+  "licenses": ["Apache-2.0"]
+}

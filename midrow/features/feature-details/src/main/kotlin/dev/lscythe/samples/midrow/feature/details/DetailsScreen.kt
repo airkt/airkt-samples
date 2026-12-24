@@ -17,30 +17,56 @@
 
 package dev.lscythe.samples.midrow.feature.details
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.lscythe.samples.midrow.core.designsystem.component.LocalSnackbarHostState
+import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSnackbarHost
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSwipeRefresh
-import dev.lscythe.samples.midrow.core.designsystem.component.MidrowTopAppBar
+import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 import dev.lscythe.samples.midrow.core.model.MediaType
-import dev.lscythe.samples.midrow.core.model.UserMessage
+import dev.lscythe.samples.midrow.core.ui.Artwork
+import dev.lscythe.samples.midrow.core.ui.ArtworkSize
 import dev.lscythe.samples.midrow.core.ui.MidrowBackButton
-import dev.lscythe.samples.midrow.core.ui.MidrowCenteredError
+import dev.lscythe.samples.midrow.core.ui.MidrowContentOrError
 import dev.lscythe.samples.midrow.core.ui.SnackbarUserMessageHandler
-import dev.lscythe.samples.midrow.core.ui.mapper.asUserMessage
-import dev.lscythe.samples.midrow.feature.details.components.MovieDetailsItem
-import dev.lscythe.samples.midrow.feature.details.components.MovieDetailsItemPlaceholder
-import dev.lscythe.samples.midrow.feature.details.components.TvShowDetailsItem
-import dev.lscythe.samples.midrow.feature.details.components.TvShowDetailsItemPlaceholder
+import dev.lscythe.samples.midrow.core.ui.WindowWidth
+import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.core.ui.wideArtwork
+import dev.lscythe.samples.midrow.feature.details.components.ArtworkSkeleton
+import dev.lscythe.samples.midrow.feature.details.components.TitleArtwork
+import dev.lscythe.samples.midrow.feature.details.components.TitleContent
+import dev.lscythe.samples.midrow.feature.details.components.TitleContentSkeleton
+import dev.lscythe.samples.midrow.feature.details.components.WishlistButton
 
 @Composable
 internal fun DetailsRoute(
@@ -51,132 +77,223 @@ internal fun DetailsRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    DetailsScreen(
-        uiState = uiState,
-        onShowMessage = onShowMessage,
-        onRefresh = { viewModel.onEvent(DetailsEvent.Refresh) },
-        onBackButtonClick = onBackButtonClick,
-        onWishlistMovieClick = { viewModel.onEvent(DetailsEvent.WishlistMovie) },
-        onWishlistTvShowClick = { viewModel.onEvent(DetailsEvent.WishlistTvShow) },
-        onRetry = { viewModel.onEvent(DetailsEvent.Retry) },
-        onOfflineModeClick = { viewModel.onEvent(DetailsEvent.ClearError) },
-        onUserMessageDismiss = { viewModel.onEvent(DetailsEvent.ClearUserMessage) },
-        modifier = modifier
-    )
-}
-
-@Composable
-private fun DetailsScreen(
-    uiState: DetailsUiState,
-    onShowMessage: (String) -> Unit,
-    onRefresh: () -> Unit,
-    onBackButtonClick: () -> Unit,
-    onWishlistMovieClick: () -> Unit,
-    onWishlistTvShowClick: () -> Unit,
-    onRetry: () -> Unit,
-    onOfflineModeClick: () -> Unit,
-    onUserMessageDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
     SnackbarUserMessageHandler(
         userMessage = uiState.userMessage,
         onShowMessage = onShowMessage,
-        onDismiss = onUserMessageDismiss
+        onDismiss = { viewModel.onEvent(DetailsEvent.ClearUserMessage) }
     )
-    MidrowSwipeRefresh(
+    DetailsScreen(
         modifier = modifier,
-        isRefreshing = uiState.isLoading,
-        onRefresh = onRefresh,
-        indicatorPadding = WindowInsets.safeDrawing.asPaddingValues()
-    ) {
-        if (uiState.error != null) {
-            ErrorContent(
-                errorMessage = uiState.error.asUserMessage(),
-                isOfflineModeAvailable = uiState.isOfflineModeAvailable,
-                onBackButtonClick = onBackButtonClick,
-                onRetry = onRetry,
-                onOfflineModeClick = onOfflineModeClick
-            )
-        } else {
-            DetailsContent(
-                uiState = uiState,
-                onBackButtonClick = onBackButtonClick,
-                onWishlistMovieClick = onWishlistMovieClick,
-                onWishlistTvShowClick = onWishlistTvShowClick
+        title = uiState.title,
+        isLoading = uiState.isLoading,
+        error = uiState.error,
+        onRefresh = { viewModel.onEvent(DetailsEvent.Refresh) },
+        onRetry = { viewModel.onEvent(DetailsEvent.Retry) },
+        onOfflineModeClick = { viewModel.onEvent(DetailsEvent.ClearError) },
+        onBackButtonClick = onBackButtonClick,
+        onWishlistClick = {
+            viewModel.onEvent(
+                when (uiState.mediaType) {
+                    is MediaType.Details.Movie -> DetailsEvent.WishlistMovie
+                    is MediaType.Details.TvShow -> DetailsEvent.WishlistTvShow
+                }
             )
         }
-    }
+    )
 }
 
+@Suppress("LongParameterList")
 @Composable
-private fun DetailsContent(
-    uiState: DetailsUiState,
-    onBackButtonClick: () -> Unit,
-    onWishlistMovieClick: () -> Unit,
-    onWishlistTvShowClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(modifier = modifier) {
-        when (uiState.mediaType) {
-            is MediaType.Details.Movie -> {
-                if (uiState.movie == null) {
-                    MovieDetailsItemPlaceholder(
-                        onBackButtonClick = onBackButtonClick,
-                        onWishlistButtonClick = onWishlistMovieClick
-                    )
-                } else {
-                    MovieDetailsItem(
-                        movieDetails = uiState.movie,
-                        onBackButtonClick = onBackButtonClick,
-                        onWishlistButtonClick = onWishlistMovieClick
-                    )
-                }
-            }
-
-            is MediaType.Details.TvShow -> {
-                if (uiState.tvShow == null) {
-                    TvShowDetailsItemPlaceholder(
-                        onBackButtonClick = onBackButtonClick,
-                        onWishlistButtonClick = onWishlistMovieClick
-                    )
-                } else {
-                    TvShowDetailsItem(
-                        tvShowDetails = uiState.tvShow,
-                        onBackButtonClick = onBackButtonClick,
-                        onWishlistButtonClick = onWishlistTvShowClick
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ErrorContent(
-    errorMessage: UserMessage,
-    isOfflineModeAvailable: Boolean,
-    onBackButtonClick: () -> Unit,
+private fun DetailsScreen(
+    title: TitleDetails?,
+    isLoading: Boolean,
+    error: Throwable?,
+    onRefresh: () -> Unit,
     onRetry: () -> Unit,
     onOfflineModeClick: () -> Unit,
+    onBackButtonClick: () -> Unit,
+    onWishlistClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            MidrowTopAppBar(
-                title = {},
-                navigationIcon = { MidrowBackButton(onClick = onBackButtonClick) }
+    val windowWidth = currentWindowWidth()
+    val hasBottomButton = windowWidth == WindowWidth.Compact && title != null && error == null
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MidrowTheme.colors.ground)
+    ) {
+        Box(modifier = Modifier.weight(1f)) {
+            MidrowContentOrError(
+                error = error,
+                onRetry = onRetry,
+                onOfflineModeClick = onOfflineModeClick.takeIf { title != null }
+            ) {
+                MidrowSwipeRefresh(isRefreshing = isLoading, onRefresh = onRefresh) {
+                    Crossfade(targetState = title == null, label = "details") { isSkeleton ->
+                        if (isSkeleton || title == null) {
+                            DetailsLayout(
+                                windowWidth = windowWidth,
+                                artwork = { shape -> ArtworkSkeleton(shape = shape) },
+                                content = { TitleContentSkeleton() }
+                            )
+                        } else {
+                            DetailsLayout(
+                                windowWidth = windowWidth,
+                                artwork = { shape ->
+                                    TitleArtwork(
+                                        modifier = Modifier.fillMaxSize(),
+                                        artwork = title.artwork(windowWidth),
+                                        shape = shape
+                                    )
+                                }
+                            ) {
+                                TitleContent(
+                                    title = title,
+                                    windowWidth = windowWidth,
+                                    onWishlistClick = onWishlistClick
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            MidrowBackButton(
+                modifier = Modifier
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .padding(start = 20.dp, top = 8.dp),
+                onClick = onBackButtonClick,
+                containerColor = MidrowTheme.colors.ground
+            )
+            MidrowSnackbarHost(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .then(
+                        if (hasBottomButton) {
+                            Modifier
+                        } else {
+                            Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
+                        }
+                    ),
+                snackbarHostState = LocalSnackbarHostState.current
             )
         }
-    ) { innerPadding ->
-        MidrowCenteredError(
-            modifier = Modifier
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding),
-            errorMessage = errorMessage,
-            onRetry = onRetry,
-            shouldShowOfflineMode = isOfflineModeAvailable,
-            onOfflineModeClick = onOfflineModeClick
+        AnimatedVisibility(
+            visible = hasBottomButton,
+            enter = expandVertically(),
+            exit = shrinkVertically()
+        ) {
+            WishlistButton(
+                modifier = Modifier
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(
+                            WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+                        )
+                    )
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .fillMaxWidth(),
+                isWishlisted = title?.isWishlisted == true,
+                onClick = onWishlistClick
+            )
+        }
+    }
+}
+
+private fun TitleDetails.artwork(windowWidth: WindowWidth): Artwork? {
+    val poster = posterPath?.let { Artwork(it, ArtworkSize.TallPoster) }
+    val wide = wideArtwork(backdropPath, posterPath, ArtworkSize.LargeWide)
+    return if (windowWidth == WindowWidth.Expanded) poster ?: wide else wide
+}
+
+@Composable
+private fun DetailsLayout(
+    windowWidth: WindowWidth,
+    artwork: @Composable (Shape) -> Unit,
+    content: @Composable () -> Unit
+) {
+    when (windowWidth) {
+        WindowWidth.Expanded -> SideBySideLayout(artwork = artwork, content = content)
+
+        WindowWidth.Medium -> SheetLayout(
+            artworkHeight = 500,
+            overlap = 52,
+            sheetPadding = 32,
+            artwork = artwork,
+            content = content
+        )
+
+        WindowWidth.Compact -> SheetLayout(
+            artworkHeight = 430,
+            overlap = 48,
+            sheetPadding = 28,
+            artwork = artwork,
+            content = content
         )
     }
 }
+
+@Composable
+private fun SheetLayout(
+    artworkHeight: Int,
+    overlap: Int,
+    sheetPadding: Int,
+    artwork: @Composable (Shape) -> Unit,
+    content: @Composable () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        Box(modifier = Modifier.height(artworkHeight.dp)) { artwork(RectangleShape) }
+        Box(
+            modifier = Modifier
+                .padding(top = (artworkHeight - overlap).dp)
+                .fillMaxWidth()
+                .background(color = MidrowTheme.colors.ground, shape = MidrowTheme.shapes.sheet)
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                )
+                .padding(top = sheetPadding.dp, bottom = 28.dp)
+        ) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun SideBySideLayout(
+    artwork: @Composable (Shape) -> Unit,
+    content: @Composable () -> Unit
+) {
+    BoxWithConstraints {
+        val artworkWidth = minOf(MaxArtworkWidth, maxWidth * MaxArtworkFraction)
+        Row(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = Modifier
+                    .width(artworkWidth)
+                    .fillMaxHeight()
+            ) {
+                artwork(ArtworkSideShape)
+            }
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(
+                            WindowInsetsSides.Vertical + WindowInsetsSides.End
+                        )
+                    )
+                    .padding(start = 20.dp, top = 40.dp, bottom = 28.dp)
+            ) {
+                content()
+            }
+        }
+    }
+}
+
+private val MaxArtworkWidth = 480.dp
+private const val MaxArtworkFraction = 0.4f
+private val ArtworkSideShape = RoundedCornerShape(topEnd = 56.dp, bottomEnd = 12.dp)

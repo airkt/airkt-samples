@@ -17,6 +17,8 @@
 
 package dev.lscythe.samples.midrow.feature.details
 
+import dev.lscythe.samples.midrow.core.model.Credits
+import dev.lscythe.samples.midrow.core.model.Genre
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.model.MovieDetails
 import dev.lscythe.samples.midrow.core.model.TvShowDetails
@@ -28,6 +30,47 @@ data class DetailsUiState(
     val tvShow: TvShowDetails? = null,
     val isLoading: Boolean = false,
     val userMessage: UserMessage? = null,
-    val error: Throwable? = null,
-    val isOfflineModeAvailable: Boolean = false
+    val error: Throwable? = null
+)
+
+internal val DetailsUiState.title: TitleDetails?
+    get() = movie?.asTitleDetails() ?: tvShow?.asTitleDetails()
+
+internal data class TitleDetails(
+    val name: String,
+    val overview: String,
+    val year: Int?,
+    val runtime: Int,
+    val genres: List<Genre>,
+    val rating: Double,
+    val posterPath: String?,
+    val backdropPath: String?,
+    val credits: Credits,
+    val isWishlisted: Boolean
+)
+
+private fun MovieDetails.asTitleDetails() = TitleDetails(
+    name = title,
+    overview = overview,
+    year = releaseDate?.year,
+    runtime = runtime,
+    genres = genres,
+    rating = voteAverage,
+    posterPath = posterPath,
+    backdropPath = backdropPath,
+    credits = credits,
+    isWishlisted = isWishlisted
+)
+
+private fun TvShowDetails.asTitleDetails() = TitleDetails(
+    name = name,
+    overview = overview,
+    year = firstAirDate?.year,
+    runtime = episodeRunTime,
+    genres = genres,
+    rating = voteAverage,
+    posterPath = posterPath,
+    backdropPath = backdropPath,
+    credits = credits,
+    isWishlisted = isWishlisted
 )

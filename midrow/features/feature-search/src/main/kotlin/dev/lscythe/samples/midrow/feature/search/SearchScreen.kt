@@ -17,133 +17,268 @@
 
 package dev.lscythe.samples.midrow.feature.search
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
+import androidx.annotation.StringRes
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusManager
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIconButton
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSwipeRefresh
-import dev.lscythe.samples.midrow.core.designsystem.component.MidrowTextField
-import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.model.Movie
 import dev.lscythe.samples.midrow.core.model.TvShow
-import dev.lscythe.samples.midrow.core.ui.MediaTabPager
-import dev.lscythe.samples.midrow.core.ui.MidrowCenteredError
-import dev.lscythe.samples.midrow.core.ui.MoviesAndTvShowsContainer
-import dev.lscythe.samples.midrow.core.ui.MoviesContainer
+import dev.lscythe.samples.midrow.core.ui.MediaItem
+import dev.lscythe.samples.midrow.core.ui.MidrowContentOrError
+import dev.lscythe.samples.midrow.core.ui.MidrowMediaSides
+import dev.lscythe.samples.midrow.core.ui.MidrowMediaSwitch
+import dev.lscythe.samples.midrow.core.ui.MidrowMessageView
+import dev.lscythe.samples.midrow.core.ui.MidrowPagedList
+import dev.lscythe.samples.midrow.core.ui.MidrowPosterCard
+import dev.lscythe.samples.midrow.core.ui.MidrowPosterCell
+import dev.lscythe.samples.midrow.core.ui.MidrowPosterRailSkeleton
+import dev.lscythe.samples.midrow.core.ui.MidrowRail
+import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
+import dev.lscythe.samples.midrow.core.ui.MidrowSearchField
+import dev.lscythe.samples.midrow.core.ui.MidrowSection
+import dev.lscythe.samples.midrow.core.ui.MidrowSectionHeaderSkeleton
 import dev.lscythe.samples.midrow.core.ui.R
-import dev.lscythe.samples.midrow.core.ui.TvShowsContainer
-import dev.lscythe.samples.midrow.core.ui.mapper.asUserMessage
+import dev.lscythe.samples.midrow.core.ui.WindowWidth
+import dev.lscythe.samples.midrow.core.ui.asMediaItem
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
+import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
 
 @Composable
 internal fun SearchRoute(
-    onSeeAllClick: (MediaType.Common) -> Unit,
+    tab: MediaTab,
+    onTabSelect: (MediaTab) -> Unit,
+    onSeeAllClick: (MediaType.Common, MediaTab) -> Unit,
     onMovieClick: (Int) -> Unit,
     onTvShowClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SearchViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val searchMovies = uiState.searchMovies.collectAsLazyPagingItems()
-    val searchTvShows = uiState.searchTvShows.collectAsLazyPagingItems()
+    val foundMovies = uiState.searchMovies.collectAsLazyPagingItems()
+    val foundTvShows = uiState.searchTvShows.collectAsLazyPagingItems()
 
-    SearchScreen(
-        modifier = modifier,
-        uiState = uiState,
-        searchMovies = searchMovies,
-        searchTvShows = searchTvShows,
-        onRefresh = { viewModel.onEvent(SearchEvent.Refresh) },
-        onQueryChange = { viewModel.onEvent(SearchEvent.ChangeQuery(it)) },
-        onSeeAllClick = onSeeAllClick,
-        onMovieClick = onMovieClick,
-        onTvShowClick = onTvShowClick,
-        onRetry = { viewModel.onEvent(SearchEvent.Retry) },
-        onOfflineModeClick = { viewModel.onEvent(SearchEvent.ClearError) }
-    )
-}
-
-@Suppress("LongParameterList")
-@Composable
-private fun SearchScreen(
-    uiState: SearchUiState,
-    searchMovies: LazyPagingItems<Movie>,
-    searchTvShows: LazyPagingItems<TvShow>,
-    onRefresh: () -> Unit,
-    onQueryChange: (String) -> Unit,
-    onSeeAllClick: (MediaType.Common) -> Unit,
-    onMovieClick: (Int) -> Unit,
-    onTvShowClick: (Int) -> Unit,
-    onRetry: () -> Unit,
-    onOfflineModeClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
     Column(
         modifier = modifier
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .fillMaxSize()
     ) {
-        SearchTextField(
+        SearchHeader(
             query = uiState.query,
-            onQueryChange = onQueryChange
+            onQueryChange = { viewModel.onEvent(SearchEvent.ChangeQuery(it)) },
+            tab = tab,
+            onTabSelect = onTabSelect
         )
-        AnimatedContent(targetState = uiState.isSearching) { isSearching ->
+        Crossfade(
+            modifier = Modifier.weight(1f),
+            targetState = uiState.isSearching,
+            label = "search"
+        ) { isSearching ->
             if (isSearching) {
-                MediaTabPager(
-                    moviesTabContent = {
-                        MoviesContainer(movies = searchMovies, onClick = onMovieClick)
-                    },
-                    tvShowsTabContent = {
-                        TvShowsContainer(tvShows = searchTvShows, onClick = onTvShowClick)
-                    }
+                SearchResults(
+                    tab = tab,
+                    movies = foundMovies,
+                    tvShows = foundTvShows,
+                    onMovieClick = onMovieClick,
+                    onTvShowClick = onTvShowClick
                 )
             } else {
-                MidrowSwipeRefresh(
-                    isRefreshing = uiState.isLoading,
-                    onRefresh = onRefresh
-                ) {
-                    if (uiState.error != null) {
-                        MidrowCenteredError(
-                            errorMessage = uiState.error.asUserMessage(),
-                            onRetry = onRetry,
-                            shouldShowOfflineMode = uiState.isOfflineModeAvailable,
-                            onOfflineModeClick = onOfflineModeClick
-                        )
-                    } else {
-                        SuggestionsContent(
-                            movies = uiState.movies,
-                            tvShows = uiState.tvShows,
-                            onSeeAllClick = onSeeAllClick,
-                            onMovieClick = onMovieClick,
-                            onTvShowClick = onTvShowClick
-                        )
+                Suggestions(
+                    uiState = uiState,
+                    tab = tab,
+                    onRefresh = { viewModel.onEvent(SearchEvent.Refresh) },
+                    onRetry = { viewModel.onEvent(SearchEvent.Retry) },
+                    onOfflineModeClick = { viewModel.onEvent(SearchEvent.ClearError) },
+                    onSeeAllClick = onSeeAllClick,
+                    onMovieClick = onMovieClick,
+                    onTvShowClick = onTvShowClick
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchHeader(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    tab: MediaTab,
+    onTabSelect: (MediaTab) -> Unit
+) {
+    val windowWidth = currentWindowWidth()
+    val mediaSwitch: @Composable (Modifier) -> Unit = {
+        MidrowMediaSwitch(selected = tab, onSelect = onTabSelect, modifier = it)
+    }
+    Column(
+        modifier = Modifier.padding(top = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        MidrowScreenHeader(
+            titleResourceId = R.string.search,
+            mediaSwitch = mediaSwitch.takeIf { windowWidth == WindowWidth.Medium }
+        )
+        Row(
+            modifier = Modifier.padding(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            MidrowSearchField(
+                modifier = Modifier.weight(1f),
+                query = query,
+                onQueryChange = onQueryChange
+            )
+            if (windowWidth == WindowWidth.Expanded) {
+                mediaSwitch(Modifier.width(280.dp))
+            }
+        }
+        if (windowWidth == WindowWidth.Compact) {
+            mediaSwitch(Modifier.padding(horizontal = 20.dp))
+        }
+    }
+}
+
+@Composable
+private fun SearchResults(
+    tab: MediaTab,
+    movies: LazyPagingItems<Movie>,
+    tvShows: LazyPagingItems<TvShow>,
+    onMovieClick: (Int) -> Unit,
+    onTvShowClick: (Int) -> Unit
+) {
+    MidrowMediaSides(selected = tab) { side ->
+        when (side) {
+            MediaTab.Movies -> MidrowPagedList(
+                items = movies,
+                asMediaItem = Movie::asMediaItem,
+                onClick = onMovieClick
+            ) { NothingFound(R.string.no_movies_found, R.string.no_movies_found_hint) }
+
+            MediaTab.TvShows -> MidrowPagedList(
+                items = tvShows,
+                asMediaItem = TvShow::asMediaItem,
+                onClick = onTvShowClick
+            ) { NothingFound(R.string.no_tv_shows_found, R.string.no_tv_shows_found_hint) }
+        }
+    }
+}
+
+@Composable
+private fun NothingFound(@StringRes titleResourceId: Int, @StringRes hintResourceId: Int) {
+    MidrowMessageView(
+        modifier = Modifier.fillMaxSize(),
+        sceneResourceId = R.drawable.scene_search_none,
+        title = stringResource(id = titleResourceId),
+        body = stringResource(id = hintResourceId)
+    )
+}
+
+@Composable
+private fun Suggestions(
+    uiState: SearchUiState,
+    tab: MediaTab,
+    onRefresh: () -> Unit,
+    onRetry: () -> Unit,
+    onOfflineModeClick: () -> Unit,
+    onSeeAllClick: (MediaType.Common, MediaTab) -> Unit,
+    onMovieClick: (Int) -> Unit,
+    onTvShowClick: (Int) -> Unit
+) {
+    MidrowSwipeRefresh(isRefreshing = uiState.isLoading, onRefresh = onRefresh) {
+        MidrowContentOrError(
+            error = uiState.error,
+            onRetry = onRetry,
+            onOfflineModeClick = onOfflineModeClick.takeIf { uiState.hasContent }
+        ) {
+            MidrowMediaSides(selected = tab) { side ->
+                SuggestedSections(
+                    sections = when (side) {
+                        MediaTab.Movies -> uiState.movieSections()
+                        MediaTab.TvShows -> uiState.tvShowSections()
+                    },
+                    onSeeAllClick = { onSeeAllClick(it, side) },
+                    onClick = when (side) {
+                        MediaTab.Movies -> onMovieClick
+                        MediaTab.TvShows -> onTvShowClick
+                    }
+                )
+            }
+        }
+    }
+}
+
+private class SearchSection(
+    val mediaType: MediaType.Common,
+    @StringRes val titleResourceId: Int,
+    val items: List<MediaItem>,
+    val isLoading: Boolean
+)
+
+private fun discoverAndTrending(
+    discover: List<MediaItem>,
+    isDiscoverLoading: Boolean,
+    trending: List<MediaItem>,
+    isTrendingLoading: Boolean
+) = listOf(
+    SearchSection(MediaType.Common.Discover, R.string.discover, discover, isDiscoverLoading),
+    SearchSection(MediaType.Common.Trending, R.string.trending, trending, isTrendingLoading)
+)
+
+private fun SearchUiState.movieSections() = discoverAndTrending(
+    discover = movies[MediaType.Movie.Discover].orEmpty().map(Movie::asMediaItem),
+    isDiscoverLoading = loadStates[MediaType.Movie.Discover] != false,
+    trending = movies[MediaType.Movie.Trending].orEmpty().map(Movie::asMediaItem),
+    isTrendingLoading = loadStates[MediaType.Movie.Trending] != false
+)
+
+private fun SearchUiState.tvShowSections() = discoverAndTrending(
+    discover = tvShows[MediaType.TvShow.Discover].orEmpty().map(TvShow::asMediaItem),
+    isDiscoverLoading = loadStates[MediaType.TvShow.Discover] != false,
+    trending = tvShows[MediaType.TvShow.Trending].orEmpty().map(TvShow::asMediaItem),
+    isTrendingLoading = loadStates[MediaType.TvShow.Trending] != false
+)
+
+@Composable
+private fun SuggestedSections(
+    sections: List<SearchSection>,
+    onSeeAllClick: (MediaType.Common) -> Unit,
+    onClick: (Int) -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+        contentPadding = PaddingValues(top = 20.dp, bottom = 28.dp)
+    ) {
+        sections.forEach { section ->
+            item(key = section.mediaType.name) {
+                if (section.items.isNotEmpty()) {
+                    MidrowSection(
+                        titleResourceId = section.titleResourceId,
+                        onSeeAllClick = { onSeeAllClick(section.mediaType) }
+                    ) { SectionItems(section = section, onClick = onClick) }
+                } else if (section.isLoading) {
+                    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        MidrowSectionHeaderSkeleton()
+                        MidrowPosterRailSkeleton()
                     }
                 }
             }
@@ -152,80 +287,36 @@ private fun SearchScreen(
 }
 
 @Composable
-private fun SearchTextField(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    focusManager: FocusManager = LocalFocusManager.current
-) {
-    MidrowTextField(
-        modifier = modifier
-            .padding(
-                start = MidrowTheme.spacing.extraMedium,
-                top = MidrowTheme.spacing.small,
-                end = MidrowTheme.spacing.extraMedium,
-                bottom = MidrowTheme.spacing.extraMedium
-            )
-            .fillMaxWidth(),
-        value = query,
-        onValueChange = onQueryChange,
-        placeholderResourceId = R.string.search_placeholder,
-        iconResourceId = R.drawable.ic_search,
-        trailingIcon = {
-            AnimatedVisibility(
-                visible = query.isNotEmpty(),
-                enter = fadeIn() + scaleIn(),
-                exit = scaleOut() + fadeOut()
-            ) {
-                MidrowIconButton(
-                    iconResourceId = R.drawable.ic_clear,
-                    contentDescription = stringResource(id = R.string.clear),
-                    onClick = { onQueryChange("") },
-                    containerColor = Color.Transparent
-                )
-            }
-        },
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.Words,
-            imeAction = ImeAction.Search
-        ),
-        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() })
-    )
-}
-
-@Composable
-private fun SuggestionsContent(
-    movies: Map<MediaType.Movie, List<Movie>>,
-    tvShows: Map<MediaType.TvShow, List<TvShow>>,
-    onSeeAllClick: (MediaType.Common) -> Unit,
-    onMovieClick: (Int) -> Unit,
-    onTvShowClick: (Int) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(MidrowTheme.spacing.extraMedium),
-        contentPadding = PaddingValues(bottom = MidrowTheme.spacing.extraMedium)
-    ) {
-        item {
-            MoviesAndTvShowsContainer(
-                titleResourceId = R.string.discover,
-                onSeeAllClick = { onSeeAllClick(MediaType.Common.Discover) },
-                movies = movies[MediaType.Movie.Discover].orEmpty(),
-                tvShows = tvShows[MediaType.TvShow.Discover].orEmpty(),
-                onMovieClick = onMovieClick,
-                onTvShowClick = onTvShowClick
-            )
-        }
-        item {
-            MoviesAndTvShowsContainer(
-                titleResourceId = R.string.trending,
-                onSeeAllClick = { onSeeAllClick(MediaType.Common.Trending) },
-                movies = movies[MediaType.Movie.Trending].orEmpty(),
-                tvShows = tvShows[MediaType.TvShow.Trending].orEmpty(),
-                onMovieClick = onMovieClick,
-                onTvShowClick = onTvShowClick
-            )
+private fun SectionItems(section: SearchSection, onClick: (Int) -> Unit) {
+    val isGrid = section.mediaType == MediaType.Common.Trending &&
+        currentWindowWidth() == WindowWidth.Medium
+    if (isGrid) {
+        PosterGrid(items = section.items.take(2 * GridColumns), onClick = onClick)
+    } else {
+        MidrowRail(items = section.items) {
+            MidrowPosterCard(item = it, onClick = { onClick(it.id) })
         }
     }
 }
+
+@Composable
+private fun PosterGrid(items: List<MediaItem>, onClick: (Int) -> Unit) {
+    Column(
+        modifier = Modifier.padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        items.chunked(GridColumns).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                row.forEach {
+                    MidrowPosterCell(
+                        modifier = Modifier.weight(1f),
+                        item = it,
+                        onClick = { onClick(it.id) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+private const val GridColumns = 3

@@ -18,10 +18,13 @@
 package dev.lscythe.samples.midrow.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -38,8 +41,12 @@ import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.component.LocalSnackbarHostState
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSnackbarHost
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
+import dev.lscythe.samples.midrow.core.ui.WindowWidth
+import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.feature.details.navigation.DetailsDestination
 import dev.lscythe.samples.midrow.navigation.MidrowNavHost
 import dev.lscythe.samples.midrow.ui.component.MidrowBottomBar
+import dev.lscythe.samples.midrow.ui.component.MidrowSideRail
 
 @Suppress("ModifierMissing")
 @Composable
@@ -48,53 +55,78 @@ fun MidrowApp(appState: MidrowAppState = rememberMidrowAppState()) {
         CompositionLocalProvider(
             LocalSnackbarHostState provides appState.snackbarHostState
         ) {
+            val currentRoute = appState.currentRoute
+            val currentTab = appState.currentTopLevelDestination
+            val isCompact = currentWindowWidth() == WindowWidth.Compact
+            val isDetails = currentRoute == DetailsDestination.routeWithArguments
+            val hasBottomBar = isCompact && currentRoute == currentTab.route
+            val hasSideRail = !isCompact && !isDetails
+
             Scaffold(
+                containerColor = MidrowTheme.colors.ground,
+                contentColor = MidrowTheme.colors.text,
                 bottomBar = {
                     AnimatedVisibility(
-                        visible = appState.shouldShowBottomBar,
-                        enter = BottomBarEnterTransition,
-                        exit = BottomBarExitTransition
+                        visible = hasBottomBar,
+                        enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+                        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
                     ) {
                         MidrowBottomBar(
-                            destinations = appState.topLevelDestinations,
-                            currentDestination = appState.currentTopLevelDestination,
-                            onNavigateToDestination = appState::navigate
+                            currentDestination = currentTab,
+                            onDestinationClick = appState::navigate
                         )
                     }
                 },
                 snackbarHost = {
-                    MidrowSnackbarHost(
-                        modifier = Modifier.windowInsetsPadding(
-                            if (appState.shouldShowBottomBar) {
-                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
-                            } else {
-                                WindowInsets.safeDrawing
-                            }
-                        ),
-                        snackbarHostState = appState.snackbarHostState
-                    )
+                    // Details draws its own, above the wishlist button.
+                    if (!isDetails) {
+                        MidrowSnackbarHost(
+                            modifier = Modifier.windowInsetsPadding(
+                                if (hasBottomBar) {
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                                } else {
+                                    WindowInsets.safeDrawing
+                                }
+                            ),
+                            snackbarHostState = appState.snackbarHostState
+                        )
+                    }
                 },
-                contentWindowInsets = WindowInsets(
-                    left = 0.dp,
-                    top = 0.dp,
-                    right = 0.dp,
-                    bottom = 0.dp
-                )
+                contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
             ) { innerPadding ->
-                MidrowNavHost(
+                Row(
                     modifier = Modifier
                         .padding(paddingValues = innerPadding)
-                        .consumeWindowInsets(paddingValues = innerPadding),
-                    navController = appState.navController,
-                    startDestination = appState.startDestination,
-                    onNavigateToDestination = appState::navigate,
-                    onBackClick = appState::onBackClick,
-                    onShowMessage = { message -> appState.showMessage(message) }
-                )
+                        .consumeWindowInsets(paddingValues = innerPadding)
+                ) {
+                    AnimatedVisibility(
+                        visible = hasSideRail,
+                        enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End),
+                        exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut()
+                    ) {
+                        MidrowSideRail(
+                            currentDestination = currentTab,
+                            onDestinationClick = appState::navigate
+                        )
+                    }
+                    MidrowNavHost(
+                        modifier = Modifier
+                            .weight(1f)
+                            .consumeWindowInsets(
+                                if (hasSideRail) {
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
+                                } else {
+                                    WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
+                                }
+                            ),
+                        navController = appState.navController,
+                        onNavigate = appState::navigate,
+                        onNavigateToSearch = appState::navigateToSearch,
+                        onBackClick = { appState.onBackClick() },
+                        onShowMessage = appState::showMessage
+                    )
+                }
             }
         }
     }
 }
-
-private val BottomBarEnterTransition = fadeIn() + expandVertically(expandFrom = Alignment.Top)
-private val BottomBarExitTransition = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()

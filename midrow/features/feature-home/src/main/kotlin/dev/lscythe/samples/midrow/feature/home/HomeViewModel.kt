@@ -26,8 +26,6 @@ import dev.lscythe.samples.midrow.core.domain.model.TvShowModel
 import dev.lscythe.samples.midrow.core.domain.usecase.GetMoviesUseCase
 import dev.lscythe.samples.midrow.core.domain.usecase.GetTvShowsUseCase
 import dev.lscythe.samples.midrow.core.model.MediaType
-import dev.lscythe.samples.midrow.core.model.Movie
-import dev.lscythe.samples.midrow.core.model.TvShow
 import dev.lscythe.samples.midrow.core.ui.common.EventHandler
 import dev.lscythe.samples.midrow.core.ui.mapper.asMediaTypeModel
 import dev.lscythe.samples.midrow.core.ui.mapper.asMovie
@@ -136,11 +134,6 @@ class HomeViewModel @Inject constructor(
 
     private fun handleFailure(error: Throwable, mediaType: MediaType) =
         _uiState.update {
-            it.copy(
-                error = error,
-                isOfflineModeAvailable = it.movies.values.all(List<Movie>::isNotEmpty) &&
-                    it.tvShows.values.all(List<TvShow>::isNotEmpty),
-                loadStates = it.loadStates + (mediaType to false)
-            )
+            it.copy(error = error, loadStates = it.loadStates + (mediaType to false))
         }
 }

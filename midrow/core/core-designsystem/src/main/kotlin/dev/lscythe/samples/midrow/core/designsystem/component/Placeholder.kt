@@ -24,36 +24,13 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
-@Composable
-fun MidrowImagePlaceholder(
-    modifier: Modifier = Modifier,
-    color: Color = MidrowTheme.colors.primarySoft
-) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .midrowPlaceholder(color = color)
-    )
-}
-
-fun Modifier.midrowPlaceholder() = composed {
-    midrowPlaceholder(color = MidrowTheme.colors.primarySoft)
-}
-
-fun Modifier.midrowPlaceholder(
-    color: Color,
-    shape: Shape? = null
-) = composed {
+fun Modifier.midrowPlaceholder(color: Color, shape: Shape) = composed {
     // The pulse ends on its target when animations are turned off, so the target is full strength.
     val pulse = rememberInfiniteTransition(label = "placeholder").animateFloat(
         initialValue = FaintAlpha,
@@ -65,7 +42,7 @@ fun Modifier.midrowPlaceholder(
         label = "alpha"
     )
     graphicsLayer { alpha = pulse.value }
-        .background(color = color, shape = shape ?: MidrowTheme.shapes.medium)
+        .background(color = color, shape = shape)
 }
 
 private const val FaintAlpha = 0.55f

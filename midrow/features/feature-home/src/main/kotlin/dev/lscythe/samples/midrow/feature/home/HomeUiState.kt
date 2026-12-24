@@ -25,8 +25,11 @@ data class HomeUiState(
     val movies: Map<MediaType.Movie, List<Movie>> = emptyMap(),
     val tvShows: Map<MediaType.TvShow, List<TvShow>> = emptyMap(),
     val loadStates: Map<MediaType, Boolean> = emptyMap(),
-    val error: Throwable? = null,
-    val isOfflineModeAvailable: Boolean = false
+    val error: Throwable? = null
 )
 
 internal val HomeUiState.isLoading: Boolean get() = loadStates.values.any { it }
+
+internal val HomeUiState.hasContent: Boolean
+    get() = movies.values.any(List<Movie>::isNotEmpty) ||
+        tvShows.values.any(List<TvShow>::isNotEmpty)

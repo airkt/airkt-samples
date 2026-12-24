@@ -24,6 +24,7 @@ plugins {
 
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.dagger.hilt.android)
+    alias(libs.plugins.aboutlibraries.android)
 }
 
 android {
@@ -36,6 +37,10 @@ android {
     }
 
     buildFeatures.buildConfig = true
+}
+
+aboutLibraries {
+    collect.configPath = file("aboutlibraries")
 }
 
 dependencies {

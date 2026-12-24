@@ -23,18 +23,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
 @Composable
 fun MidrowSnackbarHost(
     snackbarHostState: SnackbarHostState,
-    modifier: Modifier = Modifier,
-    shape: Shape = MidrowTheme.shapes.small,
-    containerColor: Color = MidrowTheme.colors.primarySoft,
-    contentColor: Color = MidrowTheme.colors.whiteGrey,
-    actionColor: Color = MidrowTheme.colors.primaryBlue
+    modifier: Modifier = Modifier
 ) {
     SnackbarHost(
         hostState = snackbarHostState,
@@ -42,10 +36,9 @@ fun MidrowSnackbarHost(
     ) { snackbarData ->
         Snackbar(
             snackbarData = snackbarData,
-            shape = shape,
-            containerColor = containerColor,
-            contentColor = contentColor,
-            actionColor = actionColor
+            shape = MidrowTheme.shapes.art,
+            containerColor = MidrowTheme.colors.status,
+            contentColor = MidrowTheme.colors.onStatus
         )
     }
 }

@@ -22,6 +22,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -40,7 +41,7 @@ fun MidrowTheme(
         CompositionLocalProvider(
             LocalMidrowColors provides colors,
             LocalContentColor provides colors.text,
-            LocalIndication provides midrowRipple(color = colors.accent)
+            LocalIndication provides ripple(color = colors.accent)
         ) {
             ProvideTextStyle(value = MidrowTheme.typography.body, content = content)
         }
@@ -62,9 +63,4 @@ object MidrowTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalMidrowTypography.current
-
-    val spacing: MidrowSpacing
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalMidrowSpacing.current
 }

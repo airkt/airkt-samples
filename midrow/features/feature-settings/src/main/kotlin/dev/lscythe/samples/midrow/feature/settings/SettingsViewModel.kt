@@ -17,61 +17,20 @@
 
 package dev.lscythe.samples.midrow.feature.settings
 
-import android.content.Intent
-import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.lscythe.samples.midrow.core.domain.usecase.GetSettingsPrivacyPolicyUrlUseCase
 import dev.lscythe.samples.midrow.core.domain.usecase.GetSettingsRepoUrlUseCase
 import dev.lscythe.samples.midrow.core.domain.usecase.GetSettingsVersionUseCase
-import dev.lscythe.samples.midrow.core.ui.R
-import dev.lscythe.samples.midrow.core.ui.common.EventHandler
-import dev.lscythe.samples.midrow.feature.settings.model.Settings
-import dev.lscythe.samples.midrow.feature.settings.model.SettingsGroup
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val getSettingsRepoUrlUseCase: GetSettingsRepoUrlUseCase,
-    private val getSettingsPrivacyPolicyUrlUseCase: GetSettingsPrivacyPolicyUrlUseCase,
-    private val getSettingsVersionUseCase: GetSettingsVersionUseCase
-) : ViewModel(), EventHandler<SettingsEvent> {
-    private val _uiState = MutableStateFlow(getInitialUiState())
-    val uiState = _uiState.asStateFlow()
-
-    override fun onEvent(event: SettingsEvent) = Unit
-
-    private fun getInitialUiState(): SettingsUiState {
-        val repoUrl = getSettingsRepoUrlUseCase().toUri()
-        val privacyPolicyUrl = getSettingsPrivacyPolicyUrlUseCase().toUri()
-        val version = getSettingsVersionUseCase()
-
-        val aboutSettings = listOf(
-            Settings.IntentAction(
-                iconResourceId = R.drawable.ic_github,
-                titleResourceId = R.string.source_code_github,
-                intent = Intent(Intent.ACTION_VIEW, repoUrl)
-            ),
-            Settings.IntentAction(
-                iconResourceId = R.drawable.ic_shield,
-                titleResourceId = R.string.privacy_policy,
-                intent = Intent(Intent.ACTION_VIEW, privacyPolicyUrl)
-            ),
-            Settings.Info(
-                iconResourceId = R.drawable.ic_info,
-                titleResourceId = R.string.version,
-                value = version
-            )
-        )
-
-        val aboutSettingsGroup = SettingsGroup(
-            titleResourceId = R.string.about,
-            settings = aboutSettings
-        )
-
-        val settingsGroups = listOf(aboutSettingsGroup)
-        return SettingsUiState(settingsGroups = settingsGroups)
-    }
+    getSettingsRepoUrlUseCase: GetSettingsRepoUrlUseCase,
+    getSettingsPrivacyPolicyUrlUseCase: GetSettingsPrivacyPolicyUrlUseCase,
+    getSettingsVersionUseCase: GetSettingsVersionUseCase
+) : ViewModel() {
+    val repoUrl = getSettingsRepoUrlUseCase()
+    val privacyPolicyUrl = getSettingsPrivacyPolicyUrlUseCase()
+    val version = getSettingsVersionUseCase()
 }

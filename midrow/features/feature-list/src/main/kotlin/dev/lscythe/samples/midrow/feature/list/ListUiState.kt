@@ -21,10 +21,12 @@ import androidx.paging.PagingData
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.model.Movie
 import dev.lscythe.samples.midrow.core.model.TvShow
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import kotlinx.coroutines.flow.Flow
 
 data class ListUiState(
     val mediaType: MediaType.Common,
+    val initialTab: MediaTab,
     val movies: Flow<PagingData<Movie>>,
     val tvShows: Flow<PagingData<TvShow>>
 )

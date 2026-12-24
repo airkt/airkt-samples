@@ -19,18 +19,20 @@ package dev.lscythe.samples.midrow.ui
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
+import dev.lscythe.samples.midrow.feature.search.navigation.SearchDestination
 import dev.lscythe.samples.midrow.navigation.TopLevelDestination
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,29 +43,28 @@ import kotlinx.coroutines.launch
 fun rememberMidrowAppState(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
-    navController: NavHostController = rememberNavController(),
-    startDestination: TopLevelDestination = TopLevelDestination.Home
-) = remember(
-    snackbarHostState,
-    coroutineScope,
-    navController,
-    startDestination
-) {
-    MidrowAppState(
-        snackbarHostState = snackbarHostState,
-        coroutineScope = coroutineScope,
-        navController = navController,
-        startDestination = startDestination
-    )
+    navController: NavHostController = rememberNavController()
+): MidrowAppState {
+    val topLevelDestination = rememberSaveable { mutableStateOf(TopLevelDestination.Home) }
+    return remember(snackbarHostState, coroutineScope, navController, topLevelDestination) {
+        MidrowAppState(
+            snackbarHostState = snackbarHostState,
+            coroutineScope = coroutineScope,
+            navController = navController,
+            topLevelDestination = topLevelDestination
+        )
+    }
 }
 
 @Stable
 class MidrowAppState(
     val snackbarHostState: SnackbarHostState,
-    val coroutineScope: CoroutineScope,
+    coroutineScope: CoroutineScope,
     val navController: NavHostController,
-    val startDestination: TopLevelDestination
+    topLevelDestination: MutableState<TopLevelDestination>
 ) {
+    private val snackbarMessages = MutableStateFlow<List<String>>(emptyList())
+
     init {
         coroutineScope.launch {
             snackbarMessages.collect { messages ->
@@ -78,61 +79,40 @@ class MidrowAppState(
         }
     }
 
-    val currentDestination: NavDestination?
-        @Composable get() = navController.currentBackStackEntryAsState().value?.destination
+    private var lastTopLevelDestination by topLevelDestination
 
+    val currentRoute: String?
+        @Composable get() = navController.currentBackStackEntryAsState().value?.destination?.route
+
+    /** The tab on screen, or the tab that the current screen was opened from. */
     val currentTopLevelDestination: TopLevelDestination
         @Composable get() {
-            topLevelDestinations.firstOrNull { it.route == currentDestination?.route }
-                ?.let { _currentTopLevelDestination = it }
-            return _currentTopLevelDestination
+            TopLevelDestination.entries.firstOrNull { it.route == currentRoute }
+                ?.let { lastTopLevelDestination = it }
+            return lastTopLevelDestination
         }
 
-    val shouldShowBottomBar: Boolean
-        @Composable get() = currentDestination?.route == currentTopLevelDestination.route
+    fun navigate(route: String) = navController.navigate(route)
 
-    /**
-     * Top level destinations to be used in the BottomBar.
-     */
-    val topLevelDestinations = TopLevelDestination.values()
-
-    private var _currentTopLevelDestination by mutableStateOf(startDestination)
-
-    private val snackbarMessages = MutableStateFlow<List<String>>(emptyList())
-
-    /**
-     * UI logic for navigating to a particular destination in the app. The NavigationOptions to
-     * navigate with are based on the type of destination, which could be a top level destination or
-     * just a regular destination.
-     *
-     * Top level destinations have only one copy of the destination of the back stack, and save and
-     * restore state whenever you navigate to and from it.
-     * Regular destinations can have multiple copies in the back stack and state isn't saved nor
-     * restored.
-     *
-     * @param destination The [MidrowNavigationDestination] the app needs to navigate to.
-     * @param route Optional route to navigate to in case the destination contains arguments.
-     */
-    fun navigate(destination: MidrowNavigationDestination, route: String? = null) =
-        with(navController) {
-            if (destination is TopLevelDestination) {
-                navigate(route ?: destination.route) {
-                    // Pop up to the start destination of the graph to
-                    // avoid building up a large stack of destinations
-                    // on the back stack as users select items.
-                    popUpTo(graph.findStartDestination().id) {
-                        saveState = true
-                    }
-                    // Avoid multiple copies of the same destination when
-                    // reselecting the same item.
-                    launchSingleTop = true
-                    // Restore state when reselecting a previously selected item.
-                    restoreState = true
-                }
-            } else {
-                navigate(route ?: destination.route)
+    fun navigate(destination: TopLevelDestination) = with(navController) {
+        if (destination == lastTopLevelDestination) {
+            popBackStack(route = destination.route, inclusive = false)
+            return@with
+        }
+        navigate(destination.route) {
+            popUpTo(graph.findStartDestination().id) {
+                saveState = true
             }
+            launchSingleTop = true
+            restoreState = true
         }
+    }
+
+    fun navigateToSearch(tab: MediaTab) {
+        navigate(TopLevelDestination.Search)
+        navController.getBackStackEntry(SearchDestination.route)
+            .savedStateHandle[SearchDestination.tabKey] = tab
+    }
 
     fun onBackClick() = navController.popBackStack()
 

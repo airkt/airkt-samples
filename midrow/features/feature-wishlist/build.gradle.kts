@@ -19,6 +19,7 @@ plugins {
     id("midrow.android.library")
     id("midrow.android.library.compose")
     id("midrow.android.feature")
+    id("midrow.kotest")
 }
 
 android.namespace = "dev.lscythe.samples.midrow.feature.wishlist"

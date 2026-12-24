@@ -19,8 +19,16 @@ package dev.lscythe.samples.midrow.core.designsystem.component
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -29,46 +37,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
-
-@Composable
-fun MidrowOutlinedButton(
-    @StringRes textResourceId: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    shape: Shape = MidrowTheme.shapes.medium,
-    containerColor: Color = MidrowTheme.colors.primarySoft,
-    contentColor: Color = MidrowTheme.colors.primaryBlue,
-    borderColor: Color = contentColor,
-    textStyle: TextStyle = MidrowTheme.typography.medium.h5
-) {
-    OutlinedButton(
-        onClick = onClick,
-        modifier = modifier,
-        shape = shape,
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = containerColor,
-            contentColor = contentColor
-        ),
-        border = ButtonDefaults.outlinedButtonBorder(enabled = true).copy(brush = SolidColor(borderColor))
-    ) {
-        Text(text = stringResource(id = textResourceId), style = textStyle)
-    }
-}
 
 @Composable
 fun MidrowButton(
@@ -78,22 +57,40 @@ fun MidrowButton(
     @DrawableRes iconResourceId: Int? = null,
     quiet: Boolean = false
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val containerColor by animateColorAsState(
+        targetValue = if (quiet) MidrowTheme.colors.raised else MidrowTheme.colors.accent,
+        label = "container"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (quiet) MidrowTheme.colors.text else MidrowTheme.colors.onAccent,
+        label = "content"
+    )
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 56.dp),
+        modifier = modifier
+            .shrinkOnPress(interactionSource)
+            .heightIn(min = 56.dp),
+        interactionSource = interactionSource,
         shape = MidrowTheme.shapes.button,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (quiet) MidrowTheme.colors.raised else MidrowTheme.colors.accent,
-            contentColor = if (quiet) MidrowTheme.colors.text else MidrowTheme.colors.onAccent
+            containerColor = containerColor,
+            contentColor = contentColor
         ),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)
     ) {
         if (iconResourceId != null) {
-            MidrowIcon(
-                iconResourceId = iconResourceId,
-                contentDescription = null,
-                modifier = Modifier.size(IconSize)
-            )
+            AnimatedContent(
+                targetState = iconResourceId,
+                transitionSpec = { (scaleIn(IconPop) + fadeIn()) togetherWith fadeOut() },
+                label = "icon"
+            ) {
+                MidrowIcon(
+                    iconResourceId = it,
+                    contentDescription = null,
+                    modifier = Modifier.size(IconSize)
+                )
+            }
             Spacer(modifier = Modifier.width(10.dp))
         }
         Text(
@@ -116,9 +113,8 @@ fun MidrowIconButton(
     Box(
         modifier = modifier
             .size(48.dp)
-            .clip(MidrowTheme.shapes.control)
-            .background(containerColor)
-            .clickable(role = Role.Button, onClick = onClick),
+            .midrowPressable(shape = MidrowTheme.shapes.control, onClick = onClick)
+            .background(containerColor),
         contentAlignment = Alignment.Center
     ) {
         MidrowIcon(
@@ -131,3 +127,7 @@ fun MidrowIconButton(
 }
 
 private val IconSize = 22.dp
+private val IconPop = spring<Float>(
+    dampingRatio = Spring.DampingRatioMediumBouncy,
+    stiffness = Spring.StiffnessMedium
+)

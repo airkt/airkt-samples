@@ -17,22 +17,33 @@
 
 package dev.lscythe.samples.midrow.feature.search.navigation
 
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.feature.search.SearchRoute
 
 object SearchDestination : MidrowNavigationDestination {
     override val route = "search_route"
     override val destination = "search_destination"
+
+    /** The selected side, kept in the entry's saved state so that another screen can set it. */
+    const val tabKey = "tab"
 }
 
 fun NavGraphBuilder.searchGraph(
-    onNavigateToListDestination: (MediaType.Common) -> Unit,
+    onNavigateToListDestination: (MediaType.Common, MediaTab) -> Unit,
     onNavigateToDetailsDestination: (MediaType.Details) -> Unit
-) = composable(route = SearchDestination.route) {
+) = composable(route = SearchDestination.route) { entry ->
+    val tab by entry.savedStateHandle
+        .getStateFlow(SearchDestination.tabKey, MediaTab.Movies)
+        .collectAsStateWithLifecycle()
     SearchRoute(
+        tab = tab,
+        onTabSelect = { entry.savedStateHandle[SearchDestination.tabKey] = it },
         onSeeAllClick = onNavigateToListDestination,
         onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
         onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }

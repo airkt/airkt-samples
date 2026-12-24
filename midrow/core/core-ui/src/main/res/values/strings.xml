@@ -16,31 +16,54 @@
      limitations under the License.
 -->
 <resources>
+    <string name="midrow">Midrow</string>
     <string name="home">Home</string>
     <string name="search">Search</string>
     <string name="wishlist">Wishlist</string>
     <string name="settings">Settings</string>
 
     <string name="about">About</string>
-    <string name="source_code_github">Source code on GitHub</string>
-    <string name="privacy_policy">Privacy Policy</string>
+    <string name="source_code">Source code on GitHub</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="version">Version</string>
+    <string name="tagline">Movies and TV shows, by lscythe</string>
+    <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="open_source_licences">Open source licences</string>
+    <string name="built_on_cinemax">Built on Cinemax by Afig Aliyev, Apache 2.0</string>
+    <string name="no_app_for_link">No app on this phone can open %1$s</string>
 
     <string name="back">Back</string>
-    <string name="forward">Forward</string>
-    <string name="clear">Clear</string>
-    <string name="see_all">See All</string>
-    <string name="rating">Rating</string>
-    <string name="overview">Overview</string>
+    <string name="clear_search">Clear search</string>
+    <string name="see_all">See all: %1$s</string>
     <string name="cast">Cast</string>
     <string name="crew">Crew</string>
 
-    <string name="search_placeholder">Search…</string>
-    <string name="no_movie_results">Sorry, we could not find any movies.</string>
-    <string name="no_tv_show_results">Sorry, we could not find any TV shows.</string>
-    <string name="no_movie_wishlist">You have not added any movies to your wishlist yet.</string>
-    <string name="no_tv_show_wishlist">You have not added any TV shows to your wishlist yet.</string>
+    <string name="search_placeholder">Movies and TV shows</string>
+    <string name="no_movies_found">No movies found</string>
+    <string name="no_movies_found_hint">Check the spelling, or look under TV shows.</string>
+    <string name="no_tv_shows_found">No TV shows found</string>
+    <string name="no_tv_shows_found_hint">Check the spelling, or look under Movies.</string>
 
+    <string name="wishlist_empty">Nothing saved yet</string>
+    <string name="wishlist_empty_movie_hint">Add a movie to your wishlist and it will wait for you here.</string>
+    <string name="wishlist_empty_tv_show_hint">Add a TV show to your wishlist and it will wait for you here.</string>
+    <string name="find_movie">Find a movie</string>
+    <string name="find_tv_show">Find a TV show</string>
+    <plurals name="wishlist_movies">
+        <item quantity="one">%1$d movie</item>
+        <item quantity="other">%1$d movies</item>
+    </plurals>
+    <plurals name="wishlist_tv_shows">
+        <item quantity="one">%1$d TV show</item>
+        <item quantity="other">%1$d TV shows</item>
+    </plurals>
+    <string name="wishlist_total">%1$s, %2$s to watch</string>
+    <string name="wishlist_total_at_least">%1$s, at least %2$s to watch</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+
+    <string name="add_to_wishlist">Add to wishlist</string>
+    <string name="in_your_wishlist">In your wishlist</string>
     <string name="add_movie_wishlist">This movie has been added to your wishlist.</string>
     <string name="add_tv_show_wishlist">This TV show has been added to your wishlist.</string>
     <string name="remove_movie_wishlist">This movie has been removed from your wishlist.</string>
@@ -50,26 +73,31 @@
     <string name="not_rated">NR</string>
     <string name="not_rated_label">Not rated yet</string>
     <string name="no_overview">No overview.</string>
-    <string name="no_release_date">No release date.</string>
-    <string name="no_runtime">No runtime.</string>
-    <string name="no_genre">No genre.</string>
+    <string name="no_release_date">No release date</string>
+    <string name="no_runtime">No runtime</string>
+    <string name="no_genre">No genre</string>
 
-    <string name="retry">Retry</string>
+    <string name="try_again">Try again</string>
+    <string name="offline_mode">Offline mode</string>
     <string name="no_internet_connection">No internet connection.</string>
     <string name="unknown_error">An unknown error has occurred.</string>
-    <string name="offline_mode">Offline Mode</string>
+    <string name="offline_title">No internet connection</string>
+    <string name="offline_hint">Try again, or browse what this phone already has.</string>
+    <string name="offline_hint_nothing_cached">Try again when you\'re back online.</string>
+    <string name="error_title">Something went wrong</string>
+    <string name="error_hint">An unknown error has occurred. Try again in a moment.</string>
 
     <string name="movies">Movies</string>
-    <string name="tv_shows">TV Shows</string>
-    <string name="upcoming_movies">Upcoming Movies</string>
-    <string name="top_rated">Top Rated</string>
-    <string name="most_popular">Most Popular</string>
-    <string name="now_playing">Now Playing</string>
+    <string name="tv_shows">TV shows</string>
+    <string name="upcoming_movies">Upcoming movies</string>
+    <string name="top_rated">Top rated</string>
+    <string name="most_popular">Most popular</string>
+    <string name="now_playing">Now playing</string>
+    <string name="on_the_air">On the air</string>
     <string name="discover">Discover</string>
     <string name="trending">Trending</string>
 
-    <string name="upcoming_movie_release_date_text">On %1$s</string>
-    <string name="details_runtime_text">%1$s minutes</string>
+    <string name="runtime_minutes">%1$d min</string>
 
     <string name="action">Action</string>
     <string name="adventure">Adventure</string>

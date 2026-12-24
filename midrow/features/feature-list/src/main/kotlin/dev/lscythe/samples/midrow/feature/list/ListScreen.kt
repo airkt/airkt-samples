@@ -17,31 +17,33 @@
 
 package dev.lscythe.samples.midrow.feature.list
 
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import dev.lscythe.samples.midrow.core.designsystem.component.MidrowTopAppBar
-import dev.lscythe.samples.midrow.core.model.MediaType.Common.Upcoming
+import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
+import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.model.Movie
 import dev.lscythe.samples.midrow.core.model.TvShow
-import dev.lscythe.samples.midrow.core.ui.MediaTabPager
-import dev.lscythe.samples.midrow.core.ui.MidrowBackButton
-import dev.lscythe.samples.midrow.core.ui.MoviesContainer
-import dev.lscythe.samples.midrow.core.ui.TvShowsContainer
+import dev.lscythe.samples.midrow.core.ui.MidrowMediaSides
+import dev.lscythe.samples.midrow.core.ui.MidrowMediaSwitch
+import dev.lscythe.samples.midrow.core.ui.MidrowPagedList
+import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
+import dev.lscythe.samples.midrow.core.ui.asMediaItem
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.feature.list.util.asTitleResourceId
 
 @Composable
@@ -66,7 +68,6 @@ internal fun ListRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ListScreen(
     uiState: ListUiState,
@@ -77,40 +78,34 @@ private fun ListScreen(
     onTvShowClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            MidrowTopAppBar(
-                titleResourceId = uiState.mediaType.asTitleResourceId(),
-                navigationIcon = { MidrowBackButton(onClick = onBackButtonClick) }
-            )
-        },
-        contentWindowInsets = WindowInsets.safeDrawing.only(
-            WindowInsetsSides.Horizontal + WindowInsetsSides.Top
+    var tab by rememberSaveable { mutableStateOf(uiState.initialTab) }
+    Column(
+        modifier = modifier
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .fillMaxSize()
+    ) {
+        val mediaSwitch: @Composable (Modifier) -> Unit = {
+            MidrowMediaSwitch(selected = tab, onSelect = { side -> tab = side }, modifier = it)
+        }
+        MidrowScreenHeader(
+            modifier = Modifier.padding(top = 16.dp),
+            titleResourceId = uiState.mediaType.asTitleResourceId(tab),
+            style = MidrowTheme.typography.screenTitle,
+            onBackClick = onBackButtonClick,
+            mediaSwitch = mediaSwitch.takeIf { uiState.mediaType != MediaType.Common.Upcoming }
         )
-    ) { innerPadding ->
-        when (uiState.mediaType) {
-            Upcoming -> {
-                MoviesContainer(
-                    modifier = Modifier
-                        .padding(innerPadding)
-                        .consumeWindowInsets(innerPadding),
-                    movies = movies,
+        MidrowMediaSides(selected = tab, modifier = Modifier.weight(1f)) { side ->
+            when (side) {
+                MediaTab.Movies -> MidrowPagedList(
+                    items = movies,
+                    asMediaItem = Movie::asMediaItem,
                     onClick = onMovieClick
                 )
-            }
 
-            else -> {
-                MediaTabPager(
-                    modifier = Modifier
-                        .padding(innerPadding)
-                        .consumeWindowInsets(innerPadding),
-                    moviesTabContent = {
-                        MoviesContainer(movies = movies, onClick = onMovieClick)
-                    },
-                    tvShowsTabContent = {
-                        TvShowsContainer(tvShows = tvShows, onClick = onTvShowClick)
-                    }
+                MediaTab.TvShows -> MidrowPagedList(
+                    items = tvShows,
+                    asMediaItem = TvShow::asMediaItem,
+                    onClick = onTvShowClick
                 )
             }
         }

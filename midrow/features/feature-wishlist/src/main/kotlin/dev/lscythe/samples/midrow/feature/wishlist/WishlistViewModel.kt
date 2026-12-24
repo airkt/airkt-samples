@@ -75,7 +75,7 @@ class WishlistViewModel @Inject constructor(
             onLoading { movies ->
                 _uiState.update {
                     it.copy(
-                        movies = movies?.map(MovieDetailsModel::asMovieDetails).orEmpty(),
+                        movies = movies?.map(MovieDetailsModel::asMovieDetails) ?: it.movies,
                         isMoviesLoading = true
                     )
                 }
@@ -97,7 +97,7 @@ class WishlistViewModel @Inject constructor(
             onLoading { tvShows ->
                 _uiState.update {
                     it.copy(
-                        tvShows = tvShows?.map(TvShowDetailsModel::asTvShowDetails).orEmpty(),
+                        tvShows = tvShows?.map(TvShowDetailsModel::asTvShowDetails) ?: it.tvShows,
                         isTvShowsLoading = true
                     )
                 }
@@ -117,7 +117,6 @@ class WishlistViewModel @Inject constructor(
     private fun handleFailure(error: Throwable) = _uiState.update {
         it.copy(
             error = error,
-            isOfflineModeAvailable = it.movies.isNotEmpty() || it.tvShows.isNotEmpty(),
             isMoviesLoading = false,
             isTvShowsLoading = false
         )

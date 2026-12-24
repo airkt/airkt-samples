@@ -129,7 +129,9 @@ class DetailsViewModel @Inject constructor(
     private fun loadMovie(id: Int) = viewModelScope.launch {
         getMovieDetailsUseCase(id).handle {
             onLoading { movie ->
-                _uiState.update { it.copy(movie = movie?.asMovieDetails(), isLoading = true) }
+                _uiState.update {
+                    it.copy(movie = movie?.asMovieDetails() ?: it.movie, isLoading = true)
+                }
             }
             onSuccess { movie ->
                 _uiState.update { it.copy(movie = movie?.asMovieDetails(), isLoading = false) }
@@ -141,7 +143,9 @@ class DetailsViewModel @Inject constructor(
     private fun loadTvShow(id: Int) = viewModelScope.launch {
         getTvShowDetailsUseCase(id).handle {
             onLoading { tvShow ->
-                _uiState.update { it.copy(tvShow = tvShow?.asTvShowDetails(), isLoading = true) }
+                _uiState.update {
+                    it.copy(tvShow = tvShow?.asTvShowDetails() ?: it.tvShow, isLoading = true)
+                }
             }
             onSuccess { tvShow ->
                 _uiState.update { it.copy(tvShow = tvShow?.asTvShowDetails(), isLoading = false) }
@@ -151,10 +155,6 @@ class DetailsViewModel @Inject constructor(
     }
 
     private fun handleFailure(error: Throwable) = _uiState.update {
-        it.copy(
-            error = error,
-            isOfflineModeAvailable = it.movie != null || it.tvShow != null,
-            isLoading = false
-        )
+        it.copy(error = error, isLoading = false)
     }
 }

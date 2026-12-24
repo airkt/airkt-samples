@@ -22,8 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -47,12 +45,6 @@ class MidrowShapes {
     val upcomingCard = seatBackShape(top = 36.dp, bottom = 10.dp)
     val bottomBar = seatBackShape(top = 28.dp, bottom = 0.dp)
     val sheet = seatBackShape(top = 44.dp, bottom = 0.dp)
-
-    val default: Shape = RectangleShape
-    val small: Shape = chip
-    val smallMedium: Shape = control
-    val medium: Shape = art
-    val extraMedium: Shape = upcomingCard
 }
 
 internal val DefaultMidrowShapes = MidrowShapes()

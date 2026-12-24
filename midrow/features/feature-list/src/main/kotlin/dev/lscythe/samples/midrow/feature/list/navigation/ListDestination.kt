@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
+import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.feature.list.ListRoute
 
 object ListDestination : MidrowNavigationDestination {
@@ -31,22 +32,28 @@ object ListDestination : MidrowNavigationDestination {
     override val destination = "list_destination"
 
     const val mediaTypeArgument = "mediaType"
-    val routeWithArgument = "$route/{$mediaTypeArgument}"
+    const val tabArgument = "tab"
+    val routeWithArguments = "$route/{$mediaTypeArgument}/{$tabArgument}"
 
-    fun createNavigationRoute(mediaType: MediaType.Common) = "$route/${mediaType.mediaType}"
+    fun createNavigationRoute(mediaType: MediaType.Common, tab: MediaTab) =
+        "$route/${mediaType.mediaType}/${tab.name}"
 
     fun fromSavedStateHandle(savedStateHandle: SavedStateHandle) = MediaType.Common[
         checkNotNull(savedStateHandle[mediaTypeArgument]) { MediaTypeNullMessage }
     ]
+
+    internal fun initialTab(savedStateHandle: SavedStateHandle) =
+        MediaTab.valueOf(checkNotNull(savedStateHandle[tabArgument]) { TabNullMessage })
 }
 
 fun NavGraphBuilder.listGraph(
     onBackButtonClick: () -> Unit,
     onNavigateToDetailsDestination: (MediaType.Details) -> Unit
 ) = composable(
-    route = ListDestination.routeWithArgument,
+    route = ListDestination.routeWithArguments,
     arguments = listOf(
-        navArgument(ListDestination.mediaTypeArgument) { type = NavType.StringType }
+        navArgument(ListDestination.mediaTypeArgument) { type = NavType.StringType },
+        navArgument(ListDestination.tabArgument) { type = NavType.StringType }
     )
 ) {
     ListRoute(
@@ -57,3 +64,4 @@ fun NavGraphBuilder.listGraph(
 }
 
 private const val MediaTypeNullMessage = "Media type is null."
+private const val TabNullMessage = "Tab is null."
