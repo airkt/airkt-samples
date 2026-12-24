@@ -17,6 +17,7 @@
 
 package dev.lscythe.samples.midrow.feature.home.navigation
 
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import dev.lscythe.samples.midrow.core.model.MediaType
@@ -31,9 +32,11 @@ object HomeDestination : MidrowNavigationDestination {
 
 fun NavGraphBuilder.homeGraph(
     onNavigateToListDestination: (MediaType.Common, MediaTab) -> Unit,
-    onNavigateToDetailsDestination: (MediaType.Details) -> Unit
+    onNavigateToDetailsDestination: (MediaType.Details) -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(route = HomeDestination.route) {
     HomeRoute(
+        modifier = modifier,
         onSeeAllClick = onNavigateToListDestination,
         onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
         onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }

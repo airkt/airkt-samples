@@ -17,6 +17,7 @@
 
 package dev.lscythe.samples.midrow.feature.wishlist.navigation
 
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import dev.lscythe.samples.midrow.core.model.MediaType
@@ -31,9 +32,11 @@ object WishlistDestination : MidrowNavigationDestination {
 
 fun NavGraphBuilder.wishlistGraph(
     onNavigateToDetailsDestination: (MediaType.Details) -> Unit,
-    onNavigateToSearchDestination: (MediaTab) -> Unit
+    onNavigateToSearchDestination: (MediaTab) -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(route = WishlistDestination.route) {
     WishlistRoute(
+        modifier = modifier,
         onFindClick = onNavigateToSearchDestination,
         onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
         onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }

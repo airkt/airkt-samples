@@ -26,13 +26,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -73,9 +75,7 @@ fun MidrowBottomBar(
             .fillMaxWidth()
             .background(color = MidrowTheme.colors.surface, shape = MidrowTheme.shapes.bottomBar)
             .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(
-                    WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                )
+                BarInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
             )
             .padding(horizontal = 14.dp, vertical = 8.dp)
             .selectableGroup(),
@@ -108,7 +108,7 @@ fun MidrowSideRail(
             .fillMaxHeight()
             .background(color = MidrowTheme.colors.surface, shape = RailShape)
             .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
+                BarInsets.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
             )
             .width(96.dp)
             .verticalScroll(rememberScrollState())
@@ -199,5 +199,9 @@ private fun NavigationItem(
 }
 
 private val MinHeightWithMark = 480.dp
+
+/** Leaves the keyboard out, so it covers the bar instead of lifting it. */
+private val BarInsets: WindowInsets
+    @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
 private val RailShape = RoundedCornerShape(topEnd = 32.dp, bottomEnd = 32.dp)
 private const val SelectedIconScale = 1.1f

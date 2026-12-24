@@ -18,6 +18,7 @@
 package dev.lscythe.samples.midrow.feature.search.navigation
 
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -36,12 +37,14 @@ object SearchDestination : MidrowNavigationDestination {
 
 fun NavGraphBuilder.searchGraph(
     onNavigateToListDestination: (MediaType.Common, MediaTab) -> Unit,
-    onNavigateToDetailsDestination: (MediaType.Details) -> Unit
+    onNavigateToDetailsDestination: (MediaType.Details) -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(route = SearchDestination.route) { entry ->
     val tab by entry.savedStateHandle
         .getStateFlow(SearchDestination.tabKey, MediaTab.Movies)
         .collectAsStateWithLifecycle()
     SearchRoute(
+        modifier = modifier,
         tab = tab,
         onTabSelect = { entry.savedStateHandle[SearchDestination.tabKey] = it },
         onSeeAllClick = onNavigateToListDestination,

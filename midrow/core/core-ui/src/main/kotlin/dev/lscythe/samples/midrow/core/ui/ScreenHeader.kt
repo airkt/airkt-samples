@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIcon
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
-/** Puts the title over [mediaSwitch] on a phone and beside it on wider windows. */
+/** Puts the title over [mediaSwitch] in a narrow window and beside it in a wider one. */
 @Composable
 fun MidrowScreenHeader(
     @StringRes titleResourceId: Int,
@@ -52,9 +52,25 @@ fun MidrowScreenHeader(
     val padded = modifier
         .fillMaxWidth()
         .padding(horizontal = 20.dp)
-    if (currentWindowWidth() == WindowWidth.Compact) {
+    val windowWidth = currentWindowWidth()
+    val isCompact = windowWidth == WindowWidth.Compact
+    val title: @Composable (Modifier) -> Unit = {
+        Title(
+            modifier = it,
+            titleResourceId = titleResourceId,
+            style = if (isCompact) {
+                style
+            } else {
+                MidrowTheme.typography.brand.copy(fontSize = 34.sp, lineHeight = 36.sp)
+            },
+            hasMark = hasMark && isCompact,
+            onBackClick = onBackClick
+        )
+    }
+    // The back button leaves too little room for a long title beside the switch.
+    if (isCompact || (windowWidth == WindowWidth.Medium && onBackClick != null)) {
         Column(modifier = padded, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            Title(titleResourceId, style, hasMark, onBackClick)
+            title(Modifier)
             mediaSwitch?.invoke(Modifier)
         }
     } else {
@@ -63,13 +79,7 @@ fun MidrowScreenHeader(
             horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Title(
-                modifier = Modifier.weight(1f),
-                titleResourceId = titleResourceId,
-                style = MidrowTheme.typography.brand.copy(fontSize = 34.sp, lineHeight = 36.sp),
-                hasMark = false,
-                onBackClick = onBackClick
-            )
+            title(Modifier.weight(1f))
             mediaSwitch?.invoke(Modifier.width(260.dp))
         }
     }

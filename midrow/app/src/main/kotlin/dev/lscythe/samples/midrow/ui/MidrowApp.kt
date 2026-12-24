@@ -24,20 +24,27 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import dev.lscythe.samples.midrow.core.designsystem.component.LocalSnackbarHostState
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSnackbarHost
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
@@ -55,78 +62,84 @@ fun MidrowApp(appState: MidrowAppState = rememberMidrowAppState()) {
         CompositionLocalProvider(
             LocalSnackbarHostState provides appState.snackbarHostState
         ) {
-            val currentRoute = appState.currentRoute
-            val currentTab = appState.currentTopLevelDestination
-            val isCompact = currentWindowWidth() == WindowWidth.Compact
-            val isDetails = currentRoute == DetailsDestination.routeWithArguments
-            val hasBottomBar = isCompact && currentRoute == currentTab.route
-            val hasSideRail = !isCompact && !isDetails
-
-            Scaffold(
-                containerColor = MidrowTheme.colors.ground,
-                contentColor = MidrowTheme.colors.text,
-                bottomBar = {
-                    AnimatedVisibility(
-                        visible = hasBottomBar,
-                        enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
-                        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
-                    ) {
-                        MidrowBottomBar(
-                            currentDestination = currentTab,
-                            onDestinationClick = appState::navigate
-                        )
-                    }
-                },
-                snackbarHost = {
-                    // Details draws its own, above the wishlist button.
-                    if (!isDetails) {
-                        MidrowSnackbarHost(
-                            modifier = Modifier.windowInsetsPadding(
-                                if (hasBottomBar) {
-                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
-                                } else {
-                                    WindowInsets.safeDrawing
-                                }
-                            ),
-                            snackbarHostState = appState.snackbarHostState
-                        )
-                    }
-                },
-                contentWindowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
-            ) { innerPadding ->
-                Row(
-                    modifier = Modifier
-                        .padding(paddingValues = innerPadding)
-                        .consumeWindowInsets(paddingValues = innerPadding)
-                ) {
-                    AnimatedVisibility(
-                        visible = hasSideRail,
-                        enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End),
-                        exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut()
-                    ) {
-                        MidrowSideRail(
-                            currentDestination = currentTab,
-                            onDestinationClick = appState::navigate
-                        )
-                    }
-                    MidrowNavHost(
-                        modifier = Modifier
-                            .weight(1f)
-                            .consumeWindowInsets(
-                                if (hasSideRail) {
-                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Start)
-                                } else {
-                                    WindowInsets(0.dp, 0.dp, 0.dp, 0.dp)
-                                }
-                            ),
-                        navController = appState.navController,
-                        onNavigate = appState::navigate,
-                        onNavigateToSearch = appState::navigateToSearch,
-                        onBackClick = { appState.onBackClick() },
-                        onShowMessage = appState::showMessage
-                    )
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MidrowTheme.colors.ground,
+                contentColor = MidrowTheme.colors.text
+            ) {
+                Box {
+                    MidrowPages(appState = appState)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BoxScope.MidrowPages(appState: MidrowAppState) {
+    val currentRoute = appState.currentRoute
+    val currentTab = appState.currentTopLevelDestination
+    val isCompact by rememberUpdatedState(currentWindowWidth() == WindowWidth.Compact)
+    val isDetails = currentRoute == DetailsDestination.routeWithArguments
+    val hasBottomBar = isCompact && currentRoute == currentTab.route
+
+    var railWidth by rememberSaveable { mutableIntStateOf(0) }
+    var barHeight by rememberSaveable { mutableIntStateOf(0) }
+    val railInsets = remember {
+        NavigationInsets(start = { if (isCompact) 0 else railWidth }, bottom = { 0 })
+    }
+    val tabInsets = remember {
+        NavigationInsets(
+            start = { if (isCompact) 0 else railWidth },
+            bottom = { if (isCompact) barHeight else 0 }
+        )
+    }
+
+    // The rail and the bar come first in the layout, so the pages know their size at once.
+    AnimatedVisibility(
+        modifier = Modifier.align(Alignment.CenterStart).zIndex(1f),
+        visible = !isCompact && !isDetails,
+        enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End),
+        exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut()
+    ) {
+        MidrowSideRail(
+            modifier = Modifier
+                .onSizeChanged { railWidth = it.width }
+                .padding(end = 8.dp),
+            currentDestination = currentTab,
+            onDestinationClick = appState::navigate
+        )
+    }
+    AnimatedVisibility(
+        modifier = Modifier.align(Alignment.BottomCenter).zIndex(1f),
+        visible = hasBottomBar,
+        enter = fadeIn() + expandVertically(expandFrom = Alignment.Top),
+        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
+    ) {
+        MidrowBottomBar(
+            modifier = Modifier.onSizeChanged { barHeight = it.height },
+            currentDestination = currentTab,
+            onDestinationClick = appState::navigate
+        )
+    }
+    MidrowNavHost(
+        modifier = Modifier.fillMaxSize(),
+        navController = appState.navController,
+        onNavigate = appState::navigate,
+        onNavigateToSearch = appState::navigateToSearch,
+        onBackClick = { appState.onBackClick() },
+        onShowMessage = appState::showMessage,
+        tabInsets = tabInsets,
+        subpageInsets = railInsets
+    )
+    // Details draws its own, above the wishlist button.
+    if (!isDetails) {
+        MidrowSnackbarHost(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(if (hasBottomBar) tabInsets else railInsets)
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+            snackbarHostState = appState.snackbarHostState
+        )
     }
 }

@@ -26,6 +26,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavBackStackEntry
@@ -52,8 +54,12 @@ fun MidrowNavHost(
     onNavigateToSearch: (MediaTab) -> Unit,
     onBackClick: () -> Unit,
     onShowMessage: (String) -> Unit,
+    tabInsets: WindowInsets,
+    subpageInsets: WindowInsets,
     modifier: Modifier = Modifier
 ) {
+    val tabModifier = Modifier.windowInsetsPadding(tabInsets)
+    val subpageModifier = Modifier.windowInsetsPadding(subpageInsets)
     val onNavigateToDetails = { mediaType: MediaType.Details ->
         onNavigate(DetailsDestination.createNavigationRoute(mediaType))
     }
@@ -70,26 +76,32 @@ fun MidrowNavHost(
         popExitTransition = { if (isBetweenTabs) TabExit else slideOut(to = 1) }
     ) {
         homeGraph(
+            modifier = tabModifier,
             onNavigateToListDestination = onNavigateToList,
             onNavigateToDetailsDestination = onNavigateToDetails
         )
         searchGraph(
+            modifier = tabModifier,
             onNavigateToListDestination = onNavigateToList,
             onNavigateToDetailsDestination = onNavigateToDetails
         )
         wishlistGraph(
+            modifier = tabModifier,
             onNavigateToDetailsDestination = onNavigateToDetails,
             onNavigateToSearchDestination = onNavigateToSearch
         )
         settingsGraph(
+            modifier = tabModifier,
             onNavigateToLicencesDestination = { onNavigate(LicencesDestination.route) },
             onShowMessage = onShowMessage
         )
         licencesGraph(
+            modifier = subpageModifier,
             librariesResourceId = R.raw.aboutlibraries,
             onBackButtonClick = onBackClick
         )
         listGraph(
+            modifier = subpageModifier,
             onBackButtonClick = onBackClick,
             onNavigateToDetailsDestination = onNavigateToDetails
         )

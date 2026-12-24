@@ -17,12 +17,15 @@
 
 package dev.lscythe.samples.midrow.core.designsystem.component
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
 @Composable
@@ -35,11 +38,13 @@ fun MidrowSnackbarHost(
         modifier = modifier
     ) { snackbarData ->
         Snackbar(
-            snackbarData = snackbarData,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
             shape = MidrowTheme.shapes.art,
             containerColor = MidrowTheme.colors.status,
             contentColor = MidrowTheme.colors.onStatus
-        )
+        ) {
+            Text(text = snackbarData.visuals.message, style = MidrowTheme.typography.posterTitle)
+        }
     }
 }
 

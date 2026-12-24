@@ -17,6 +17,7 @@
 
 package dev.lscythe.samples.midrow.feature.list.navigation
 
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
@@ -48,7 +49,8 @@ object ListDestination : MidrowNavigationDestination {
 
 fun NavGraphBuilder.listGraph(
     onBackButtonClick: () -> Unit,
-    onNavigateToDetailsDestination: (MediaType.Details) -> Unit
+    onNavigateToDetailsDestination: (MediaType.Details) -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(
     route = ListDestination.routeWithArguments,
     arguments = listOf(
@@ -57,6 +59,7 @@ fun NavGraphBuilder.listGraph(
     )
 ) {
     ListRoute(
+        modifier = modifier,
         onBackButtonClick = onBackButtonClick,
         onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
         onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }

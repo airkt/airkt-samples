@@ -18,6 +18,7 @@
 package dev.lscythe.samples.midrow.feature.settings.navigation
 
 import androidx.annotation.RawRes
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
@@ -36,9 +37,11 @@ object LicencesDestination : MidrowNavigationDestination {
 
 fun NavGraphBuilder.settingsGraph(
     onNavigateToLicencesDestination: () -> Unit,
-    onShowMessage: (String) -> Unit
+    onShowMessage: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(route = SettingsDestination.route) {
     SettingsRoute(
+        modifier = modifier,
         onLicencesClick = onNavigateToLicencesDestination,
         onShowMessage = onShowMessage
     )
@@ -46,9 +49,11 @@ fun NavGraphBuilder.settingsGraph(
 
 fun NavGraphBuilder.licencesGraph(
     @RawRes librariesResourceId: Int,
-    onBackButtonClick: () -> Unit
+    onBackButtonClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) = composable(route = LicencesDestination.route) {
     LicencesRoute(
+        modifier = modifier,
         librariesResourceId = librariesResourceId,
         onBackButtonClick = onBackButtonClick
     )

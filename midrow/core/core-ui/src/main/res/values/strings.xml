@@ -29,7 +29,7 @@
     <string name="tagline">Movies and TV shows, by lscythe</string>
     <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="open_source_licences">Open source licences</string>
-    <string name="built_on_cinemax">Built on Cinemax by Afig Aliyev, Apache 2.0</string>
+    <string name="built_on_cinemax">Built on Cinemax by Afig Aliyev, Apache\u00A02.0</string>
     <string name="no_app_for_link">No app on this phone can open %1$s</string>
 
     <string name="back">Back</string>

@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -85,7 +86,7 @@ fun MidrowMessageView(
                 text = body,
                 color = MidrowTheme.colors.quietText,
                 textAlign = TextAlign.Center,
-                style = MidrowTheme.typography.body
+                style = MidrowTheme.typography.body.copy(lineBreak = LineBreak.Heading)
             )
         }
         Column(

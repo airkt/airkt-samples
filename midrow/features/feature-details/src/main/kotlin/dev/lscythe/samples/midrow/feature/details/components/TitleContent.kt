@@ -131,7 +131,6 @@ internal fun TitleContent(
             Text(
                 modifier = Modifier.widthIn(max = 660.dp),
                 text = title.overview.ifBlank { stringResource(id = R.string.no_overview) },
-                color = MidrowTheme.colors.quietText,
                 style = if (isCompact) {
                     typography.body
                 } else {

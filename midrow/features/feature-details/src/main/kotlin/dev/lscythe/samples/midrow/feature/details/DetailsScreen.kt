@@ -20,14 +20,18 @@ package dev.lscythe.samples.midrow.feature.details
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,11 +45,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -219,7 +226,7 @@ private fun DetailsLayout(
             overlap = 52,
             sheetPadding = 32,
             artwork = artwork,
-            content = content
+            content = { Box(modifier = Modifier.padding(start = 8.dp)) { content() } }
         )
 
         WindowWidth.Compact -> SheetLayout(
@@ -240,10 +247,19 @@ private fun SheetLayout(
     artwork: @Composable (Shape) -> Unit,
     content: @Composable () -> Unit
 ) {
+    val scrollState = rememberScrollState()
+    val headerHeight =
+        WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + BackButtonRowHeight
+    val coveredAt = with(LocalDensity.current) {
+        ((artworkHeight - overlap + sheetPadding).dp - headerHeight).roundToPx()
+    }
+    val isHeaderCovered by remember(coveredAt) {
+        derivedStateOf { scrollState.value >= coveredAt }
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
     ) {
         Box(modifier = Modifier.height(artworkHeight.dp)) { artwork(RectangleShape) }
         Box(
@@ -258,6 +274,14 @@ private fun SheetLayout(
         ) {
             content()
         }
+    }
+    AnimatedVisibility(visible = isHeaderCovered, enter = fadeIn(), exit = fadeOut()) {
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(headerHeight)
+                .background(MidrowTheme.colors.ground)
+        )
     }
 }
 
@@ -294,6 +318,7 @@ private fun SideBySideLayout(
     }
 }
 
+private val BackButtonRowHeight = 64.dp
 private val MaxArtworkWidth = 480.dp
 private const val MaxArtworkFraction = 0.4f
 private val ArtworkSideShape = RoundedCornerShape(topEnd = 56.dp, bottomEnd = 12.dp)

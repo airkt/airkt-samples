@@ -37,6 +37,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIcon
 import dev.lscythe.samples.midrow.core.designsystem.component.midrowPressable
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
@@ -128,7 +129,9 @@ private fun PosterColumn(
             artwork = artwork,
             shape = MidrowTheme.shapes.art
         )
-        caption()
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            caption()
+        }
     }
 }
 
@@ -182,6 +185,7 @@ fun MidrowRankedRow(
             QuietLine(text = item.genreText())
         }
         MidrowStarRating(
+            modifier = Modifier.padding(end = 8.dp),
             rating = item.rating,
             style = MidrowTheme.typography.number.copy(fontSize = MidrowTheme.typography.label.fontSize)
         )
@@ -236,7 +240,7 @@ private fun DateBlock(date: LocalDate) {
         Text(
             text = date.format(pattern = "MMM"),
             color = MidrowTheme.colors.onAccent,
-            style = MidrowTheme.typography.captionTitle
+            style = MidrowTheme.typography.captionTitle.copy(lineHeight = 1.em)
         )
     }
 }
@@ -299,7 +303,10 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 MidrowStarRating(rating = item.rating)
-                SingleLine(text = item.yearAndGenres(), style = MidrowTheme.typography.smallMedium)
+                SingleLine(
+                    text = item.yearAndGenres(),
+                    style = MidrowTheme.typography.smallMedium.copy(color = MidrowTheme.colors.quietText)
+                )
             }
             if (item.overview.isNotEmpty()) {
                 Text(
