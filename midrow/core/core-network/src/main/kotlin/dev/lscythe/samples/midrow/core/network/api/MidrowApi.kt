@@ -20,10 +20,14 @@ package dev.lscythe.samples.midrow.core.network.api
 import dev.lscythe.samples.midrow.core.network.api.service.MovieService
 import dev.lscythe.samples.midrow.core.network.api.service.TvShowService
 import dev.lscythe.samples.midrow.core.network.util.retrofit
+import okhttp3.Interceptor
 import retrofit2.create
 import javax.inject.Inject
 
-class MidrowApi @Inject constructor(private val apiKeyProvider: MidrowApiKeyProvider) {
-    val movieService: MovieService by lazy { retrofit(apiKeyProvider).create() }
-    val tvShowService: TvShowService by lazy { retrofit(apiKeyProvider).create() }
+class MidrowApi @Inject constructor(
+    private val apiKeyProvider: MidrowApiKeyProvider,
+    private val interceptors: Set<@JvmSuppressWildcards Interceptor>
+) {
+    val movieService: MovieService by lazy { retrofit(apiKeyProvider, interceptors).create() }
+    val tvShowService: TvShowService by lazy { retrofit(apiKeyProvider, interceptors).create() }
 }

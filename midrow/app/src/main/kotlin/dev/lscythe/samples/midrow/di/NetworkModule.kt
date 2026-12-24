@@ -21,9 +21,11 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.Multibinds
 import dev.lscythe.samples.midrow.BuildConfig
 import dev.lscythe.samples.midrow.core.network.api.MidrowApi
 import dev.lscythe.samples.midrow.core.network.api.MidrowApiKeyProvider
+import okhttp3.Interceptor
 import javax.inject.Singleton
 
 @Module
@@ -31,7 +33,10 @@ import javax.inject.Singleton
 object NetworkModule {
     @Provides
     @Singleton
-    fun provideMidrowApi(apiKeyProvider: MidrowApiKeyProvider) = MidrowApi(apiKeyProvider)
+    fun provideMidrowApi(
+        apiKeyProvider: MidrowApiKeyProvider,
+        interceptors: Set<@JvmSuppressWildcards Interceptor>
+    ) = MidrowApi(apiKeyProvider, interceptors)
 
     @Provides
     fun provideMidrowApiKeyProvider() = object : MidrowApiKeyProvider {
@@ -43,4 +48,12 @@ object NetworkModule {
 
     @Provides
     fun provideTvShowService(api: MidrowApi) = api.tvShowService
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+interface InterceptorModule {
+    // Empty in a release. The debug build can add the interceptor that answers with sample data.
+    @Multibinds
+    fun interceptors(): Set<Interceptor>
 }

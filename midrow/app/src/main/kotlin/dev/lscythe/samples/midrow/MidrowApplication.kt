@@ -18,7 +18,23 @@
 package dev.lscythe.samples.midrow
 
 import android.app.Application
+import coil.ImageLoader
+import coil.ImageLoaderFactory
 import dagger.hilt.android.HiltAndroidApp
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
+import javax.inject.Inject
 
 @HiltAndroidApp
-class MidrowApplication : Application()
+class MidrowApplication : Application(), ImageLoaderFactory {
+    @Inject
+    lateinit var interceptors: Set<@JvmSuppressWildcards Interceptor>
+
+    override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
+        .okHttpClient {
+            OkHttpClient.Builder()
+                .apply { interceptors.forEach(::addInterceptor) }
+                .build()
+        }
+        .build()
+}

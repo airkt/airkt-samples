@@ -21,6 +21,7 @@ plugins {
     id("midrow.android.lint")
     id("midrow.android.signingconfig")
     id("midrow.apikey.provider")
+    id("midrow.kotest")
 
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.dagger.hilt.android)
@@ -37,6 +38,13 @@ android {
     }
 
     buildFeatures.buildConfig = true
+
+    buildTypes {
+        debug {
+            val isSampleData = providers.gradleProperty("midrow.sampleData").map(String::toBoolean)
+            buildConfigField("boolean", "SAMPLE_DATA", isSampleData.getOrElse(false).toString())
+        }
+    }
 }
 
 aboutLibraries {
@@ -65,6 +73,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.profileinstaller)
 
+    implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.dagger.hilt.android)

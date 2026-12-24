@@ -23,21 +23,26 @@ import dev.lscythe.samples.midrow.core.network.api.MidrowAuthInterceptor
 import dev.lscythe.samples.midrow.core.network.retrofit.ResultAdapterFactory
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 
 @OptIn(ExperimentalSerializationApi::class)
 internal fun retrofit(
     apiKeyProvider: MidrowApiKeyProvider,
+    interceptors: Set<Interceptor>,
     json: Json = defaultJson
 ): Retrofit = Retrofit.Builder()
     .baseUrl(Constants.API_URL)
-    .client(authorizedOkHttpClient(apiKeyProvider))
+    .client(authorizedOkHttpClient(apiKeyProvider, interceptors))
     .addConverterFactory(json.asConverterFactory(MIMETYPE_JSON))
     .addCallAdapterFactory(ResultAdapterFactory())
     .build()
 
-private fun authorizedOkHttpClient(apiKeyProvider: MidrowApiKeyProvider): OkHttpClient =
-    OkHttpClient.Builder()
-        .addInterceptor(MidrowAuthInterceptor(apiKeyProvider))
-        .build()
+private fun authorizedOkHttpClient(
+    apiKeyProvider: MidrowApiKeyProvider,
+    interceptors: Set<Interceptor>
+): OkHttpClient = OkHttpClient.Builder()
+    .apply { interceptors.forEach(::addInterceptor) }
+    .addInterceptor(MidrowAuthInterceptor(apiKeyProvider))
+    .build()
