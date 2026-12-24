@@ -24,7 +24,6 @@ android.namespace = "dev.lscythe.samples.midrow.core.designsystem"
 
 dependencies {
     api(libs.bundles.androidx.compose)
-    api(libs.accompanist.placeholder.material)
     api(libs.coil.compose)
     api(libs.androidx.compose.material.icons.core)
 

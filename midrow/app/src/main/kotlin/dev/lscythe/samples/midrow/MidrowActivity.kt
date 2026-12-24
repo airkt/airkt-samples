@@ -19,7 +19,6 @@ package dev.lscythe.samples.midrow
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -30,10 +29,7 @@ import dev.lscythe.samples.midrow.ui.MidrowApp
 class MidrowActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(DefaultDarkScrim),
-            navigationBarStyle = SystemBarStyle.dark(DefaultDarkScrim)
-        )
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -41,5 +37,3 @@ class MidrowActivity : ComponentActivity() {
         }
     }
 }
-
-private const val DefaultDarkScrim = 0

@@ -18,6 +18,7 @@
 plugins {
     id("midrow.android.library")
     id("midrow.android.library.compose")
+    id("midrow.kotest")
 }
 
 android.namespace = "dev.lscythe.samples.midrow.core.ui"
@@ -29,6 +30,5 @@ dependencies {
     api(project(":core:core-domain"))
 
     implementation(libs.kotlinx.datetime)
-    implementation(libs.accompanist.pager.indicators)
     implementation(libs.androidx.paging.compose)
 }

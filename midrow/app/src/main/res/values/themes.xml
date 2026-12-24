@@ -15,17 +15,14 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
     <style name="Theme.Midrow" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/primaryDark</item>
-        <item name="android:navigationBarColor">@color/primaryDark</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowBackground">@color/midrow_ground</item>
     </style>
 
     <style name="Theme.Midrow.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/primaryDark</item>
+        <item name="windowSplashScreenBackground">@color/midrow_splash</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.Midrow</item>
     </style>

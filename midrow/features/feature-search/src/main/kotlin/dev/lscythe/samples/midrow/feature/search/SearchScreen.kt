@@ -35,12 +35,11 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -179,9 +178,10 @@ private fun SearchTextField(
                 exit = scaleOut() + fadeOut()
             ) {
                 MidrowIconButton(
-                    imageVector = Icons.Rounded.Close,
+                    iconResourceId = R.drawable.ic_clear,
                     contentDescription = stringResource(id = R.string.clear),
-                    onClick = { onQueryChange("") }
+                    onClick = { onQueryChange("") },
+                    containerColor = Color.Transparent
                 )
             }
         },

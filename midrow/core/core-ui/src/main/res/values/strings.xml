@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Copyright 2022 Afig Aliyev
+     Modified by AirKt for Midrow, 2026.
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -45,7 +46,9 @@
     <string name="remove_movie_wishlist">This movie has been removed from your wishlist.</string>
     <string name="remove_tv_show_wishlist">This TV show has been removed from your wishlist.</string>
 
+    <string name="rated_out_of_ten">Rated %1$s out of 10</string>
     <string name="not_rated">NR</string>
+    <string name="not_rated_label">Not rated yet</string>
     <string name="no_overview">No overview.</string>
     <string name="no_release_date">No release date.</string>
     <string name="no_runtime">No runtime.</string>

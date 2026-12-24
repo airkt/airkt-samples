@@ -18,39 +18,32 @@
 package dev.lscythe.samples.midrow.core.designsystem.theme
 
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.material3.ColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Shapes
-import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
 @Composable
 fun MidrowTheme(
-    colorScheme: ColorScheme = DarkColorScheme,
-    shapes: Shapes = Shapes,
-    typography: Typography = Typography,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
+    val colors = if (darkTheme) DarkMidrowColors else LightMidrowColors
     MaterialTheme(
-        colorScheme = colorScheme,
-        shapes = shapes,
-        typography = typography
-    ) { ProvideMidrowThemeDependencies(content = content) }
-}
-
-@Composable
-private fun ProvideMidrowThemeDependencies(content: @Composable () -> Unit) {
-    CompositionLocalProvider(
-        LocalMidrowColors provides MidrowColors(),
-        LocalMidrowShapes provides MidrowShapes(),
-        LocalMidrowTypography provides MidrowTypography(),
-        LocalMidrowSpacing provides MidrowSpacing(),
-        LocalIndication provides midrowRipple()
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+        shapes = Shapes,
+        typography = Typography
     ) {
-        ProvideTextStyle(value = MidrowTheme.typography.regular.h4, content = content)
+        CompositionLocalProvider(
+            LocalMidrowColors provides colors,
+            LocalContentColor provides colors.text,
+            LocalIndication provides midrowRipple(color = colors.accent)
+        ) {
+            ProvideTextStyle(value = MidrowTheme.typography.body, content = content)
+        }
     }
 }
 

@@ -17,13 +17,10 @@
 
 package dev.lscythe.samples.midrow.core.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIconButton
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
@@ -31,20 +28,13 @@ import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 fun MidrowBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = MidrowTheme.colors.white
+    containerColor: Color = MidrowTheme.colors.raised
 ) {
     MidrowIconButton(
-        modifier = modifier
-            .size(MidrowBackButtonShapeSize)
-            .background(
-                color = MidrowTheme.colors.primarySoft,
-                shape = MidrowTheme.shapes.smallMedium
-            ),
+        modifier = modifier,
         iconResourceId = R.drawable.ic_arrow_back,
         contentDescription = stringResource(id = R.string.back),
         onClick = onClick,
-        tint = tint
+        containerColor = containerColor
     )
 }
-
-private val MidrowBackButtonShapeSize = 32.dp

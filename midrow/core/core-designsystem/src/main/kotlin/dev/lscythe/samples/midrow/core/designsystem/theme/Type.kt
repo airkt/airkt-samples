@@ -24,206 +24,116 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.R
 
-private val Montserrat = FontFamily(
-    Font(R.font.montserrat_regular, FontWeight.Normal),
-    Font(R.font.montserrat_medium, FontWeight.Medium),
-    Font(R.font.montserrat_semibold, FontWeight.SemiBold)
+private val Gabarito = FontFamily(
+    Font(R.font.gabarito_semibold, FontWeight.SemiBold),
+    Font(R.font.gabarito_bold, FontWeight.Bold),
+    Font(R.font.gabarito_extrabold, FontWeight.ExtraBold)
 )
 
-internal val Typography = defaultTypography()
+private val Figtree = FontFamily(
+    Font(R.font.figtree_regular, FontWeight.Normal),
+    Font(R.font.figtree_medium, FontWeight.Medium),
+    Font(R.font.figtree_semibold, FontWeight.SemiBold),
+    Font(R.font.figtree_bold, FontWeight.Bold)
+)
 
 @Immutable
 class MidrowTypography {
-    val regular = Regular()
-    val medium = Medium()
-    val semiBold = SemiBold()
+    val display = gabarito(36.sp, 1.05.em, FontWeight.ExtraBold)
+    val heading = gabarito(32.sp, 1.1.em)
+    val brand = gabarito(28.sp, 1.05.em, FontWeight.ExtraBold).copy(letterSpacing = (-0.3).sp)
+    val screenTitle = gabarito(28.sp, 1.1.em)
+    val messageTitle = gabarito(25.sp, 1.15.em)
+    val sectionTitle = gabarito(24.sp, 1.15.em)
+    val cardTitle = gabarito(21.sp, 1.15.em)
+    val rowTitle = gabarito(19.sp, 1.2.em)
+    val rank = gabarito(40.sp, 1.em, FontWeight.ExtraBold)
+    val rating = gabarito(38.sp, 1.em, FontWeight.ExtraBold)
+    val day = gabarito(25.sp, 1.em, FontWeight.ExtraBold)
+
+    val button = figtree(17.sp, 1.25.em, FontWeight.Bold)
+    val listTitle = figtree(17.sp, 1.25.em, FontWeight.SemiBold)
+    val field = figtree(17.sp, 1.25.em, FontWeight.Medium)
+    val label = figtree(16.sp, 1.3.em, FontWeight.SemiBold)
+    val summary = figtree(16.sp, 1.3.em, FontWeight.Medium)
+    val body = figtree(16.sp, 1.5.em)
+    val posterTitle = figtree(15.sp, 1.25.em, FontWeight.SemiBold)
+    val small = figtree(14.sp, 1.4.em)
+    val smallMedium = figtree(14.sp, 1.35.em, FontWeight.Medium)
+    val smallTitle = figtree(14.sp, 1.25.em, FontWeight.SemiBold)
+    val number = figtree(14.sp, 1.4.em, FontWeight.Bold)
+    val caption = figtree(13.sp, 1.3.em)
+    val captionTitle = figtree(13.sp, 1.3.em, FontWeight.SemiBold)
+    val navigation = figtree(12.sp, 1.3.em, FontWeight.SemiBold)
+
+    val regular = Scale(FontWeight.Normal)
+    val medium = Scale(FontWeight.Medium)
+    val semiBold = Scale(FontWeight.SemiBold)
 
     @Immutable
-    data class Regular(
-        val default: TextStyle = defaultTextStyle(),
-        val h1: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H1FontSize,
-            lineHeight = H1LineHeight
-        ),
-        val h2: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H2FontSize,
-            lineHeight = H2LineHeight
-        ),
-        val h3: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H3FontSize,
-            lineHeight = H3LineHeight
-        ),
-        val h4: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H4FontSize,
-            lineHeight = H4LineHeight
-        ),
-        val h5: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H5FontSize,
-            lineHeight = H5LineHeight
-        ),
-        val h6: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H6FontSize,
-            lineHeight = H6LineHeight
-        ),
-        val h7: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = H7FontSize,
-            lineHeight = H7LineHeight
-        )
-    )
-
-    @Immutable
-    data class Medium(
-        val default: TextStyle = defaultTextStyle(),
-        val h1: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H1FontSize,
-            lineHeight = H1LineHeight
-        ),
-        val h2: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H2FontSize,
-            lineHeight = H2LineHeight
-        ),
-        val h3: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H3FontSize,
-            lineHeight = H3LineHeight
-        ),
-        val h4: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H4FontSize,
-            lineHeight = H4LineHeight
-        ),
-        val h5: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H5FontSize,
-            lineHeight = H5LineHeight
-        ),
-        val h6: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H6FontSize,
-            lineHeight = H6LineHeight
-        ),
-        val h7: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = H7FontSize,
-            lineHeight = H7LineHeight
-        )
-    )
-
-    @Immutable
-    data class SemiBold(
-        val default: TextStyle = defaultTextStyle(),
-        val h1: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H1FontSize,
-            lineHeight = H1LineHeight
-        ),
-        val h2: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H2FontSize,
-            lineHeight = H2LineHeight
-        ),
-        val h3: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H3FontSize,
-            lineHeight = H3LineHeight
-        ),
-        val h4: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H4FontSize,
-            lineHeight = H4LineHeight
-        ),
-        val h5: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H5FontSize,
-            lineHeight = H5LineHeight
-        ),
-        val h6: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H6FontSize,
-            lineHeight = H6LineHeight
-        ),
-        val h7: TextStyle = defaultTextStyle(
-            fontWeight = FontWeight.SemiBold,
-            fontSize = H7FontSize,
-            lineHeight = H7LineHeight
-        )
-    )
+    class Scale(weight: FontWeight) {
+        val h3 = figtree(18.sp, 1.22.em, weight)
+        val h4 = figtree(16.sp, 1.22.em, weight)
+        val h5 = figtree(14.sp, 1.22.em, weight)
+        val h6 = figtree(12.sp, 1.22.em, weight)
+        val h7 = figtree(10.sp, 1.22.em, weight)
+    }
 }
 
-private fun defaultTextStyle(
-    fontWeight: FontWeight,
+private fun gabarito(
     fontSize: TextUnit,
     lineHeight: TextUnit,
-    letterSpacing: TextUnit = LetterSpacing
+    fontWeight: FontWeight = FontWeight.Bold
+) = textStyle(Gabarito, fontSize, lineHeight, fontWeight)
+
+private fun figtree(
+    fontSize: TextUnit,
+    lineHeight: TextUnit,
+    fontWeight: FontWeight = FontWeight.Normal
+) = textStyle(Figtree, fontSize, lineHeight, fontWeight)
+
+private fun textStyle(
+    fontFamily: FontFamily,
+    fontSize: TextUnit,
+    lineHeight: TextUnit,
+    fontWeight: FontWeight
 ) = TextStyle(
-    fontFamily = Montserrat,
+    fontFamily = fontFamily,
     fontWeight = fontWeight,
     fontSize = fontSize,
     lineHeight = lineHeight,
-    letterSpacing = letterSpacing
+    lineHeightStyle = LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Center,
+        trim = LineHeightStyle.Trim.None
+    )
 )
 
-private fun defaultTextStyle(
-    letterSpacing: TextUnit = LetterSpacing
-) = TextStyle(
-    fontFamily = Montserrat,
-    letterSpacing = letterSpacing
-)
+internal val DefaultMidrowTypography = MidrowTypography()
 
-private fun defaultTypography() = with(MidrowTypography()) {
+internal val Typography = with(DefaultMidrowTypography) {
     Typography(
-        displayLarge = semiBold.h1,
-        displayMedium = semiBold.h2,
-        displaySmall = semiBold.h3,
-        headlineLarge = medium.h1,
-        headlineMedium = medium.h2,
-        headlineSmall = medium.h3,
-        titleLarge = medium.h4,
-        titleMedium = medium.h5,
-        titleSmall = medium.h6,
-        bodyLarge = regular.h1,
-        bodyMedium = regular.h2,
-        bodySmall = regular.h3,
-        labelLarge = regular.h4,
-        labelMedium = regular.h5,
-        labelSmall = regular.h6,
+        displayLarge = display,
+        displayMedium = display,
+        displaySmall = heading,
+        headlineLarge = heading,
+        headlineMedium = screenTitle,
+        headlineSmall = messageTitle,
+        titleLarge = sectionTitle,
+        titleMedium = label,
+        titleSmall = smallTitle,
+        bodyLarge = body,
+        bodyMedium = small,
+        bodySmall = caption,
+        labelLarge = button,
+        labelMedium = captionTitle,
+        labelSmall = navigation
     )
 }
 
-internal val LocalMidrowTypography = staticCompositionLocalOf { MidrowTypography() }
-
-private val H1FontSize = 28.sp
-private val H1LineHeight = (34.13f).sp
-
-private val H2FontSize = 24.sp
-private val H2LineHeight = (29.26f).sp
-
-private val H3FontSize = 18.sp
-private val H3LineHeight = (21.94f).sp
-
-private val H4FontSize = 16.sp
-private val H4LineHeight = (19.5f).sp
-
-private val H5FontSize = 14.sp
-private val H5LineHeight = (17.07f).sp
-
-private val H6FontSize = 12.sp
-private val H6LineHeight = (14.63f).sp
-
-private val H7FontSize = 10.sp
-private val H7LineHeight = (12.19f).sp
-
-private val LetterSpacing = (0.12f).sp
+internal val LocalMidrowTypography = staticCompositionLocalOf { DefaultMidrowTypography }

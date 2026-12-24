@@ -17,12 +17,9 @@
 
 package dev.lscythe.samples.midrow.core.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIconButton
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
@@ -33,20 +30,10 @@ fun MidrowWishlistButton(
     modifier: Modifier = Modifier
 ) {
     MidrowIconButton(
-        modifier = modifier
-            .size(MidrowWishlistButtonShapeSize)
-            .background(
-                color = MidrowTheme.colors.primarySoft,
-                shape = MidrowTheme.shapes.smallMedium
-            ),
-        iconResourceId = R.drawable.ic_wishlist,
+        modifier = modifier,
+        iconResourceId = if (isWishlisted) R.drawable.ic_wishlist_saved else R.drawable.ic_wishlist,
         contentDescription = stringResource(id = R.string.wishlist),
         onClick = onClick,
-        tint = MidrowTheme.colors.secondaryRed.let { color ->
-            if (isWishlisted) color else color.copy(alpha = DisabledContentAlpha)
-        }
+        tint = MidrowTheme.colors.accent
     )
 }
-
-private val MidrowWishlistButtonShapeSize = 32.dp
-private const val DisabledContentAlpha = 0.5f

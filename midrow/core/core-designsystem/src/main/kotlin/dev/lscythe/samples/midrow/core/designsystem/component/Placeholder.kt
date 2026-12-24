@@ -17,13 +17,21 @@
 
 package dev.lscythe.samples.midrow.core.designsystem.component
 
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
-import com.google.accompanist.placeholder.material.placeholder
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
 @Composable
@@ -42,11 +50,23 @@ fun Modifier.midrowPlaceholder() = composed {
     midrowPlaceholder(color = MidrowTheme.colors.primarySoft)
 }
 
-fun Modifier.midrowPlaceholder(color: Color) = composed {
-    @Suppress("DEPRECATION")
-    placeholder(
-        visible = true,
-        color = color,
-        shape = MidrowTheme.shapes.medium
+fun Modifier.midrowPlaceholder(
+    color: Color,
+    shape: Shape? = null
+) = composed {
+    // The pulse ends on its target when animations are turned off, so the target is full strength.
+    val pulse = rememberInfiniteTransition(label = "placeholder").animateFloat(
+        initialValue = FaintAlpha,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = HalfPulseMillis, easing = EaseInOut),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "alpha"
     )
+    graphicsLayer { alpha = pulse.value }
+        .background(color = color, shape = shape ?: MidrowTheme.shapes.medium)
 }
+
+private const val FaintAlpha = 0.55f
+private const val HalfPulseMillis = 800

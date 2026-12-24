@@ -19,21 +19,29 @@ package dev.lscythe.samples.midrow.core.designsystem.component
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
@@ -63,55 +71,63 @@ fun MidrowOutlinedButton(
 }
 
 @Composable
-fun MidrowIconButton(
-    @DrawableRes iconResourceId: Int,
-    contentDescription: String?,
+fun MidrowButton(
+    @StringRes textResourceId: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = LocalContentColor.current
+    @DrawableRes iconResourceId: Int? = null,
+    quiet: Boolean = false
 ) {
-    MidrowIconButtonContent(
-        modifier = modifier,
-        onClick = onClick
+    Button(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 56.dp),
+        shape = MidrowTheme.shapes.button,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (quiet) MidrowTheme.colors.raised else MidrowTheme.colors.accent,
+            contentColor = if (quiet) MidrowTheme.colors.text else MidrowTheme.colors.onAccent
+        ),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)
+    ) {
+        if (iconResourceId != null) {
+            MidrowIcon(
+                iconResourceId = iconResourceId,
+                contentDescription = null,
+                modifier = Modifier.size(IconSize)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+        }
+        Text(
+            text = stringResource(id = textResourceId),
+            textAlign = TextAlign.Center,
+            style = MidrowTheme.typography.button
+        )
+    }
+}
+
+@Composable
+fun MidrowIconButton(
+    @DrawableRes iconResourceId: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    containerColor: Color = MidrowTheme.colors.raised,
+    tint: Color = MidrowTheme.colors.text
+) {
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clip(MidrowTheme.shapes.control)
+            .background(containerColor)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
     ) {
         MidrowIcon(
             iconResourceId = iconResourceId,
             contentDescription = contentDescription,
+            modifier = Modifier.size(IconSize),
             tint = tint
         )
     }
 }
 
-@Composable
-fun MidrowIconButton(
-    imageVector: ImageVector,
-    contentDescription: String?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    tint: Color = LocalContentColor.current
-) {
-    MidrowIconButtonContent(
-        modifier = modifier,
-        onClick = onClick
-    ) {
-        MidrowIcon(
-            imageVector = imageVector,
-            contentDescription = contentDescription,
-            tint = tint
-        )
-    }
-}
-
-@Suppress("ReusedModifierInstance")
-@Composable
-private fun MidrowIconButtonContent(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
-) {
-    CompositionLocalProvider(
-        LocalMinimumInteractiveComponentSize provides 0.dp
-    ) {
-        IconButton(modifier = modifier, onClick = onClick, content = content)
-    }
-}
+private val IconSize = 22.dp

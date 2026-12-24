@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright 2022 Afig Aliyev
+     Copyright 2026 AirKt
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,5 +15,17 @@
      limitations under the License.
 -->
 <resources>
-    <color name="primaryDark">#1F1D2B</color>
+    <color name="midrow_ground">#0E211C</color>
+
+    <color name="midrow_seat_back">#FF9FBE</color>
+    <color name="midrow_seat_cushion">#FF7FA8</color>
+    <color name="midrow_seat_armrest">#FFF0F3</color>
+    <color name="midrow_seat_stitch">#FF9FBE</color>
+
+    <color name="midrow_empty_seat_back">#1C3E34</color>
+    <color name="midrow_empty_seat_cushion">#18352D</color>
+    <color name="midrow_shaded_seat_back">#0A1814</color>
+    <color name="midrow_shaded_seat_cushion">#0A1814</color>
+    <color name="midrow_beam">#1B4337</color>
+    <color name="midrow_beam_on_raised">#1B4337</color>
 </resources>

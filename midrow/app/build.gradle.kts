@@ -59,7 +59,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.profileinstaller)
-    implementation(libs.accompanist.systemuicontroller)
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.navigation.compose)
