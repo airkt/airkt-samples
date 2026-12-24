@@ -19,10 +19,12 @@ You need JDK 21 and the Android SDK.
 
 Without a key the project still builds and its checks still run, but the debug app cannot load movies and a release build stops with an error.
 
+To run a debug build on invented titles instead of TMDB, no key needed, add `-Pmidrow.sampleData=true`.
+
 ## Checks
 
 ```sh
-./gradlew detekt spotlessCheck test :app:lint
+./gradlew detekt spotlessCheck test
 ```
 
 ## Release signing
