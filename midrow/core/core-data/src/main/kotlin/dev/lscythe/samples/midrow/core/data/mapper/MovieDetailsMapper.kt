@@ -24,7 +24,7 @@ import dev.lscythe.samples.midrow.core.network.model.movie.NetworkMovieDetails
 fun NetworkMovieDetails.asMovieDetailsEntity() = MovieDetailsEntity(
     id = id,
     adult = adult,
-    backdropPath = backdropPath?.asImageUrl(),
+    backdropPath = backdropPath,
     budget = budget,
     genres = genres.asGenres(),
     homepage = homepage,
@@ -33,7 +33,7 @@ fun NetworkMovieDetails.asMovieDetailsEntity() = MovieDetailsEntity(
     originalTitle = originalTitle,
     overview = overview,
     popularity = popularity,
-    posterPath = posterPath?.asImageUrl(),
+    posterPath = posterPath,
     releaseDate = releaseDate,
     revenue = revenue,
     runtime = runtime,

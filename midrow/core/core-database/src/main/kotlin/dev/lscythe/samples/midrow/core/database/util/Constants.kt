@@ -91,8 +91,7 @@ internal object Constants {
     }
 
     internal object Urls {
-        private const val MIDROW_PAGE_URL = "https://afigaliyev.github.io/Cinemax"
-        internal const val MIDROW_REPO_URL = "https://github.com/AfigAliyev/Cinemax"
-        internal const val PRIVACY_POLICY_URL = "$MIDROW_PAGE_URL/privacy-policy.html"
+        internal const val MIDROW_REPO_URL = "https://github.com/airkt/airkt-samples"
+        internal const val PRIVACY_POLICY_URL = "https://policies.lscythe.dev/midrow/"
     }
 }

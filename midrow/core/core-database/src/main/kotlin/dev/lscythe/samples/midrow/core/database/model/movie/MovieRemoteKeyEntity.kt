@@ -19,13 +19,14 @@ package dev.lscythe.samples.midrow.core.database.model.movie
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import dev.lscythe.samples.midrow.core.database.model.common.MediaType
 import dev.lscythe.samples.midrow.core.database.util.Constants
 
-@Entity(tableName = Constants.Tables.MOVIES_REMOTE_KEYS)
+@Entity(
+    tableName = Constants.Tables.MOVIES_REMOTE_KEYS,
+    primaryKeys = [Constants.Fields.ID, Constants.Fields.MEDIA_TYPE]
+)
 data class MovieRemoteKeyEntity(
-    @PrimaryKey(autoGenerate = false)
     @ColumnInfo(name = Constants.Fields.ID)
     val id: Int,
 

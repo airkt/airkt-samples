@@ -28,7 +28,7 @@ import dev.lscythe.samples.midrow.core.database.util.Constants.Tables.TV_SHOWS_R
 @Dao
 interface TvShowRemoteKeyDao {
     @Query("SELECT * FROM $TV_SHOWS_REMOTE_KEYS WHERE id = :id AND media_type = :mediaType")
-    suspend fun getByIdAndMediaType(id: Int, mediaType: MediaType.TvShow): TvShowRemoteKeyEntity
+    suspend fun getByIdAndMediaType(id: Int, mediaType: MediaType.TvShow): TvShowRemoteKeyEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(remoteKeys: List<TvShowRemoteKeyEntity>)

@@ -35,8 +35,8 @@ internal fun NetworkTvShow.asTvShowEntity(mediaType: MediaType.TvShow) = TvShowE
     originCountry = originCountry,
     voteAverage = voteAverage,
     voteCount = voteCount,
-    posterPath = posterPath?.asImageUrl(),
-    backdropPath = backdropPath?.asImageUrl()
+    posterPath = posterPath,
+    backdropPath = backdropPath
 )
 
 internal fun TvShowEntity.asTvShowModel() = TvShowModel(
@@ -67,6 +67,6 @@ internal fun NetworkTvShow.asTvShowModel() = TvShowModel(
     originCountry = originCountry,
     voteAverage = voteAverage,
     voteCount = voteCount,
-    posterPath = posterPath?.asImageUrl(),
-    backdropPath = backdropPath?.asImageUrl()
+    posterPath = posterPath,
+    backdropPath = backdropPath
 )

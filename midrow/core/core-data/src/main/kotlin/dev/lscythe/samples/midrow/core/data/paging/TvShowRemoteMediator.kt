@@ -27,7 +27,6 @@ import dev.lscythe.samples.midrow.core.common.result.isSuccess
 import dev.lscythe.samples.midrow.core.data.mapper.asNetworkMediaType
 import dev.lscythe.samples.midrow.core.data.mapper.asTvShowEntity
 import dev.lscythe.samples.midrow.core.data.util.Constants
-import dev.lscythe.samples.midrow.core.data.util.PagingUtils.getRemoteKeyClosestToCurrentPosition
 import dev.lscythe.samples.midrow.core.data.util.PagingUtils.getRemoteKeyForFirstItem
 import dev.lscythe.samples.midrow.core.data.util.PagingUtils.getRemoteKeyForLastItem
 import dev.lscythe.samples.midrow.core.database.model.common.MediaType
@@ -50,10 +49,8 @@ class TvShowRemoteMediator(
     ): MediatorResult {
         return try {
             val currentPage = when (loadType) {
-                LoadType.REFRESH -> {
-                    val remoteKey = getRemoteKeyClosestToCurrentPosition(state)
-                    remoteKey?.nextPage?.minus(1) ?: 1
-                }
+                // Rows are shown in the order they were saved, so a refresh can't start mid-list.
+                LoadType.REFRESH -> 1
                 LoadType.PREPEND -> {
                     val remoteKey = getRemoteKeyForFirstItem(state)
                     val prevPage = remoteKey?.prevPage ?: return MediatorResult.Success(
@@ -109,15 +106,6 @@ class TvShowRemoteMediator(
         } catch (exception: HttpException) {
             return MediatorResult.Error(exception)
         }
-    }
-
-    private suspend fun getRemoteKeyClosestToCurrentPosition(
-        state: PagingState<Int, TvShowEntity>
-    ): TvShowRemoteKeyEntity? = getRemoteKeyClosestToCurrentPosition(state) { entity ->
-        databaseDataSource.getRemoteKeyByIdAndMediaType(
-            id = entity.networkId,
-            mediaType = mediaType
-        )
     }
 
     private suspend fun getRemoteKeyForFirstItem(

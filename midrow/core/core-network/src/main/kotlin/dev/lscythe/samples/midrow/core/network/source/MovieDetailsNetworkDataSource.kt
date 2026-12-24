@@ -19,6 +19,7 @@ package dev.lscythe.samples.midrow.core.network.source
 
 import dev.lscythe.samples.midrow.core.common.result.MidrowResult
 import dev.lscythe.samples.midrow.core.common.result.isFailure
+import dev.lscythe.samples.midrow.core.common.result.isNotFound
 import dev.lscythe.samples.midrow.core.common.result.isSuccess
 import dev.lscythe.samples.midrow.core.network.api.service.MovieService
 import dev.lscythe.samples.midrow.core.network.model.movie.NetworkMovieDetails
@@ -36,11 +37,12 @@ class MovieDetailsNetworkDataSource @Inject constructor(private val movieService
         ids: List<Int>,
         appendToResponse: String = Constants.Fields.DETAILS_APPEND_TO_RESPONSE
     ): MidrowResult<List<NetworkMovieDetails>> {
-        val movies = ids.map { id ->
+        val movies = ids.mapNotNull { id ->
             val response = movieService.getDetailsById(id, appendToResponse)
 
             when {
                 response.isSuccess() -> response.value
+                response.isNotFound() -> null
                 response.isFailure() -> return MidrowResult.failure(response.error)
                 else -> error("$MESSAGE_UNHANDLED_STATE $response")
             }

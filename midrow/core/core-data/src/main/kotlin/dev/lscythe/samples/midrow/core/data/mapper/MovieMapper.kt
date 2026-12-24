@@ -35,8 +35,8 @@ internal fun NetworkMovie.asMovieEntity(mediaType: MediaType.Movie) = MovieEntit
     originalLanguage = originalLanguage,
     voteAverage = voteAverage,
     voteCount = voteCount,
-    posterPath = posterPath?.asImageUrl(),
-    backdropPath = backdropPath?.asImageUrl(),
+    posterPath = posterPath,
+    backdropPath = backdropPath,
     video = video
 )
 
@@ -69,7 +69,7 @@ internal fun NetworkMovie.asMovieModel() = MovieModel(
     originalLanguage = originalLanguage,
     voteAverage = voteAverage,
     voteCount = voteCount,
-    posterPath = posterPath?.asImageUrl(),
-    backdropPath = backdropPath?.asImageUrl(),
+    posterPath = posterPath,
+    backdropPath = backdropPath,
     video = video
 )

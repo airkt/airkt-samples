@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WishlistDao {
-    @Query("SELECT * FROM $WISHLIST WHERE media_type = :mediaType")
+    @Query("SELECT * FROM $WISHLIST WHERE media_type = :mediaType ORDER BY id DESC")
     fun getByMediaType(mediaType: MediaType.Wishlist): Flow<List<WishlistEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

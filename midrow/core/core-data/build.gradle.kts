@@ -17,6 +17,7 @@
 
 plugins {
     id("midrow.android.library")
+    id("midrow.kotest")
 }
 
 android.namespace = "dev.lscythe.samples.midrow.core.data"
@@ -30,4 +31,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.javax.inject)
     implementation(libs.androidx.paging.common)
+
+    testImplementation(libs.mockk)
 }

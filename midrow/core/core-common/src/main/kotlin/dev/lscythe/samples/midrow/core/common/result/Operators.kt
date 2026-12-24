@@ -43,3 +43,8 @@ fun <T> MidrowResult<T>.isFailure(): Boolean {
     }
     return this is MidrowResult.Failure<T>
 }
+
+fun MidrowResult<*>.isNotFound(): Boolean =
+    this is MidrowResult.Failure.HttpError && statusCode == HTTP_NOT_FOUND
+
+private const val HTTP_NOT_FOUND = 404

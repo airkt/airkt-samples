@@ -1,6 +1,5 @@
 /*
- * Copyright 2022 Afig Aliyev
- * Modified by AirKt for Midrow, 2026.
+ * Copyright 2026 AirKt
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,8 +14,17 @@
  * limitations under the License.
  */
 
-package dev.lscythe.samples.midrow.core.data.mapper
+package dev.lscythe.samples.midrow.core.network.model.common
 
-import dev.lscythe.samples.midrow.core.network.util.buildImageUrl
+import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.shouldBe
 
-internal fun String.asImageUrl() = buildImageUrl(path = this)
+class NetworkGenreWithIdTest : FunSpec({
+    test("finds a genre by its TMDB id") {
+        NetworkGenreWithId[18] shouldBe NetworkGenreWithId.DRAMA
+    }
+
+    test("has no genre for an id the app doesn't know") {
+        NetworkGenreWithId[424242] shouldBe null
+    }
+})

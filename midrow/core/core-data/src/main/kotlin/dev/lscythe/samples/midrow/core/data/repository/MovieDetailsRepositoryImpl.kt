@@ -54,11 +54,13 @@ class MovieDetailsRepositoryImpl @Inject constructor(
     override fun getByIds(ids: List<Int>): Flow<MidrowResult<List<MovieDetailsModel>>> =
         networkBoundResource(
             query = {
-                databaseDataSource.getByIds(ids).listMap {
-                    it.asMovieDetailsModel(
-                        isWishlisted = wishlistDatabaseDataSource.isMovieWishlisted(it.id)
-                    )
-                }
+                databaseDataSource.getByIds(ids)
+                    .map { movies -> movies.sortedBy { ids.indexOf(it.id) } }
+                    .listMap {
+                        it.asMovieDetailsModel(
+                            isWishlisted = wishlistDatabaseDataSource.isMovieWishlisted(it.id)
+                        )
+                    }
             },
             fetch = { networkDataSource.getByIds(ids) },
             saveFetchResult = { response ->

@@ -22,17 +22,16 @@ import dev.lscythe.samples.midrow.core.domain.model.GenreModel
 import dev.lscythe.samples.midrow.core.network.model.common.NetworkGenre
 import dev.lscythe.samples.midrow.core.network.model.common.NetworkGenreWithId
 
-internal fun NetworkGenre.asGenre() = id.asGenre()
-internal fun List<NetworkGenre>.asGenres() = map(NetworkGenre::asGenre)
+internal fun List<NetworkGenre>.asGenres() = map(NetworkGenre::id).asGenres()
 
 @JvmName("intListAsGenres")
-internal fun List<Int>.asGenres() = map(Int::asGenre)
+internal fun List<Int>.asGenres() = mapNotNull(Int::asGenre)
 
 @JvmName("intListAsGenreModels")
-internal fun List<Int>.asGenreModels() = map(Int::asGenreModel)
+internal fun List<Int>.asGenreModels() = mapNotNull(Int::asGenreModel)
 
 internal fun Genre.asGenreModel() = GenreModel[genreName]
 internal fun List<Genre>.asGenreModels() = map(Genre::asGenreModel)
 
-private fun Int.asGenre() = Genre[NetworkGenreWithId[this].genreName]
-private fun Int.asGenreModel() = GenreModel[NetworkGenreWithId[this].genreName]
+private fun Int.asGenre() = NetworkGenreWithId[this]?.let { Genre[it.genreName] }
+private fun Int.asGenreModel() = NetworkGenreWithId[this]?.let { GenreModel[it.genreName] }

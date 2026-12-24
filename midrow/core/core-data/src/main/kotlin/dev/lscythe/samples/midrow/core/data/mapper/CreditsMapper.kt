@@ -44,7 +44,7 @@ fun NetworkCast.asCast() = Cast(
     order = order,
     originalName = originalName,
     popularity = popularity,
-    profilePath = profilePath?.asImageUrl()
+    profilePath = profilePath
 )
 
 fun NetworkCrew.asCrew() = Crew(
@@ -58,7 +58,7 @@ fun NetworkCrew.asCrew() = Crew(
     name = name,
     originalName = originalName,
     popularity = popularity,
-    profilePath = profilePath?.asImageUrl()
+    profilePath = profilePath
 )
 
 fun Credits.asCreditsModel() = CreditsModel(

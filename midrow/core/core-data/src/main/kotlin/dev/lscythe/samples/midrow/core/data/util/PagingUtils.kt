@@ -22,15 +22,6 @@ import androidx.paging.PagingState
 import dev.lscythe.samples.midrow.core.network.util.PAGE_SIZE
 
 internal object PagingUtils {
-    internal suspend fun <T : Any, R> getRemoteKeyClosestToCurrentPosition(
-        state: PagingState<Int, T>,
-        getRemoteKeyByEntity: suspend (T) -> R
-    ): R? = state.anchorPosition?.let { position ->
-        state.closestItemToPosition(position)?.let { entity ->
-            getRemoteKeyByEntity(entity)
-        }
-    }
-
     internal suspend fun <T : Any, R> getRemoteKeyForFirstItem(
         state: PagingState<Int, T>,
         getRemoteKeyByEntity: suspend (T) -> R

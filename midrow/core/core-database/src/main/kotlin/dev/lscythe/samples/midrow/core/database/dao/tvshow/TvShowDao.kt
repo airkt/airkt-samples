@@ -29,10 +29,10 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TvShowDao {
-    @Query("SELECT * FROM $TV_SHOWS WHERE media_type = :mediaType LIMIT :pageSize")
+    @Query("SELECT * FROM $TV_SHOWS WHERE media_type = :mediaType ORDER BY id LIMIT :pageSize")
     fun getByMediaType(mediaType: MediaType.TvShow, pageSize: Int): Flow<List<TvShowEntity>>
 
-    @Query("SELECT * FROM $TV_SHOWS WHERE media_type = :mediaType")
+    @Query("SELECT * FROM $TV_SHOWS WHERE media_type = :mediaType ORDER BY id")
     fun getPagingByMediaType(mediaType: MediaType.TvShow): PagingSource<Int, TvShowEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
