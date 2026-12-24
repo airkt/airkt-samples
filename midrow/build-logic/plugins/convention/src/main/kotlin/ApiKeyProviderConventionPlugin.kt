@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,12 +31,12 @@ class ApiKeyProviderConventionPlugin : Plugin<Project> {
             }
         }
 
-        val cinemaxApiKey = checkNotNull(
-            localProperties.getProperty("cinemax.apikey") ?: System.getenv("CINEMAX_API_KEY")
+        val midrowApiKey = checkNotNull(
+            localProperties.getProperty("midrow.apikey") ?: System.getenv("MIDROW_API_KEY")
         )
 
         extensions.configure<BaseAppModuleExtension> {
-            defaultConfig.buildConfigField("String", "CINEMAX_API_KEY", "\"$cinemaxApiKey\"")
+            defaultConfig.buildConfigField("String", "MIDROW_API_KEY", "\"$midrowApiKey\"")
         }
     }
 }

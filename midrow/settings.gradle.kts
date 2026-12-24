@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,14 +32,13 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Cinemax"
+rootProject.name = "Midrow"
 
 include(":app")
 include(":benchmark")
 include(":core:core-common")
 include(":core:core-data")
 include(":core:core-database")
-include(":core:core-datastore")
 include(":core:core-network")
 include(":core:core-domain")
 include(":core:core-model")

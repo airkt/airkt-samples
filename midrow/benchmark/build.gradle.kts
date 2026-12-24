@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,10 +16,10 @@
  */
 
 plugins {
-    id("cinemax.android.benchmark")
+    id("midrow.android.benchmark")
 }
 
-android.namespace = "com.maximillianleonov.cinemax.benchmark"
+android.namespace = "dev.lscythe.samples.midrow.benchmark"
 
 dependencies {
     implementation(libs.bundles.androidx.benchmark)

@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +19,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.maximillianleonov.cinemax.buildlogic"
+group = "dev.lscythe.samples.midrow.buildlogic"
 
 dependencies {
     compileOnly(libs.android.gradle.plugin)
@@ -33,47 +34,47 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "cinemax.android.application"
+            id = "midrow.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidApplicationCompose") {
-            id = "cinemax.android.application.compose"
+            id = "midrow.android.application.compose"
             implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
         register("androidLibrary") {
-            id = "cinemax.android.library"
+            id = "midrow.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidLibraryCompose") {
-            id = "cinemax.android.library.compose"
+            id = "midrow.android.library.compose"
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
         register("androidFeature") {
-            id = "cinemax.android.feature"
+            id = "midrow.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
         register("androidBenchmark") {
-            id = "cinemax.android.benchmark"
+            id = "midrow.android.benchmark"
             implementationClass = "AndroidBenchmarkConventionPlugin"
         }
         register("androidLint") {
-            id = "cinemax.android.lint"
+            id = "midrow.android.lint"
             implementationClass = "AndroidLintConventionPlugin"
         }
         register("androidSigningConfig") {
-            id = "cinemax.android.signingconfig"
+            id = "midrow.android.signingconfig"
             implementationClass = "AndroidSigningConfigConventionPlugin"
         }
         register("spotless") {
-            id = "cinemax.spotless"
+            id = "midrow.spotless"
             implementationClass = "SpotlessConventionPlugin"
         }
         register("detekt") {
-            id = "cinemax.detekt"
+            id = "midrow.detekt"
             implementationClass = "DetektConventionPlugin"
         }
         register("apiKeyProvider") {
-            id = "cinemax.apikey.provider"
+            id = "midrow.apikey.provider"
             implementationClass = "ApiKeyProviderConventionPlugin"
         }
     }

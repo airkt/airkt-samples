@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,8 +16,8 @@
  */
 
 import com.android.build.gradle.internal.dsl.BaseAppModuleExtension
-import com.maximillianleonov.cinemax.configureKotlinAndroid
-import com.maximillianleonov.cinemax.libs
+import dev.lscythe.samples.midrow.configureKotlinAndroid
+import dev.lscythe.samples.midrow.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

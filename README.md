@@ -7,6 +7,7 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 ## Samples
 
 - **AirCast** (`aircast/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), branded and adapted for [AirKt](https://github.com/airkt/airkt).
+- **Midrow** (`midrow/`): movie and TV show app derived from Cinemax ([AfigAliyev/Cinemax](https://github.com/AfigAliyev/Cinemax)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
 
 ## Related repositories
 
@@ -15,4 +16,4 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 
 ## Licence
 
-Every sample in this repository is under the [Apache License 2.0](LICENSE). AirCast is based on Jetcaster from android/compose-samples; see [NOTICE](NOTICE).
+Every sample in this repository is under the [Apache License 2.0](LICENSE). AirCast is based on Jetcaster from android/compose-samples, and Midrow is based on Cinemax by Afig Aliyev; see [NOTICE](NOTICE).

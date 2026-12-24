@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,14 +16,13 @@
  */
 
 plugins {
-    id("cinemax.android.library")
+    id("midrow.android.library")
 }
 
-android.namespace = "com.maximillianleonov.cinemax.core.data"
+android.namespace = "dev.lscythe.samples.midrow.core.data"
 
 dependencies {
     implementation(project(":core:core-database"))
-    implementation(project(":core:core-datastore"))
     implementation(project(":core:core-network"))
     implementation(project(":core:core-domain"))
 

@@ -5,3 +5,8 @@ This repository includes AirCast (`aircast/`), derived from Jetcaster, a sample 
 (https://github.com/android/compose-samples), Copyright The Android Open Source
 Project, licensed under the Apache License, Version 2.0. Files taken from it have
 been modified and adapted for AirKt.
+
+This repository includes Midrow (`midrow/`), derived from Cinemax by Afig Aliyev
+(https://github.com/AfigAliyev/Cinemax), Copyright 2022 Afig Aliyev, licensed
+under the Apache License, Version 2.0. Files taken from it have been modified and
+adapted for AirKt.

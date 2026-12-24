@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,23 +16,23 @@
  */
 
 plugins {
-    id("cinemax.android.application")
-    id("cinemax.android.application.compose")
-    id("cinemax.android.lint")
-    id("cinemax.android.signingconfig")
-    id("cinemax.apikey.provider")
+    id("midrow.android.application")
+    id("midrow.android.application.compose")
+    id("midrow.android.lint")
+    id("midrow.android.signingconfig")
+    id("midrow.apikey.provider")
 
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.dagger.hilt.android)
 }
 
 android {
-    namespace = "com.maximillianleonov.cinemax"
+    namespace = "dev.lscythe.samples.midrow"
 
     defaultConfig {
-        applicationId = "com.maximillianleonov.cinemax"
-        versionCode = 7
-        versionName = "1.0.6"
+        applicationId = "dev.lscythe.samples.midrow"
+        versionCode = 1
+        versionName = "1.0"
     }
 
     buildFeatures.buildConfig = true
@@ -41,7 +42,6 @@ dependencies {
     implementation(project(":core:core-common"))
     implementation(project(":core:core-data"))
     implementation(project(":core:core-database"))
-    implementation(project(":core:core-datastore"))
     implementation(project(":core:core-network"))
     implementation(project(":core:core-domain"))
     implementation(project(":core:core-model"))

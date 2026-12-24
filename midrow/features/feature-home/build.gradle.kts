@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,12 +16,12 @@
  */
 
 plugins {
-    id("cinemax.android.library")
-    id("cinemax.android.library.compose")
-    id("cinemax.android.feature")
+    id("midrow.android.library")
+    id("midrow.android.library.compose")
+    id("midrow.android.feature")
 }
 
-android.namespace = "com.maximillianleonov.cinemax.feature.home"
+android.namespace = "dev.lscythe.samples.midrow.feature.home"
 
 dependencies {
     implementation(libs.kotlinx.datetime)
