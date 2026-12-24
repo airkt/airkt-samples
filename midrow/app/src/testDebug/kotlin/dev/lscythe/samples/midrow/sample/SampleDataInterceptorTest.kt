@@ -84,7 +84,7 @@ class SampleDataInterceptorTest : FunSpec({
 
     test("search matches part of a title in any case") {
         movies.search("LA").success().results.map { it.title }
-            .shouldContainExactly("Last Bus to Lembah", "Low Orbit Laundry", "Nine Lanterns")
+            .shouldContainExactly("Low Orbit Laundry", "Last Bus to Lembah", "Nine Lanterns")
     }
 
     test("every picture named by a title exists") {

@@ -47,6 +47,12 @@ android {
     }
 }
 
+// Tests read these files from disk, so Gradle must rerun them when the files change.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/debug/assets")
+    inputs.dir("src/main/res/raw")
+}
+
 aboutLibraries {
     collect.configPath = file("aboutlibraries")
 }
