@@ -1,5 +1,6 @@
 /*
  * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +33,6 @@ class AndroidSigningConfigConventionPlugin : Plugin<Project> {
         }
 
         extensions.configure<BaseAppModuleExtension> {
-            val debugSigningConfig = signingConfigs.getByName("debug")
             val releaseSigningConfig = createSigningConfigFromProperties(
                 target = this@with,
                 name = "release",
@@ -42,7 +42,7 @@ class AndroidSigningConfigConventionPlugin : Plugin<Project> {
             defaultConfig {
                 buildTypes {
                     release {
-                        signingConfig = releaseSigningConfig ?: debugSigningConfig
+                        signingConfig = releaseSigningConfig
                     }
                 }
             }

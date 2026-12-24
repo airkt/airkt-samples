@@ -73,6 +73,10 @@ gradlePlugin {
             id = "midrow.detekt"
             implementationClass = "DetektConventionPlugin"
         }
+        register("kotest") {
+            id = "midrow.kotest"
+            implementationClass = "KotestConventionPlugin"
+        }
         register("apiKeyProvider") {
             id = "midrow.apikey.provider"
             implementationClass = "ApiKeyProviderConventionPlugin"

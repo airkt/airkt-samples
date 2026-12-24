@@ -35,7 +35,7 @@ object NetworkModule {
 
     @Provides
     fun provideMidrowApiKeyProvider() = object : MidrowApiKeyProvider {
-        override val apiKey: String = BuildConfig.MIDROW_API_KEY
+        override val apiKey: String = BuildConfig.MIDROW_TMDB_API_KEY
     }
 
     @Provides
