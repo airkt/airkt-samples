@@ -18,6 +18,7 @@
 package dev.lscythe.samples.midrow
 
 import android.app.Application
+import android.os.Build
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import dagger.hilt.android.HiltAndroidApp
@@ -34,7 +35,14 @@ class MidrowApplication : Application(), ImageLoaderFactory {
         .okHttpClient {
             OkHttpClient.Builder()
                 .apply { interceptors.forEach(::addInterceptor) }
+                .apply { if (isPictureServerUntrusted) trustRoot(pictureServerRoot()) }
                 .build()
         }
         .build()
+
+    // image.tmdb.org is signed by Let's Encrypt, whose root Android ships only from 7.1.1.
+    private val isPictureServerUntrusted = Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1
+
+    private fun pictureServerRoot(): String =
+        resources.openRawResource(R.raw.isrg_root_x1).bufferedReader().use { it.readText() }
 }

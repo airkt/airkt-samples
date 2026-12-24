@@ -74,6 +74,7 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
 
     implementation(libs.okhttp)
+    implementation(libs.okhttp.tls)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.dagger.hilt.android)
