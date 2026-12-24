@@ -45,7 +45,7 @@ data class NetworkCast(
     val gender: Int?,
 
     @SerialName(Constants.Fields.KNOWN_FOR_DEPARTMENT)
-    val knownForDepartment: String,
+    val knownForDepartment: String?,
 
     @SerialName(Constants.Fields.ORDER)
     val order: Int,

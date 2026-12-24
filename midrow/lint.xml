@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Copyright 2023 Afig Aliyev
+     Modified by AirKt for Midrow, 2026.
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -17,4 +18,10 @@
 <lint>
     <issue id="AndroidGradlePluginVersion" severity="ignore" />
     <issue id="GradleDependency" severity="ignore" />
+    <!-- Full-width scenes and the splash, which Android wants at 288 dp. They are not icons. -->
+    <issue id="VectorRaster">
+        <ignore path="**/drawable/scene_*.xml" />
+        <ignore path="**/drawable/details_no_artwork.xml" />
+        <ignore path="**/drawable/ic_splash.xml" />
+    </issue>
 </lint>

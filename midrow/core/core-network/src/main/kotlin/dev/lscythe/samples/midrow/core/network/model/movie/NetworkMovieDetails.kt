@@ -19,9 +19,6 @@ package dev.lscythe.samples.midrow.core.network.model.movie
 
 import dev.lscythe.samples.midrow.core.network.model.common.NetworkCredits
 import dev.lscythe.samples.midrow.core.network.model.common.NetworkGenre
-import dev.lscythe.samples.midrow.core.network.model.common.NetworkProductionCompany
-import dev.lscythe.samples.midrow.core.network.model.common.NetworkProductionCountry
-import dev.lscythe.samples.midrow.core.network.model.common.NetworkSpokenLanguage
 import dev.lscythe.samples.midrow.core.network.serializer.LocalDateSerializer
 import dev.lscythe.samples.midrow.core.network.util.Constants
 import kotlinx.datetime.LocalDate
@@ -38,9 +35,6 @@ data class NetworkMovieDetails(
 
     @SerialName(Constants.Fields.BACKDROP_PATH)
     val backdropPath: String?,
-
-    @SerialName(Constants.Fields.BELONGS_TO_COLLECTION)
-    val belongsToCollection: NetworkBelongsToCollection?,
 
     @SerialName(Constants.Fields.BUDGET)
     val budget: Int,
@@ -69,12 +63,6 @@ data class NetworkMovieDetails(
     @SerialName(Constants.Fields.POSTER_PATH)
     val posterPath: String?,
 
-    @SerialName(Constants.Fields.PRODUCTION_COMPANIES)
-    val productionCompanies: List<NetworkProductionCompany>,
-
-    @SerialName(Constants.Fields.PRODUCTION_COUNTRIES)
-    val productionCountries: List<NetworkProductionCountry>,
-
     @Serializable(LocalDateSerializer::class)
     @SerialName(Constants.Fields.RELEASE_DATE)
     val releaseDate: LocalDate?,
@@ -84,9 +72,6 @@ data class NetworkMovieDetails(
 
     @SerialName(Constants.Fields.RUNTIME)
     val runtime: Int?,
-
-    @SerialName(Constants.Fields.SPOKEN_LANGUAGES)
-    val spokenLanguages: List<NetworkSpokenLanguage>,
 
     @SerialName(Constants.Fields.STATUS)
     val status: String,

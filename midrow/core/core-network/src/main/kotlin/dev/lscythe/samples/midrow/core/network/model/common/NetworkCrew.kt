@@ -42,7 +42,7 @@ data class NetworkCrew(
     val job: String,
 
     @SerialName(Constants.Fields.KNOWN_FOR_DEPARTMENT)
-    val knownForDepartment: String,
+    val knownForDepartment: String?,
 
     @SerialName(Constants.Fields.NAME)
     val name: String,
