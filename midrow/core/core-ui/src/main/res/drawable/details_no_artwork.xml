@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Midrow. Details artwork when a title has no picture. Put it on midrow_raised, scaled to fill, top aligned. -->
+<!-- Midrow. Details artwork when a title has no picture. Put it on MidrowTheme.colors.raised, scaled to fill, top aligned. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="390dp"
     android:height="430dp"
