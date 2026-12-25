@@ -9,6 +9,28 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 - **AirCast** (`aircast/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), branded and adapted for [AirKt](https://github.com/airkt/airkt).
 - **Midrow** (`midrow/`): movie and TV show app derived from Cinemax ([AfigAliyev/Cinemax](https://github.com/AfigAliyev/Cinemax)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
 
+## Checks
+
+Install [mise](https://mise.jdx.dev) and the Android SDK, then run `mise run aircast:verify` or `mise run midrow:verify`. `mise tasks` lists the rest.
+
+## Releases
+
+Each app is released on its own, with tags such as `midrow-v1.0.0`:
+
+1. release-please opens a release pull request for an app after a `feat` or `fix` in its folder reaches `main`.
+2. Merging that pull request creates the tag and the GitHub Release.
+3. The build waits for approval of the app's GitHub environment, `aircast` or `midrow`. Then it attaches the signed APK, the app bundle and `SHA256SUMS`.
+
+If a build fails, use "Re-run failed jobs" on that run.
+
+Each environment needs these secrets:
+
+| Secret | Value |
+| --- | --- |
+| `KEYSTORE_BASE64` | The keystore file, encoded with `base64` |
+| `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | The keystore's password, key name and key password |
+| `TMDB_API_KEY` | Midrow only: the TMDB key built into the app |
+
 ## Related repositories
 
 - [airkt](https://github.com/airkt/airkt): the runtime, guest SDK and Gradle plugin the samples use.

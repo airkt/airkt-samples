@@ -6,7 +6,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Build
 
-You need JDK 21 and the Android SDK.
+You need [mise](https://mise.jdx.dev), which installs JDK 21, and the Android SDK.
 
 1. Create a v3 API key at [The Movie Database](https://www.themoviedb.org/settings/api).
 2. Put it in `local.properties` in this folder, or in the `MIDROW_TMDB_API_KEY` environment variable:
@@ -15,7 +15,7 @@ You need JDK 21 and the Android SDK.
    midrow.tmdb.apikey=YOUR_KEY
    ```
 
-3. Run `./gradlew :app:installDebug`.
+3. Run `mise run midrow:install`.
 
 Without a key the project still builds and its checks still run, but the debug app cannot load movies and a release build stops with an error.
 
@@ -24,7 +24,7 @@ To run a debug build on invented titles instead of TMDB, no key needed, add `-Pm
 ## Checks
 
 ```sh
-./gradlew detekt spotlessCheck test
+mise run midrow:verify
 ```
 
 ## Release signing
@@ -38,7 +38,9 @@ keyAlias=...
 keyPassword=...
 ```
 
-Then run `./gradlew :app:bundleRelease`. Without that file the release bundle is unsigned.
+Or set `MIDROW_KEYSTORE_PATH`, `MIDROW_KEYSTORE_PASSWORD`, `MIDROW_KEY_ALIAS` and `MIDROW_KEY_PASSWORD` in the environment.
+
+Then run `mise run midrow:release`. Without a key the release is unsigned. How GitHub builds a release is in the [repository README](../README.md#releases).
 
 ## Modules
 

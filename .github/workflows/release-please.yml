@@ -1,0 +1,80 @@
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      apps: ${{ steps.release.outputs.paths_released }}
+      releases: ${{ toJSON(steps.release.outputs) }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  # In this workflow because a release made with GITHUB_TOKEN starts no other workflow.
+  # If it fails, use "Re-run failed jobs": a full re-run finds no new release to build.
+  build:
+    needs: release-please
+    if: needs.release-please.outputs.apps != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.release-please.outputs.apps) }}
+    name: build ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.app }}
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ fromJSON(needs.release-please.outputs.releases)[format('{0}--tag_name', matrix.app)] }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+      - name: Build signed
+        env:
+          APP: ${{ matrix.app }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          MIDROW_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          keystore="$RUNNER_TEMP/release.keystore"
+          trap 'rm -f "$keystore"' EXIT
+          base64 --decode <<< "$KEYSTORE_BASE64" > "$keystore"
+          prefix=${APP^^}
+          export "${prefix}_KEYSTORE_PATH=$keystore"
+          export "${prefix}_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+          export "${prefix}_KEY_ALIAS=$KEY_ALIAS"
+          export "${prefix}_KEY_PASSWORD=$KEY_PASSWORD"
+          mise run "$APP:release"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APP: ${{ matrix.app }}
+        run: |
+          mkdir dist
+          # An unsigned APK is named *-release-unsigned.apk, so it stops the job here
+          cp "$APP"/*/build/outputs/apk/release/*-release.apk "dist/$TAG.apk"
+          cp "$APP"/*/build/outputs/bundle/release/*-release.aab "dist/$TAG.aab"
+          cd dist
+          "$(printf '%s\n' "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$TAG.apk"
+          sha256sum "$TAG".* > SHA256SUMS
+          gh release upload "$TAG" ./* --clobber
