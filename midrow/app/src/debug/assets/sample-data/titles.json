@@ -1,16 +1,16 @@
 {
   "lists": {
     "movie/upcoming": [7, 8, 9],
-    "movie/top_rated": [1, 2, 3, 4, 6, 5],
+    "movie/top_rated": [1, 2, 3, 4],
     "movie/popular": [4, 5, 6, 2, 3, 1, 9, 7],
-    "movie/now_playing": [5, 2, 4, 1, 6],
+    "movie/now_playing": [5, 2, 4],
     "discover/movie": [3, 1, 6, 2, 5, 4, 8, 9],
-    "trending/movie/day": [2, 5, 4, 7, 1, 6, 3],
+    "trending/movie/day": [2, 5, 4, 7, 1, 6, 3, 8],
     "tv/top_rated": [101, 102, 103],
     "tv/popular": [102, 103, 101],
     "tv/on_the_air": [101, 102],
-    "discover/tv": [103, 101, 102],
-    "trending/tv/day": [101, 102, 103]
+    "discover/tv": [102, 101, 103],
+    "trending/tv/day": [103, 102, 101]
   },
   "defaults": {
     "movie": {
@@ -58,7 +58,7 @@
       "id": 1,
       "title": "The Quiet Kiln",
       "overview": "A potter returns to her late teacher’s workshop and finds that one kiln has been fired every night since the funeral. As the first pieces come out of the ash, the village starts to recognise the faces on them.",
-      "release_date": "2026-03-13",
+      "release_date": "2026-10-09",
       "runtime": 118,
       "vote_average": 8.4,
       "genres": [{ "id": 18, "name": "Drama" }, { "id": 9648, "name": "Mystery" }],
@@ -82,7 +82,8 @@
           { "id": 24, "name": "Jun Hale", "job": "Editor", "department": "Editing", "profile_path": "/person-1.webp", "adult": false, "credit_id": "c24", "known_for_department": "Editing", "original_name": "Jun Hale", "popularity": 1.0 },
           { "id": 25, "name": "Tess Aldo", "job": "Camera", "department": "Camera", "profile_path": "/person-6.webp", "adult": false, "credit_id": "c25", "known_for_department": "Camera", "original_name": "Tess Aldo", "popularity": 1.0 },
           { "id": 26, "name": "Kit Rowan", "job": "Producer", "department": "Production", "profile_path": "/person-1.webp", "adult": false, "credit_id": "c26", "known_for_department": "Production", "original_name": "Kit Rowan", "popularity": 1.0 },
-          { "id": 27, "name": "Bea Norr", "job": "Sound", "department": "Sound", "profile_path": "/person-2.webp", "adult": false, "credit_id": "c27", "known_for_department": "Sound", "original_name": "Bea Norr", "popularity": 1.0 }
+          { "id": 27, "name": "Bea Norr", "job": "Sound", "department": "Sound", "profile_path": "/person-2.webp", "adult": false, "credit_id": "c27", "known_for_department": "Sound", "original_name": "Bea Norr", "popularity": 1.0 },
+          { "id": 28, "name": "Leo Marsh", "job": "Costumes", "department": "Costume & Make-Up", "profile_path": "/person-3.webp", "adult": false, "credit_id": "c28", "known_for_department": "Costume & Make-Up", "original_name": "Leo Marsh", "popularity": 1.0 }
         ]
       }
     },
@@ -101,17 +102,18 @@
       "id": 3,
       "title": "The Cold Ferry",
       "overview": "A detective has one crossing, four hours and ninety passengers to find out who is not on the list.",
-      "release_date": "2024-11-08",
+      "release_date": "2024-09-27",
       "runtime": 124,
       "vote_average": 7.9,
       "genres": [{ "id": 80, "name": "Crime" }, { "id": 18, "name": "Drama" }],
-      "poster_path": "/the-cold-ferry.webp"
+      "poster_path": "/the-cold-ferry.webp",
+      "backdrop_path": "/the-cold-ferry-wide.webp"
     },
     {
       "id": 5,
       "title": "Low Orbit Laundry",
       "overview": "Two sisters run the only laundromat on a mining moon, and the only one with a secret in the dryer.",
-      "release_date": "2025-06-06",
+      "release_date": "2025-06-20",
       "runtime": 101,
       "vote_average": 7.2,
       "genres": [{ "id": 35, "name": "Comedy" }, { "id": 878, "name": "Science Fiction" }],
@@ -122,7 +124,7 @@
       "id": 4,
       "title": "Last Bus to Lembah",
       "overview": "The driver of the last night service counts eleven passengers aboard, and twelve getting off.",
-      "release_date": "2025-10-24",
+      "release_date": "2025-11-14",
       "runtime": 97,
       "vote_average": 7.6,
       "genres": [{ "id": 53, "name": "Thriller" }],
@@ -133,11 +135,12 @@
       "id": 6,
       "title": "Salt Harbor Nights",
       "overview": "The last keeper of a lighthouse gets a new neighbour on the day it is due to be switched off.",
-      "release_date": "2022-09-30",
+      "release_date": "2022-05-13",
       "runtime": 106,
       "vote_average": 7.5,
       "genres": [{ "id": 18, "name": "Drama" }, { "id": 10749, "name": "Romance" }],
-      "poster_path": "/salt-harbor-nights.webp"
+      "poster_path": "/salt-harbor-nights.webp",
+      "backdrop_path": "/salt-harbor-nights-wide.webp"
     },
     {
       "id": 7,
@@ -155,7 +158,7 @@
     {
       "id": 8,
       "title": "Goat Season",
-      "overview": "A city accountant inherits forty goats, one barn and a neighbour who wants all of them back.",
+      "overview": "A city lawyer inherits a mountain farm, forty goats and a lawsuit brought by the neighbours.",
       "release_date": "2027-01-23",
       "runtime": 92,
       "vote_average": 0.0,
@@ -183,8 +186,9 @@
     {
       "id": 101,
       "name": "Table for Ghosts",
-      "overview": "A failing restaurant finds its most loyal guests, and none of them can taste the food.",
-      "first_air_date": "2025-04-11",
+      "overview": "A failing restaurant finds its most loyal customers. They tip well, and they never leave.",
+      "first_air_date": "2025-03-04",
+      "episode_run_time": [44],
       "vote_average": 8.6,
       "genres": [{ "id": 35, "name": "Comedy" }, { "id": 18, "name": "Drama" }],
       "poster_path": "/table-for-ghosts.webp",
@@ -193,8 +197,9 @@
     {
       "id": 102,
       "name": "Fernlight",
-      "overview": "In a forest that glows after dark, a ranger learns which of the lights are looking back.",
-      "first_air_date": "2024-10-04",
+      "overview": "Botanists sent to map a forest find that the forest has been mapping them.",
+      "first_air_date": "2026-04-12",
+      "episode_run_time": [52],
       "vote_average": 8.2,
       "genres": [{ "id": 10765, "name": "Sci-Fi & Fantasy" }],
       "poster_path": "/fernlight.webp",
@@ -203,11 +208,13 @@
     {
       "id": 103,
       "name": "The Map Thieves of Orra",
-      "overview": "Three thieves steal a map of a city that has not been built yet.",
-      "first_air_date": "2023-05-19",
+      "overview": "Four forgers steal a country, one province at a time.",
+      "first_air_date": "2024-02-08",
+      "episode_run_time": [48],
       "vote_average": 7.8,
       "genres": [{ "id": 10759, "name": "Action & Adventure" }],
-      "poster_path": "/the-map-thieves-of-orra.webp"
+      "poster_path": "/the-map-thieves-of-orra.webp",
+      "backdrop_path": "/the-map-thieves-of-orra-wide.webp"
     }
   ]
 }
