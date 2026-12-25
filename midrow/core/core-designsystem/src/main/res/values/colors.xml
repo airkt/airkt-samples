@@ -1,32 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-     Copyright 2026 AirKt
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-         http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
+<!-- Midrow. Light theme colors. Same names in values and values-night. -->
 <resources>
     <color name="midrow_ground">#FFF0F3</color>
+    <color name="midrow_surface">#FFFFFF</color>
+    <color name="midrow_raised">#FFDAE4</color>
+    <color name="midrow_line">#F0BFCD</color>
+    <color name="midrow_text">#10261F</color>
+    <color name="midrow_text_quiet">#4F665D</color>
+    <color name="midrow_accent">#12483B</color>
+    <color name="midrow_on_accent">#FFF0F3</color>
+    <color name="midrow_accent_second">#1F6553</color>
+    <color name="midrow_seat_arm">#FF9FBE</color>
+    <color name="midrow_star">#8A5200</color>
+    <color name="midrow_error">#A3301A</color>
+    <color name="midrow_scene_beam">#FFDDE6</color>
+    <color name="midrow_scene_seat_in_beam">#F3BCCB</color>
+    <color name="midrow_scene_cushion_in_beam">#EDADBF</color>
+    <color name="midrow_scene_seat">#F3BCCB</color>
+    <color name="midrow_scene_cushion">#EDADBF</color>
+    <color name="midrow_no_artwork_beam">#FFEAF0</color>
+    <!-- The same in both themes -->
     <color name="midrow_splash">#12483B</color>
-
-    <color name="midrow_seat_back">#12483B</color>
-    <color name="midrow_seat_cushion">#1F6553</color>
-    <color name="midrow_seat_armrest">#FF9FBE</color>
-    <color name="midrow_seat_stitch">#12483B</color>
-
-    <color name="midrow_empty_seat_back">#F3BCCB</color>
-    <color name="midrow_empty_seat_cushion">#EDADBF</color>
-    <color name="midrow_shaded_seat_back">#F3BCCB</color>
-    <color name="midrow_shaded_seat_cushion">#EDADBF</color>
-    <color name="midrow_beam">#FFDDE6</color>
-    <color name="midrow_beam_on_raised">#FFEAF0</color>
 </resources>

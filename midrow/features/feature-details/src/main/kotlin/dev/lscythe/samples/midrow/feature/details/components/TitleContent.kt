@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowButton
@@ -83,6 +84,7 @@ internal fun TitleContent(
 ) {
     val isCompact = windowWidth == WindowWidth.Compact
     val typography = MidrowTheme.typography
+    val peopleGap = if (isCompact) 12.dp else 14.dp
     val wishlistButton = @Composable {
         WishlistButton(
             modifier = Modifier.width(260.dp),
@@ -93,7 +95,7 @@ internal fun TitleContent(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(22.dp)) {
         Column(
             modifier = Modifier.padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(if (isCompact) 16.dp else 18.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
                 modifier = Modifier.semantics { heading() },
@@ -111,7 +113,10 @@ internal fun TitleContent(
                     )
                 }
             )
-            TitleFacts(title = title)
+            TitleFacts(
+                title = title,
+                style = with(typography) { if (isCompact) chip else chip.copy(fontSize = 15.sp) }
+            )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(40.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -122,15 +127,13 @@ internal fun TitleContent(
                 } else {
                     MidrowRatingSeats(
                         rating = title.rating,
-                        numberStyle = typography.rating.copy(fontSize = 42.sp),
-                        seatHeight = 28.dp
+                        numberStyle = typography.rating.copy(fontSize = 42.sp)
                     )
                 }
                 if (windowWidth == WindowWidth.Expanded) wishlistButton()
             }
-            Text(
-                modifier = Modifier.widthIn(max = 660.dp),
-                text = title.overview.ifBlank { stringResource(id = R.string.no_overview) },
+            Overview(
+                text = title.overview,
                 style = if (isCompact) {
                     typography.body
                 } else {
@@ -141,7 +144,7 @@ internal fun TitleContent(
         }
         if (title.credits.cast.isNotEmpty()) {
             MidrowSection(titleResourceId = R.string.cast) {
-                MidrowRail(items = title.credits.cast) {
+                MidrowRail(items = title.credits.cast, gap = peopleGap) {
                     MidrowPersonTile(
                         name = it.name,
                         role = it.character,
@@ -152,7 +155,7 @@ internal fun TitleContent(
         }
         if (title.credits.crew.isNotEmpty()) {
             MidrowSection(titleResourceId = R.string.crew) {
-                MidrowRail(items = title.credits.crew) {
+                MidrowRail(items = title.credits.crew, gap = peopleGap) {
                     MidrowPersonTile(name = it.name, role = it.job, profilePath = it.profilePath)
                 }
             }
@@ -161,35 +164,51 @@ internal fun TitleContent(
 }
 
 @Composable
-private fun TitleFacts(title: TitleDetails) {
+private fun TitleFacts(title: TitleDetails, style: TextStyle) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Chip(text = title.year?.toString() ?: stringResource(id = R.string.no_release_date))
+        Chip(
+            text = title.year?.toString() ?: stringResource(id = R.string.no_release_date),
+            style = style
+        )
         Chip(
             text = if (title.runtime == NoMovieRuntimeValue) {
                 stringResource(id = R.string.no_runtime)
             } else {
                 stringResource(id = R.string.runtime_minutes, title.runtime)
-            }
+            },
+            style = style
         )
         Chip(
             text = title.genres.asNames().joinToString()
-                .ifEmpty { stringResource(id = R.string.no_genre) }
+                .ifEmpty { stringResource(id = R.string.no_genre) },
+            style = style
         )
     }
 }
 
 @Composable
-private fun Chip(text: String) {
+private fun Overview(text: String, style: TextStyle) {
+    val colors = MidrowTheme.colors
+    Text(
+        modifier = Modifier.widthIn(max = 660.dp),
+        text = text.ifBlank { stringResource(id = R.string.no_overview) },
+        color = if (text.isBlank()) colors.quietText else colors.text,
+        style = style
+    )
+}
+
+@Composable
+private fun Chip(text: String, style: TextStyle) {
     Text(
         modifier = Modifier
             .clip(MidrowTheme.shapes.chip)
             .background(MidrowTheme.colors.surface)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         text = text,
-        style = MidrowTheme.typography.smallMedium
+        style = style
     )
 }
 
@@ -202,7 +221,7 @@ internal fun WishlistButton(
     MidrowButton(
         modifier = modifier,
         textResourceId = if (isWishlisted) R.string.in_your_wishlist else R.string.add_to_wishlist,
-        iconResourceId = if (isWishlisted) R.drawable.ic_wishlist_saved else R.drawable.ic_wishlist,
+        iconResourceId = if (isWishlisted) R.drawable.ic_wishlist_filled else R.drawable.ic_wishlist,
         quiet = isWishlisted,
         onClick = onClick
     )

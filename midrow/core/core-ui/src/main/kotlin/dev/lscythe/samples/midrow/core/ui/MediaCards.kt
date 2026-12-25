@@ -37,8 +37,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIcon
 import dev.lscythe.samples.midrow.core.designsystem.component.midrowPressable
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
@@ -69,14 +72,21 @@ fun MidrowStarRating(
 }
 
 @Composable
-fun MidrowPosterCard(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun MidrowPosterCard(
+    item: MediaItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    posterSize: DpSize = posterCardSize()
+) {
     PosterColumn(
-        modifier = modifier.width(posterCardWidth()),
+        modifier = modifier.width(posterSize.width),
         artwork = item.poster(ArtworkSize.SmallPoster),
+        ratio = posterSize.width / posterSize.height,
+        gap = 8.dp,
         onClick = onClick
     ) {
         CardText(text = item.title, style = MidrowTheme.typography.posterTitle)
-        RatingAnd(rating = item.rating, detail = item.genreText())
+        RatingAnd(rating = item.rating, detail = item.genreText(), gap = 8.dp)
     }
 }
 
@@ -105,28 +115,32 @@ fun MidrowPosterCell(
     PosterColumn(
         modifier = modifier.fillMaxWidth(),
         artwork = posterPath?.let { Artwork(it, ArtworkSize.GridPoster) },
+        ratio = gridPosterRatio(),
+        gap = 9.dp,
         onClick = onClick
     ) {
         CardText(text = title, style = MidrowTheme.typography.label)
-        RatingAnd(rating = rating, detail = detail)
+        RatingAnd(rating = rating, detail = detail, gap = 10.dp)
     }
 }
 
 @Composable
 private fun PosterColumn(
     artwork: Artwork?,
+    ratio: Float,
+    gap: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     caption: @Composable () -> Unit
 ) {
     Column(
         modifier = modifier.midrowPressable(shape = MidrowTheme.shapes.art, onClick = onClick),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(gap)
     ) {
         MidrowArtwork(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(PosterRatio),
+                .aspectRatio(ratio),
             artwork = artwork,
             shape = MidrowTheme.shapes.art
         )
@@ -137,9 +151,9 @@ private fun PosterColumn(
 }
 
 @Composable
-private fun RatingAnd(rating: Double, detail: String) {
+private fun RatingAnd(rating: Double, detail: String, gap: Dp) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(gap),
         verticalAlignment = Alignment.CenterVertically
     ) {
         MidrowStarRating(rating = rating)
@@ -154,6 +168,7 @@ fun MidrowRankedRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isCompact = currentWindowWidth() == WindowWidth.Compact
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -162,14 +177,14 @@ fun MidrowRankedRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            modifier = Modifier.widthIn(min = 30.dp),
+            modifier = Modifier.widthIn(min = if (isCompact) 30.dp else 28.dp),
             text = rank.toString(),
             color = MidrowTheme.colors.accent,
             textAlign = TextAlign.Center,
-            style = MidrowTheme.typography.rank
+            style = MidrowTheme.typography.rank.let { if (isCompact) it else it.copy(fontSize = 38.sp) }
         )
         MidrowArtwork(
-            modifier = Modifier.size(width = 60.dp, height = 88.dp),
+            modifier = Modifier.size(rankedPosterSize()),
             artwork = item.poster(ArtworkSize.SmallPoster),
             shape = MidrowTheme.shapes.art
         )
@@ -304,9 +319,12 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 MidrowStarRating(rating = item.rating)
-                CardText(
+                Text(
                     text = item.yearAndGenres(),
-                    style = MidrowTheme.typography.smallMedium.copy(color = MidrowTheme.colors.quietText)
+                    color = MidrowTheme.colors.quietText,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MidrowTheme.typography.smallMedium
                 )
             }
             if (item.overview.isNotEmpty()) {
@@ -315,7 +333,7 @@ fun MidrowListRow(item: MediaItem, onClick: () -> Unit, modifier: Modifier = Mod
                     color = MidrowTheme.colors.quietText,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    style = MidrowTheme.typography.small
+                    style = MidrowTheme.typography.rowOverview
                 )
             }
         }
@@ -359,7 +377,21 @@ private fun MediaItem.yearAndGenres() =
 private fun MediaItem.poster(size: ArtworkSize) = posterPath?.let { Artwork(it, size) }
 
 @Composable
-internal fun posterCardWidth() = if (currentWindowWidth() == WindowWidth.Compact) 132.dp else 160.dp
+fun posterCardSize() = if (currentWindowWidth() == WindowWidth.Compact) {
+    DpSize(width = 132.dp, height = 196.dp)
+} else {
+    DpSize(width = 160.dp, height = 240.dp)
+}
+
+@Composable
+internal fun rankedPosterSize() = if (currentWindowWidth() == WindowWidth.Compact) {
+    DpSize(width = 60.dp, height = 88.dp)
+} else {
+    DpSize(width = 54.dp, height = 80.dp)
+}
+
+@Composable
+fun gridPosterRatio() = if (currentWindowWidth() == WindowWidth.Compact) 168f / 240f else 2f / 3f
 
 private const val LargeFontScale = 1.3f
 internal val UpcomingCardWidth = 300.dp
@@ -368,5 +400,4 @@ private val UpcomingArtHeight = 280.dp
 internal val WideCardWidth = 250.dp
 internal val ListPosterWidth = 92.dp
 internal val ListPosterHeight = 134.dp
-internal const val PosterRatio = 132f / 196f
 internal const val WideRatio = 16f / 9f

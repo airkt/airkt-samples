@@ -16,6 +16,8 @@
 
 package dev.lscythe.samples.midrow.core.ui
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -23,6 +25,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -41,11 +46,16 @@ fun MidrowPersonTile(
             .semantics(mergeDescendants = true) {},
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        MidrowArtwork(
-            modifier = Modifier.size(width = 92.dp, height = 104.dp),
-            artwork = profilePath?.let { Artwork(it, ArtworkSize.Person) },
-            shape = MidrowTheme.shapes.person
-        )
+        val pictureModifier = Modifier.size(width = 92.dp, height = 104.dp)
+        if (profilePath == null) {
+            NoPhoto(modifier = pictureModifier)
+        } else {
+            MidrowArtwork(
+                modifier = pictureModifier,
+                artwork = Artwork(profilePath, ArtworkSize.Person),
+                shape = MidrowTheme.shapes.person
+            )
+        }
         Column {
             Text(
                 text = name,
@@ -61,5 +71,26 @@ fun MidrowPersonTile(
                 style = MidrowTheme.typography.caption
             )
         }
+    }
+}
+
+@Composable
+private fun NoPhoto(modifier: Modifier = Modifier) {
+    val figure = MidrowTheme.colors.quietText
+    Canvas(
+        modifier = modifier
+            .clip(MidrowTheme.shapes.person)
+            .background(MidrowTheme.colors.raised)
+    ) {
+        drawCircle(
+            color = figure,
+            radius = 19.dp.toPx(),
+            center = Offset(x = center.x, y = 44.dp.toPx())
+        )
+        drawOval(
+            color = figure,
+            topLeft = Offset(x = center.x - 36.dp.toPx(), y = 69.5.dp.toPx()),
+            size = Size(width = 72.dp.toPx(), height = 69.dp.toPx())
+        )
     }
 }

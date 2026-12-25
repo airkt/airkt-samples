@@ -83,7 +83,7 @@ internal fun PartsPreview() {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MidrowIconButton(R.drawable.ic_arrow_back, "Back", onClick = {})
                 MidrowIconButton(R.drawable.ic_arrow_forward, "Forward", onClick = {})
-                MidrowIconButton(R.drawable.ic_clear, "Clear", onClick = {})
+                MidrowIconButton(R.drawable.ic_close, "Clear", onClick = {})
             }
             MidrowRatingSeats(rating = 8.4)
             MidrowRatingSeats(rating = 0.0)

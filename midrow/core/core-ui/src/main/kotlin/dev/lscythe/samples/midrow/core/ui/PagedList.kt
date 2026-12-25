@@ -18,12 +18,7 @@ package dev.lscythe.samples.midrow.core.ui
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
@@ -118,17 +113,15 @@ private fun Skeleton() {
 
 @Composable
 private fun ListGrid(content: LazyGridScope.() -> Unit) {
-    val columns = if (currentWindowWidth() == WindowWidth.Expanded) 2 else 1
+    val windowWidth = currentWindowWidth()
+    val columns = if (windowWidth == WindowWidth.Expanded) 2 else 1
+    val rowGap = if (windowWidth == WindowWidth.Compact) 18.dp else 22.dp
     LazyVerticalGrid(
         modifier = Modifier.fillMaxSize(),
         columns = GridCells.Fixed(columns),
-        contentPadding = PaddingValues(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
-    ) {
-        content()
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing))
-        }
-    }
+        contentPadding = screenContentPadding(top = 22.dp, horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(32.dp),
+        verticalArrangement = Arrangement.spacedBy(rowGap),
+        content = content
+    )
 }

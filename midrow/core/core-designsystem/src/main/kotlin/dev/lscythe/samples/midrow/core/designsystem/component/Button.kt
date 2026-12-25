@@ -70,6 +70,7 @@ fun MidrowButton(
         onClick = onClick,
         modifier = modifier
             .shrinkOnPress(interactionSource)
+            .midrowFocusOutline(interactionSource, MidrowTheme.shapes.button)
             .heightIn(min = 56.dp),
         interactionSource = interactionSource,
         shape = MidrowTheme.shapes.button,

@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -42,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowButton
 import dev.lscythe.samples.midrow.core.designsystem.component.midrowPlaceholder
@@ -60,6 +62,7 @@ fun MidrowMessageView(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
+            .windowInsetsPadding(screenBottomInsets())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -86,7 +89,7 @@ fun MidrowMessageView(
                 text = body,
                 color = MidrowTheme.colors.quietText,
                 textAlign = TextAlign.Center,
-                style = MidrowTheme.typography.body.copy(lineBreak = LineBreak.Heading)
+                style = MidrowTheme.typography.message.copy(lineBreak = LineBreak.Heading)
             )
         }
         Column(
@@ -108,7 +111,7 @@ fun MidrowErrorView(
     val isOffline = message.messageResourceId == R.string.no_internet_connection
     MidrowMessageView(
         modifier = modifier,
-        sceneResourceId = R.drawable.scene_error,
+        sceneResourceId = R.drawable.scene_unlit_row,
         title = stringResource(id = if (isOffline) R.string.offline_title else R.string.error_title),
         body = stringResource(
             id = when {
@@ -168,12 +171,11 @@ fun MidrowSectionHeaderSkeleton(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun MidrowPosterRailSkeleton(modifier: Modifier = Modifier) {
-    val width = posterCardWidth()
-    MidrowRail(modifier = modifier, items = SkeletonCards) {
+fun MidrowPosterRailSkeleton(modifier: Modifier = Modifier, posterSize: DpSize = posterCardSize()) {
+    MidrowPosterRail(modifier = modifier, items = SkeletonCards) {
         Box(
             modifier = Modifier
-                .size(width = width, height = width / PosterRatio)
+                .size(posterSize)
                 .midrowPlaceholder(
                     color = MidrowTheme.colors.surface,
                     shape = MidrowTheme.shapes.art
@@ -201,7 +203,7 @@ fun MidrowRankedRowSkeleton(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(88.dp)
+            .height(rankedPosterSize().height)
             .midrowPlaceholder(color = MidrowTheme.colors.surface, shape = MidrowTheme.shapes.art)
     )
 }

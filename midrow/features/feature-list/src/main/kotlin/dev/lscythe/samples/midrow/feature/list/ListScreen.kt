@@ -46,6 +46,7 @@ import dev.lscythe.samples.midrow.core.ui.MidrowPagedList
 import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
 import dev.lscythe.samples.midrow.core.ui.asMediaItem
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 import dev.lscythe.samples.midrow.feature.list.util.asTitleResourceId
 
 @Composable
@@ -92,7 +93,8 @@ private fun ListScreen(
             MidrowMediaSwitch(selected = tab, onSelect = { side -> tab = side }, modifier = it)
         }
         MidrowScreenHeader(
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = screenTopPadding()),
+            gap = 22.dp,
             titleResourceId = uiState.mediaType.asTitleResourceId(tab),
             style = MidrowTheme.typography.screenTitle,
             onBackClick = onBackButtonClick,

@@ -78,8 +78,9 @@ fun MidrowBottomBar(
             .background(color = MidrowTheme.colors.surface, shape = MidrowTheme.shapes.bottomBar)
             .windowInsetsPadding(
                 BarInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                    .union(WindowInsets(bottom = 12.dp))
             )
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .padding(start = 14.dp, top = 8.dp, end = 14.dp)
             .selectableGroup(),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -89,6 +90,7 @@ fun MidrowBottomBar(
                 isSelected = destination == currentDestination,
                 size = DpSize(width = 78.dp, height = 58.dp),
                 iconSize = 22.dp,
+                labelGap = 3.dp,
                 onClick = { onDestinationClick(destination) }
             )
         }
@@ -135,6 +137,7 @@ fun MidrowSideRail(
                 isSelected = destination == currentDestination,
                 size = DpSize(width = 72.dp, height = 64.dp),
                 iconSize = 24.dp,
+                labelGap = 4.dp,
                 onClick = { onDestinationClick(destination) }
             )
         }
@@ -147,6 +150,7 @@ private fun NavigationItem(
     isSelected: Boolean,
     size: DpSize,
     iconSize: Dp,
+    labelGap: Dp,
     onClick: () -> Unit
 ) {
     val containerColor by animateColorAsState(
@@ -177,7 +181,7 @@ private fun NavigationItem(
             .width(size.width)
             .heightIn(min = size.height),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(labelGap, Alignment.CenterVertically)
     ) {
         MidrowIcon(
             modifier = Modifier

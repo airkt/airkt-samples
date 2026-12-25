@@ -20,15 +20,15 @@ package dev.lscythe.samples.midrow.feature.settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -53,6 +53,8 @@ import dev.lscythe.samples.midrow.core.ui.MidrowSectionHeader
 import dev.lscythe.samples.midrow.core.ui.R
 import dev.lscythe.samples.midrow.core.ui.WindowWidth
 import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.core.ui.screenContentPadding
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 
 @Composable
 internal fun SettingsRoute(
@@ -98,10 +100,12 @@ private fun SettingsScreen(
     }
     Column(
         modifier = modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(top = 16.dp, bottom = 28.dp),
+            .padding(screenContentPadding(top = screenTopPadding())),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         MidrowScreenHeader(titleResourceId = R.string.settings)
@@ -144,7 +148,7 @@ private fun AppCard(modifier: Modifier = Modifier) {
                 Text(
                     text = stringResource(id = R.string.tagline),
                     color = MidrowTheme.colors.quietText,
-                    style = MidrowTheme.typography.small
+                    style = MidrowTheme.typography.tagline
                 )
             }
         }
@@ -158,21 +162,13 @@ private fun AppCard(modifier: Modifier = Modifier) {
 
 @Composable
 private fun AppIcon() {
-    Box(
+    Image(
         modifier = Modifier
             .size(84.dp)
             .clip(MidrowTheme.shapes.appIcon),
-        contentAlignment = Alignment.Center
-    ) {
-        listOf(R.drawable.ic_launcher_background, R.drawable.ic_launcher_foreground).forEach { layer ->
-            Image(
-                // A launcher layer is 108 units wide and shows its middle 72.
-                modifier = Modifier.requiredSize(126.dp),
-                painter = painterResource(id = layer),
-                contentDescription = null
-            )
-        }
-    }
+        painter = painterResource(id = R.drawable.ic_app_art),
+        contentDescription = null
+    )
 }
 
 @Composable
@@ -193,7 +189,7 @@ private fun AboutSection(
                 .padding(vertical = 6.dp)
         ) {
             SettingsRow(
-                iconResourceId = R.drawable.ic_source_code,
+                iconResourceId = R.drawable.ic_code,
                 title = stringResource(id = R.string.source_code),
                 onClick = onSourceCodeClick
             )
@@ -203,7 +199,7 @@ private fun AboutSection(
                 onClick = onPrivacyPolicyClick
             )
             SettingsRow(
-                iconResourceId = R.drawable.ic_licenses,
+                iconResourceId = R.drawable.ic_document,
                 title = stringResource(id = R.string.open_source_licences),
                 detail = stringResource(id = R.string.built_on_cinemax),
                 onClick = onLicencesClick

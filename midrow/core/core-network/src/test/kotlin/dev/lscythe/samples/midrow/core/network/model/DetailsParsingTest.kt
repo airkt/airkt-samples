@@ -17,6 +17,7 @@
 package dev.lscythe.samples.midrow.core.network.model
 
 import dev.lscythe.samples.midrow.core.network.model.common.NetworkCredits
+import dev.lscythe.samples.midrow.core.network.model.movie.NetworkMovie
 import dev.lscythe.samples.midrow.core.network.model.tvshow.NetworkTvShowDetails
 import dev.lscythe.samples.midrow.core.network.util.defaultJson
 import io.kotest.core.spec.style.FunSpec
@@ -35,7 +36,27 @@ class DetailsParsingTest : FunSpec({
         credits.cast.single().name shouldBe "Ada"
         credits.crew.single().name shouldBe "Ben"
     }
+
+    listOf(
+        "empty" to """"release_date": "",""",
+        "null" to """"release_date": null,""",
+        "missing" to ""
+    ).forEach { (kind, releaseDate) ->
+        test("reads a movie whose release date is $kind") {
+            val movie = defaultJson.decodeFromString<NetworkMovie>(movieWith(releaseDate))
+
+            movie.releaseDate shouldBe null
+        }
+    }
 })
+
+private fun movieWith(releaseDate: String) = """
+{
+  $releaseDate "id": 3, "title": "Untitled Harvest Project", "overview": "", "popularity": 1.0,
+  "adult": false, "genre_ids": [], "original_title": "", "original_language": "en",
+  "vote_average": 0.0, "vote_count": 0, "poster_path": null, "backdrop_path": null, "video": false
+}
+"""
 
 private const val TvShowWithNewEpisode = """
 {

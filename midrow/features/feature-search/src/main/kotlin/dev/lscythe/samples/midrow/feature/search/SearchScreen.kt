@@ -21,10 +21,11 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -35,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,8 +54,8 @@ import dev.lscythe.samples.midrow.core.ui.MidrowMessageView
 import dev.lscythe.samples.midrow.core.ui.MidrowPagedList
 import dev.lscythe.samples.midrow.core.ui.MidrowPosterCard
 import dev.lscythe.samples.midrow.core.ui.MidrowPosterCell
+import dev.lscythe.samples.midrow.core.ui.MidrowPosterRail
 import dev.lscythe.samples.midrow.core.ui.MidrowPosterRailSkeleton
-import dev.lscythe.samples.midrow.core.ui.MidrowRail
 import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
 import dev.lscythe.samples.midrow.core.ui.MidrowSearchField
 import dev.lscythe.samples.midrow.core.ui.MidrowSection
@@ -63,6 +65,9 @@ import dev.lscythe.samples.midrow.core.ui.WindowWidth
 import dev.lscythe.samples.midrow.core.ui.asMediaItem
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.core.ui.posterCardSize
+import dev.lscythe.samples.midrow.core.ui.screenContentPadding
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 
 @Composable
 internal fun SearchRoute(
@@ -80,7 +85,9 @@ internal fun SearchRoute(
 
     Column(
         modifier = modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
             .fillMaxSize()
     ) {
         SearchHeader(
@@ -130,7 +137,7 @@ private fun SearchHeader(
         MidrowMediaSwitch(selected = tab, onSelect = onTabSelect, modifier = it)
     }
     Column(
-        modifier = Modifier.padding(top = 16.dp),
+        modifier = Modifier.padding(top = screenTopPadding()),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         MidrowScreenHeader(
@@ -148,7 +155,7 @@ private fun SearchHeader(
                 onQueryChange = onQueryChange
             )
             if (windowWidth == WindowWidth.Expanded) {
-                mediaSwitch(Modifier.width(280.dp))
+                mediaSwitch(Modifier.width(260.dp))
             }
         }
         if (windowWidth == WindowWidth.Compact) {
@@ -266,7 +273,7 @@ private fun SuggestedSections(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(20.dp),
-        contentPadding = PaddingValues(top = 20.dp, bottom = 28.dp)
+        contentPadding = screenContentPadding(top = 20.dp)
     ) {
         sections.forEach { section ->
             item(key = section.mediaType.name) {
@@ -278,7 +285,7 @@ private fun SuggestedSections(
                 } else if (section.isLoading) {
                     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                         MidrowSectionHeaderSkeleton()
-                        MidrowPosterRailSkeleton()
+                        MidrowPosterRailSkeleton(posterSize = searchPosterSize())
                     }
                 }
             }
@@ -293,10 +300,18 @@ private fun SectionItems(section: SearchSection, onClick: (Int) -> Unit) {
     if (isGrid) {
         PosterGrid(items = section.items.take(2 * GridColumns), onClick = onClick)
     } else {
-        MidrowRail(items = section.items) {
-            MidrowPosterCard(item = it, onClick = { onClick(it.id) })
+        val posterSize = searchPosterSize()
+        MidrowPosterRail(items = section.items) {
+            MidrowPosterCard(item = it, onClick = { onClick(it.id) }, posterSize = posterSize)
         }
     }
+}
+
+@Composable
+private fun searchPosterSize() = if (currentWindowWidth() == WindowWidth.Medium) {
+    DpSize(width = 180.dp, height = 270.dp)
+} else {
+    posterCardSize()
 }
 
 @Composable

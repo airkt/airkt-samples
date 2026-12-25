@@ -24,6 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
@@ -31,7 +32,6 @@ import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.R
 
 private val Gabarito = FontFamily(
-    Font(R.font.gabarito_semibold, FontWeight.SemiBold),
     Font(R.font.gabarito_bold, FontWeight.Bold),
     Font(R.font.gabarito_extrabold, FontWeight.ExtraBold)
 )
@@ -46,8 +46,9 @@ private val Figtree = FontFamily(
 @Immutable
 class MidrowTypography {
     val display = gabarito(36.sp, 1.05.em, FontWeight.ExtraBold)
+        .copy(lineBreak = LineBreak.Heading)
     val heading = gabarito(32.sp, 1.1.em)
-    val brand = gabarito(28.sp, 1.05.em, FontWeight.ExtraBold).copy(letterSpacing = (-0.3).sp)
+    val brand = gabarito(28.sp, 1.em, FontWeight.ExtraBold).copy(letterSpacing = (-0.3).sp)
     val screenTitle = gabarito(28.sp, 1.1.em)
     val messageTitle = gabarito(25.sp, 1.15.em)
     val sectionTitle = gabarito(24.sp, 1.15.em)
@@ -57,20 +58,25 @@ class MidrowTypography {
     val rating = gabarito(38.sp, 1.em, FontWeight.ExtraBold)
     val day = gabarito(25.sp, 1.em, FontWeight.ExtraBold)
 
-    val button = figtree(17.sp, 1.25.em, FontWeight.Bold)
+    val button = figtree(17.sp, 1.em, FontWeight.Bold)
     val listTitle = figtree(17.sp, 1.25.em, FontWeight.SemiBold)
-    val field = figtree(17.sp, 1.25.em, FontWeight.Medium)
-    val label = figtree(16.sp, 1.3.em, FontWeight.SemiBold)
+    val field = figtree(17.sp, 1.em, FontWeight.Medium)
+    val label = figtree(16.sp, 1.25.em, FontWeight.SemiBold)
     val summary = figtree(16.sp, 1.3.em, FontWeight.Medium)
     val body = figtree(16.sp, 1.5.em)
+    val message = figtree(16.sp, 1.45.em)
     val posterTitle = figtree(15.sp, 1.25.em, FontWeight.SemiBold)
-    val small = figtree(14.sp, 1.4.em)
+    val snackbar = figtree(15.sp, 1.35.em, FontWeight.SemiBold)
+    val tagline = figtree(15.sp, 1.3.em)
+    val small = figtree(14.sp, 1.3.em)
+    val rowOverview = figtree(14.sp, 1.45.em)
+    val chip = figtree(14.sp, 1.2.em, FontWeight.Medium)
     val smallMedium = figtree(14.sp, 1.35.em, FontWeight.Medium)
     val smallTitle = figtree(14.sp, 1.25.em, FontWeight.SemiBold)
-    val number = figtree(14.sp, 1.4.em, FontWeight.Bold)
+    val number = figtree(14.sp, 1.3.em, FontWeight.Bold)
     val caption = figtree(13.sp, 1.3.em)
     val captionTitle = figtree(13.sp, 1.3.em, FontWeight.SemiBold)
-    val navigation = figtree(12.sp, 1.3.em, FontWeight.SemiBold)
+    val navigation = figtree(12.sp, 1.4.em, FontWeight.SemiBold)
 }
 
 private fun gabarito(

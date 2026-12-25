@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
@@ -173,7 +174,7 @@ private fun DetailsScreen(
             MidrowBackButton(
                 modifier = Modifier
                     .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(start = 20.dp, top = 8.dp),
+                    .padding(start = 20.dp, top = 16.dp),
                 onClick = onBackButtonClick,
                 containerColor = MidrowTheme.colors.ground
             )
@@ -184,7 +185,9 @@ private fun DetailsScreen(
                         if (hasBottomButton) {
                             Modifier
                         } else {
-                            Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
+                            Modifier
+                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                                .padding(bottom = 12.dp)
                         }
                     ),
                 snackbarHostState = LocalSnackbarHostState.current
@@ -200,9 +203,9 @@ private fun DetailsScreen(
                     .windowInsetsPadding(
                         WindowInsets.safeDrawing.only(
                             WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                        )
+                        ).add(WindowInsets(bottom = 4.dp)).union(WindowInsets(bottom = 28.dp))
                     )
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .padding(start = 20.dp, top = 12.dp, end = 20.dp)
                     .fillMaxWidth(),
                 isWishlisted = title?.isWishlisted == true,
                 onClick = onWishlistClick
@@ -244,14 +247,26 @@ private fun DetailsLayout(
             artworkHeight = 500,
             overlap = 52,
             sheetPadding = 32,
+            sheetShape = RoundedCornerShape(topStart = 52.dp, topEnd = 52.dp),
             artwork = artwork,
-            content = { Box(modifier = Modifier.padding(start = 8.dp)) { content() } }
+            content = {
+                Box(
+                    modifier = Modifier
+                        .windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+                        )
+                        .padding(horizontal = 8.dp)
+                ) {
+                    content()
+                }
+            }
         )
 
         WindowWidth.Compact -> SheetLayout(
             artworkHeight = 430,
             overlap = 48,
             sheetPadding = 28,
+            sheetShape = MidrowTheme.shapes.sheet,
             artwork = artwork,
             content = content
         )
@@ -263,6 +278,7 @@ private fun SheetLayout(
     artworkHeight: Int,
     overlap: Int,
     sheetPadding: Int,
+    sheetShape: Shape,
     artwork: @Composable (Shape) -> Unit,
     content: @Composable () -> Unit
 ) {
@@ -285,7 +301,7 @@ private fun SheetLayout(
             modifier = Modifier
                 .padding(top = (artworkHeight - overlap).dp)
                 .fillMaxWidth()
-                .background(color = MidrowTheme.colors.ground, shape = MidrowTheme.shapes.sheet)
+                .background(color = MidrowTheme.colors.ground, shape = sheetShape)
                 .windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
                 )
@@ -337,7 +353,7 @@ private fun SideBySideLayout(
     }
 }
 
-private val BackButtonRowHeight = 64.dp
+private val BackButtonRowHeight = 72.dp
 private val MaxArtworkWidth = 480.dp
 private const val MaxArtworkFraction = 0.4f
 private val ArtworkSideShape = RoundedCornerShape(topEnd = 56.dp, bottomEnd = 12.dp)

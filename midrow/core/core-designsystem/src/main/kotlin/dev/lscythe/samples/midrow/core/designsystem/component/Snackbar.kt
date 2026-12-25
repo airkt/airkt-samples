@@ -38,12 +38,12 @@ fun MidrowSnackbarHost(
         modifier = modifier
     ) { snackbarData ->
         Snackbar(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 20.dp),
             shape = MidrowTheme.shapes.art,
             containerColor = MidrowTheme.colors.status,
             contentColor = MidrowTheme.colors.onStatus
         ) {
-            Text(text = snackbarData.visuals.message, style = MidrowTheme.typography.posterTitle)
+            Text(text = snackbarData.visuals.message, style = MidrowTheme.typography.snackbar)
         }
     }
 }

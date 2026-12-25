@@ -21,7 +21,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -33,6 +35,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.lscythe.samples.midrow.core.designsystem.component.midrowFocusOutline
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 
@@ -105,11 +109,20 @@ private fun Segment(
         targetValue = if (selected) MidrowTheme.colors.onAccent else MidrowTheme.colors.quietText,
         label = "segment"
     )
+    val interactionSource = remember { MutableInteractionSource() }
+    val shape = MidrowTheme.shapes.control
     Box(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(MidrowTheme.shapes.control)
-            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+            .midrowFocusOutline(interactionSource, shape)
+            .clip(shape)
+            .selectable(
+                selected = selected,
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                role = Role.Tab,
+                onClick = onClick
+            ),
         contentAlignment = Alignment.Center
     ) {
         Text(

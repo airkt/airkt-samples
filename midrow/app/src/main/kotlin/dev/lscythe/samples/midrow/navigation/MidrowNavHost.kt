@@ -54,12 +54,10 @@ fun MidrowNavHost(
     onNavigateToSearch: (MediaTab) -> Unit,
     onBackClick: () -> Unit,
     onShowMessage: (String) -> Unit,
-    tabInsets: WindowInsets,
-    subpageInsets: WindowInsets,
+    railInsets: WindowInsets,
     modifier: Modifier = Modifier
 ) {
-    val tabModifier = Modifier.windowInsetsPadding(tabInsets)
-    val subpageModifier = Modifier.windowInsetsPadding(subpageInsets)
+    val besideRail = Modifier.windowInsetsPadding(railInsets)
     val onNavigateToDetails = { mediaType: MediaType.Details ->
         onNavigate(DetailsDestination.createNavigationRoute(mediaType))
     }
@@ -76,32 +74,32 @@ fun MidrowNavHost(
         popExitTransition = { if (isBetweenTabs) TabExit else slideOut(to = 1) }
     ) {
         homeGraph(
-            modifier = tabModifier,
+            modifier = besideRail,
             onNavigateToListDestination = onNavigateToList,
             onNavigateToDetailsDestination = onNavigateToDetails
         )
         searchGraph(
-            modifier = tabModifier,
+            modifier = besideRail,
             onNavigateToListDestination = onNavigateToList,
             onNavigateToDetailsDestination = onNavigateToDetails
         )
         wishlistGraph(
-            modifier = tabModifier,
+            modifier = besideRail,
             onNavigateToDetailsDestination = onNavigateToDetails,
             onNavigateToSearchDestination = onNavigateToSearch
         )
         settingsGraph(
-            modifier = tabModifier,
+            modifier = besideRail,
             onNavigateToLicencesDestination = { onNavigate(LicencesDestination.route) },
             onShowMessage = onShowMessage
         )
         licencesGraph(
-            modifier = subpageModifier,
+            modifier = besideRail,
             librariesResourceId = R.raw.aboutlibraries,
             onBackButtonClick = onBackClick
         )
         listGraph(
-            modifier = subpageModifier,
+            modifier = besideRail,
             onBackButtonClick = onBackClick,
             onNavigateToDetailsDestination = onNavigateToDetails
         )

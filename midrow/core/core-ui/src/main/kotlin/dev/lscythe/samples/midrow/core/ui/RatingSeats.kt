@@ -43,7 +43,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
@@ -52,9 +51,9 @@ import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 fun MidrowRatingSeats(
     rating: Double,
     modifier: Modifier = Modifier,
-    numberStyle: TextStyle = MidrowTheme.typography.rating,
-    seatHeight: Dp = 24.dp
+    numberStyle: TextStyle = MidrowTheme.typography.rating
 ) {
+    val isCompact = currentWindowWidth() == WindowWidth.Compact
     val label = ratingLabel(rating)
     val isPreview = LocalInspectionMode.current
     var isLit by rememberSaveable { mutableStateOf(isPreview) }
@@ -66,7 +65,7 @@ fun MidrowRatingSeats(
     )
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 14.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -74,13 +73,16 @@ fun MidrowRatingSeats(
             color = MidrowTheme.colors.accent,
             style = numberStyle
         )
-        Seats(fills = { seatFills(rating * lit.value) }, height = seatHeight)
+        Seats(
+            seat = if (isCompact) SmallSeat else LargeSeat,
+            fills = { seatFills(rating * lit.value) }
+        )
     }
 }
 
 @Composable
 fun MidrowRatingSeatsSkeleton() {
-    Seats(fills = { seatFills(NotRated) }, height = 30.dp)
+    Seats(seat = SkeletonSeat, fills = { seatFills(NotRated) })
 }
 
 @Composable
@@ -98,35 +100,40 @@ internal fun seatFills(rating: Double): List<Float> =
     List(SeatCount) { index -> (rating - index).coerceIn(0.0, 1.0).toFloat() }
 
 @Composable
-private fun Seats(fills: () -> List<Float>, height: Dp) {
+private fun Seats(seat: Seat, fills: () -> List<Float>) {
     val lit = MidrowTheme.colors.accent
     val unlit = MidrowTheme.colors.raised
     Canvas(
         modifier = Modifier
-            .heightIn(max = height)
-            .aspectRatio(RowWidth / SeatHeight, matchHeightConstraintsFirst = true)
+            .heightIn(max = seat.height.dp)
+            .aspectRatio(seat.rowWidth / seat.height, matchHeightConstraintsFirst = true)
     ) {
-        val unit = size.height / SeatHeight
+        val unit = size.height / seat.height
         val mirror = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f
         scale(scaleX = mirror, scaleY = 1f) {
             fills().forEachIndexed { index, fill ->
-                val left = index * SeatPitch * unit
-                val seat = seatPath(left = left, unit = unit)
-                drawPath(path = seat, color = unlit)
-                clipRect(left = left, right = left + SeatWidth * unit * fill) {
-                    drawPath(path = seat, color = lit)
+                val left = index * seat.pitch * unit
+                val path = seat.path(left = left, unit = unit)
+                drawPath(path = path, color = unlit)
+                clipRect(left = left, right = left + seat.width * unit * fill) {
+                    drawPath(path = path, color = lit)
                 }
             }
         }
     }
 }
 
-private fun seatPath(left: Float, unit: Float) = Path().apply {
+private class Seat(val width: Float, val height: Float, gap: Float) {
+    val pitch = width + gap
+    val rowWidth = pitch * (SeatCount - 1) + width
+}
+
+private fun Seat.path(left: Float, unit: Float) = Path().apply {
     val top = CornerRadius(SeatTopRadius * unit)
     val bottom = CornerRadius(SeatBottomRadius * unit)
     addRoundRect(
         RoundRect(
-            rect = Rect(left, 0f, left + SeatWidth * unit, SeatHeight * unit),
+            rect = Rect(left, 0f, left + width * unit, height * unit),
             topLeft = top,
             topRight = top,
             bottomRight = bottom,
@@ -137,9 +144,8 @@ private fun seatPath(left: Float, unit: Float) = Path().apply {
 
 internal const val NotRated = 0.0
 private const val SeatCount = 10
-private const val SeatWidth = 22f
-private const val SeatHeight = 24f
 private const val SeatTopRadius = 9f
 private const val SeatBottomRadius = 3f
-private const val SeatPitch = 27f
-private const val RowWidth = SeatPitch * (SeatCount - 1) + SeatWidth
+private val SmallSeat = Seat(width = 22f, height = 24f, gap = 5f)
+private val LargeSeat = Seat(width = 26f, height = 28f, gap = 6f)
+private val SkeletonSeat = Seat(width = 28f, height = 30f, gap = 7f)

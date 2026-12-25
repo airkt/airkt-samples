@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIcon
@@ -46,6 +47,7 @@ fun MidrowScreenHeader(
     modifier: Modifier = Modifier,
     style: TextStyle = MidrowTheme.typography.heading,
     hasMark: Boolean = false,
+    gap: Dp = 20.dp,
     onBackClick: (() -> Unit)? = null,
     mediaSwitch: @Composable ((Modifier) -> Unit)? = null
 ) {
@@ -69,7 +71,7 @@ fun MidrowScreenHeader(
     }
     // The back button leaves too little room for a long title beside the switch.
     if (isCompact || (windowWidth == WindowWidth.Medium && onBackClick != null)) {
-        Column(modifier = padded, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        Column(modifier = padded, verticalArrangement = Arrangement.spacedBy(gap)) {
             title(Modifier)
             mediaSwitch?.invoke(Modifier)
         }
@@ -84,6 +86,9 @@ fun MidrowScreenHeader(
         }
     }
 }
+
+@Composable
+fun screenTopPadding() = if (currentWindowWidth() == WindowWidth.Compact) 16.dp else 28.dp
 
 @Composable
 private fun Title(

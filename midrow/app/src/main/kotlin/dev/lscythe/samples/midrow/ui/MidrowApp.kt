@@ -48,6 +48,7 @@ import androidx.compose.ui.zIndex
 import dev.lscythe.samples.midrow.core.designsystem.component.LocalSnackbarHostState
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowSnackbarHost
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
+import dev.lscythe.samples.midrow.core.ui.LocalBottomBarInsets
 import dev.lscythe.samples.midrow.core.ui.WindowWidth
 import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
 import dev.lscythe.samples.midrow.feature.details.navigation.DetailsDestination
@@ -88,11 +89,8 @@ private fun BoxScope.MidrowPages(appState: MidrowAppState) {
     val railInsets = remember {
         NavigationInsets(start = { if (isCompact) 0 else railWidth }, bottom = { 0 })
     }
-    val tabInsets = remember {
-        NavigationInsets(
-            start = { if (isCompact) 0 else railWidth },
-            bottom = { if (isCompact) barHeight else 0 }
-        )
+    val barInsets = remember {
+        NavigationInsets(start = { 0 }, bottom = { if (isCompact) barHeight else 0 })
     }
 
     // The rail and the bar come first in the layout, so the pages know their size at once.
@@ -122,23 +120,25 @@ private fun BoxScope.MidrowPages(appState: MidrowAppState) {
             onDestinationClick = appState::navigate
         )
     }
-    MidrowNavHost(
-        modifier = Modifier.fillMaxSize(),
-        navController = appState.navController,
-        onNavigate = appState::navigate,
-        onNavigateToSearch = appState::navigateToSearch,
-        onBackClick = { appState.onBackClick() },
-        onShowMessage = appState::showMessage,
-        tabInsets = tabInsets,
-        subpageInsets = railInsets
-    )
+    CompositionLocalProvider(LocalBottomBarInsets provides barInsets) {
+        MidrowNavHost(
+            modifier = Modifier.fillMaxSize(),
+            navController = appState.navController,
+            onNavigate = appState::navigate,
+            onNavigateToSearch = appState::navigateToSearch,
+            onBackClick = { appState.onBackClick() },
+            onShowMessage = appState::showMessage,
+            railInsets = railInsets
+        )
+    }
     // Details draws its own, above the wishlist button.
     if (!isDetails) {
         MidrowSnackbarHost(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .windowInsetsPadding(if (hasBottomBar) tabInsets else railInsets)
-                .windowInsetsPadding(WindowInsets.safeDrawing),
+                .windowInsetsPadding(if (hasBottomBar) barInsets else railInsets)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(bottom = 12.dp),
             snackbarHostState = appState.snackbarHostState
         )
     }

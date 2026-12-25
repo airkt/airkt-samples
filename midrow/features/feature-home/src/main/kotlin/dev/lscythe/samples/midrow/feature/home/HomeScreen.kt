@@ -20,10 +20,11 @@ package dev.lscythe.samples.midrow.feature.home
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -47,10 +48,11 @@ import dev.lscythe.samples.midrow.core.ui.MediaItem
 import dev.lscythe.samples.midrow.core.ui.MidrowContentOrError
 import dev.lscythe.samples.midrow.core.ui.MidrowMediaSwitch
 import dev.lscythe.samples.midrow.core.ui.MidrowPosterCard
+import dev.lscythe.samples.midrow.core.ui.MidrowPosterRail
 import dev.lscythe.samples.midrow.core.ui.MidrowPosterRailSkeleton
 import dev.lscythe.samples.midrow.core.ui.MidrowRail
 import dev.lscythe.samples.midrow.core.ui.MidrowRankedList
-import dev.lscythe.samples.midrow.core.ui.MidrowRankedRowSkeleton
+import dev.lscythe.samples.midrow.core.ui.MidrowRankedListSkeleton
 import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
 import dev.lscythe.samples.midrow.core.ui.MidrowSection
 import dev.lscythe.samples.midrow.core.ui.MidrowSectionHeaderSkeleton
@@ -62,6 +64,8 @@ import dev.lscythe.samples.midrow.core.ui.WindowWidth
 import dev.lscythe.samples.midrow.core.ui.asMediaItem
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.core.ui.screenContentPadding
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 
 @Composable
 internal fun HomeRoute(
@@ -97,14 +101,17 @@ private fun HomeScreen(
 ) {
     var tab by rememberSaveable { mutableStateOf(MediaTab.Movies) }
     MidrowSwipeRefresh(
-        modifier = modifier.windowInsetsPadding(WindowInsets.safeDrawing),
+        modifier = modifier.windowInsetsPadding(
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+        ),
         isRefreshing = uiState.isLoading,
         onRefresh = onRefresh
     ) {
         MidrowContentOrError(
             error = uiState.error,
             onRetry = onRetry,
-            onOfflineModeClick = onOfflineModeClick.takeIf { uiState.hasContent }
+            onOfflineModeClick = onOfflineModeClick.takeIf { uiState.hasContent },
+            errorHeader = { HomeHeader(modifier = Modifier.padding(top = screenTopPadding())) }
         ) {
             HomeContent(
                 tab = tab,
@@ -181,14 +188,10 @@ private fun HomeContent(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(SectionGap),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 28.dp)
+        contentPadding = screenContentPadding(top = screenTopPadding())
     ) {
         item(key = "header") {
-            MidrowScreenHeader(
-                titleResourceId = R.string.midrow,
-                style = MidrowTheme.typography.brand,
-                hasMark = true
-            ) { MidrowMediaSwitch(selected = tab, onSelect = onTabSelect, modifier = it) }
+            HomeHeader { MidrowMediaSwitch(selected = tab, onSelect = onTabSelect, modifier = it) }
         }
         item(key = "$tab/leading") {
             if (isExpanded && upcoming != null) {
@@ -219,6 +222,21 @@ private fun HomeContent(
 }
 
 @Composable
+private fun HomeHeader(
+    modifier: Modifier = Modifier,
+    mediaSwitch: @Composable ((Modifier) -> Unit)? = null
+) {
+    MidrowScreenHeader(
+        modifier = modifier,
+        titleResourceId = R.string.midrow,
+        style = MidrowTheme.typography.brand,
+        hasMark = true,
+        gap = SectionGap,
+        mediaSwitch = mediaSwitch
+    )
+}
+
+@Composable
 private fun Section(
     section: HomeSection,
     onSeeAllClick: (MediaType.Common) -> Unit,
@@ -236,10 +254,7 @@ private fun Section(
             MidrowSectionHeaderSkeleton()
             when (section.mediaType) {
                 MediaType.Common.Upcoming -> MidrowUpcomingRailSkeleton()
-                MediaType.Common.TopRated -> Column(
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) { repeat(rankedCount()) { MidrowRankedRowSkeleton() } }
+                MediaType.Common.TopRated -> MidrowRankedListSkeleton(count = rankedCount())
                 else -> MidrowPosterRailSkeleton()
             }
         }
@@ -262,7 +277,7 @@ private fun SectionItems(section: HomeSection, onClick: (Int) -> Unit) {
             MidrowWideCard(item = it, onClick = { onClick(it.id) })
         }
 
-        else -> MidrowRail(items = section.items) {
+        else -> MidrowPosterRail(items = section.items) {
             MidrowPosterCard(item = it, onClick = { onClick(it.id) })
         }
     }

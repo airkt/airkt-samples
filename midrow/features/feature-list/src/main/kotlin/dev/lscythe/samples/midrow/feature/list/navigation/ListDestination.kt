@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
+import dev.lscythe.samples.midrow.core.ui.WithoutBottomBar
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.feature.list.ListRoute
 
@@ -58,12 +59,14 @@ fun NavGraphBuilder.listGraph(
         navArgument(ListDestination.tabArgument) { type = NavType.StringType }
     )
 ) {
-    ListRoute(
-        modifier = modifier,
-        onBackButtonClick = onBackButtonClick,
-        onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
-        onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }
-    )
+    WithoutBottomBar {
+        ListRoute(
+            modifier = modifier,
+            onBackButtonClick = onBackButtonClick,
+            onMovieClick = { onNavigateToDetailsDestination(MediaType.Details.Movie(it)) },
+            onTvShowClick = { onNavigateToDetailsDestination(MediaType.Details.TvShow(it)) }
+        )
+    }
 }
 
 private const val MediaTypeNullMessage = "Media type is null."

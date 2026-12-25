@@ -20,6 +20,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -55,7 +56,7 @@ fun MidrowSearchField(
             .fillMaxWidth()
             .border(
                 width = 2.dp,
-                color = if (isFocused) accent else Color.Transparent,
+                color = if (isFocused || query.isNotEmpty()) accent else Color.Transparent,
                 shape = MidrowTheme.shapes.button
             ),
         value = query,
@@ -69,7 +70,9 @@ fun MidrowSearchField(
         },
         leadingIcon = {
             MidrowIcon(
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier
+                    .padding(start = 18.dp, end = 12.dp)
+                    .size(22.dp),
                 iconResourceId = R.drawable.ic_search,
                 contentDescription = null
             )
@@ -79,7 +82,7 @@ fun MidrowSearchField(
         } else {
             {
                 MidrowIconButton(
-                    iconResourceId = R.drawable.ic_clear,
+                    iconResourceId = R.drawable.ic_close,
                     contentDescription = stringResource(id = R.string.clear_search),
                     onClick = { onQueryChange("") },
                     containerColor = Color.Transparent

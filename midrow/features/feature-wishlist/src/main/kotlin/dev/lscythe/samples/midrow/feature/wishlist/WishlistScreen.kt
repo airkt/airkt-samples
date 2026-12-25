@@ -22,11 +22,12 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -45,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowButton
@@ -63,8 +65,11 @@ import dev.lscythe.samples.midrow.core.ui.R
 import dev.lscythe.samples.midrow.core.ui.WindowWidth
 import dev.lscythe.samples.midrow.core.ui.common.MediaTab
 import dev.lscythe.samples.midrow.core.ui.currentWindowWidth
+import dev.lscythe.samples.midrow.core.ui.gridPosterRatio
 import dev.lscythe.samples.midrow.core.ui.mapper.NoMovieRuntimeValue
 import dev.lscythe.samples.midrow.core.ui.mapper.asNames
+import dev.lscythe.samples.midrow.core.ui.screenContentPadding
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 
 @Composable
 internal fun WishlistRoute(
@@ -79,12 +84,15 @@ internal fun WishlistRoute(
 
     Column(
         modifier = modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+            )
             .fillMaxSize()
     ) {
         MidrowScreenHeader(
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = screenTopPadding()),
             titleResourceId = R.string.wishlist,
+            gap = 18.dp,
             mediaSwitch = {
                 MidrowMediaSwitch(selected = tab, onSelect = { side -> tab = side }, modifier = it)
             }
@@ -198,6 +206,11 @@ private fun SavedTitles(
     onClick: (Int) -> Unit,
     emptyContent: @Composable () -> Unit
 ) {
+    val posterRatio = gridPosterRatio()
+    val isCompact = currentWindowWidth() == WindowWidth.Compact
+    val summaryStyle = MidrowTheme.typography.summary.let {
+        if (isCompact) it else it.copy(fontSize = 17.sp)
+    }
     MidrowSwipeRefresh(isRefreshing = isLoading, onRefresh = onRefresh) {
         val shown = when {
             titles.isNotEmpty() -> Shown.Titles
@@ -211,7 +224,7 @@ private fun SavedTitles(
                         Text(
                             text = summary,
                             color = MidrowTheme.colors.quietText,
-                            style = MidrowTheme.typography.summary
+                            style = summaryStyle
                         )
                     }
                     items(items = titles, key = SavedTitle::id) { saved ->
@@ -231,7 +244,7 @@ private fun SavedTitles(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .aspectRatio(PosterRatio)
+                                .aspectRatio(posterRatio)
                                 .midrowPlaceholder(
                                     color = MidrowTheme.colors.surface,
                                     shape = MidrowTheme.shapes.art
@@ -249,7 +262,6 @@ private fun SavedTitles(
 @Composable
 private fun PosterGrid(content: LazyGridScope.() -> Unit) {
     val windowWidth = currentWindowWidth()
-    val isCompact = windowWidth == WindowWidth.Compact
     LazyVerticalGrid(
         modifier = Modifier.fillMaxSize(),
         columns = GridCells.Fixed(
@@ -259,9 +271,17 @@ private fun PosterGrid(content: LazyGridScope.() -> Unit) {
                 WindowWidth.Expanded -> 5
             }
         ),
-        contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 28.dp),
-        horizontalArrangement = Arrangement.spacedBy(if (isCompact) 14.dp else 20.dp),
-        verticalArrangement = Arrangement.spacedBy(if (isCompact) 20.dp else 24.dp),
+        contentPadding = screenContentPadding(top = 18.dp, horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(
+            when (windowWidth) {
+                WindowWidth.Compact -> 14.dp
+                WindowWidth.Medium -> 11.dp
+                WindowWidth.Expanded -> 21.dp
+            }
+        ),
+        verticalArrangement = Arrangement.spacedBy(
+            if (windowWidth == WindowWidth.Compact) 20.dp else 24.dp
+        ),
         content = content
     )
 }
@@ -286,5 +306,4 @@ private fun NothingSaved(
     }
 }
 
-private const val PosterRatio = 2f / 3f
 private const val SkeletonCount = 6

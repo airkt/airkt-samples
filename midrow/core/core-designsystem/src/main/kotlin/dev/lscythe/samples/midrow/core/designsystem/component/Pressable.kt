@@ -23,15 +23,23 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 
 /** Clips to [shape] and shrinks a little while a finger is down. */
 fun Modifier.midrowPressable(
@@ -41,6 +49,7 @@ fun Modifier.midrowPressable(
 ): Modifier = composed {
     val interactionSource = remember { MutableInteractionSource() }
     shrinkOnPress(interactionSource)
+        .midrowFocusOutline(interactionSource, shape)
         .clip(shape)
         .clickable(
             interactionSource = interactionSource,
@@ -48,6 +57,27 @@ fun Modifier.midrowPressable(
             role = role,
             onClick = onClick
         )
+}
+
+fun Modifier.midrowFocusOutline(
+    interactionSource: InteractionSource,
+    shape: Shape
+): Modifier = composed {
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val color = MidrowTheme.colors.accent
+    if (!isFocused) return@composed this
+    drawWithContent {
+        drawContent()
+        val outset = (FocusOutlineGap + FocusOutlineWidth / 2).toPx()
+        val outlined = Size(width = size.width + 2 * outset, height = size.height + 2 * outset)
+        translate(left = -outset, top = -outset) {
+            drawOutline(
+                outline = shape.createOutline(outlined, layoutDirection, this),
+                color = color,
+                style = Stroke(width = FocusOutlineWidth.toPx())
+            )
+        }
+    }
 }
 
 internal fun Modifier.shrinkOnPress(interactionSource: InteractionSource): Modifier = composed {
@@ -67,3 +97,5 @@ internal fun Modifier.shrinkOnPress(interactionSource: InteractionSource): Modif
 }
 
 private const val PressedScale = 0.96f
+private val FocusOutlineGap = 2.dp
+private val FocusOutlineWidth = 3.dp

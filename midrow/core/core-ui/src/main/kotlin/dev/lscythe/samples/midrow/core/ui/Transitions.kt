@@ -21,6 +21,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -41,13 +42,14 @@ fun MidrowMediaSides(
     }
 }
 
-/** Shows [content], or the full error view while there is an [error]. */
+/** Shows [content], or [errorHeader] and the full error view while there is an [error]. */
 @Composable
 fun MidrowContentOrError(
     error: Throwable?,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     onOfflineModeClick: (() -> Unit)? = null,
+    errorHeader: @Composable () -> Unit = {},
     content: @Composable () -> Unit
 ) {
     AnimatedContent(
@@ -60,12 +62,15 @@ fun MidrowContentOrError(
         if (shownError == null) {
             content()
         } else {
-            MidrowErrorView(
-                modifier = Modifier.fillMaxSize(),
-                message = shownError.asUserMessage(),
-                onRetry = onRetry,
-                onOfflineModeClick = onOfflineModeClick
-            )
+            Column {
+                errorHeader()
+                MidrowErrorView(
+                    modifier = Modifier.fillMaxSize(),
+                    message = shownError.asUserMessage(),
+                    onRetry = onRetry,
+                    onOfflineModeClick = onOfflineModeClick
+                )
+            }
         }
     }
 }

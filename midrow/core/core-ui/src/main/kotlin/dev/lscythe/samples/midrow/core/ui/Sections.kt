@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.midrow.core.designsystem.component.MidrowIconButton
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
@@ -85,14 +86,29 @@ fun MidrowSectionHeader(
 }
 
 @Composable
-fun <T> MidrowRail(
+fun <T> MidrowPosterRail(
     items: List<T>,
     modifier: Modifier = Modifier,
     itemContent: @Composable (T) -> Unit
 ) {
+    MidrowRail(
+        items = items,
+        modifier = modifier,
+        gap = if (currentWindowWidth() == WindowWidth.Compact) 12.dp else 16.dp,
+        itemContent = itemContent
+    )
+}
+
+@Composable
+fun <T> MidrowRail(
+    items: List<T>,
+    modifier: Modifier = Modifier,
+    gap: Dp = 12.dp,
+    itemContent: @Composable (T) -> Unit
+) {
     LazyRow(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(gap),
         contentPadding = PaddingValues(horizontal = 20.dp)
     ) {
         items(items = items) { itemContent(it) }
@@ -107,10 +123,21 @@ fun MidrowRankedList(
 ) {
     Column(
         modifier = modifier.padding(start = 14.dp, end = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(rankedRowGap())
     ) {
         items.forEachIndexed { index, item ->
             MidrowRankedRow(rank = index + 1, item = item, onClick = { onClick(item.id) })
         }
     }
 }
+
+@Composable
+fun MidrowRankedListSkeleton(count: Int, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(rankedRowGap())
+    ) { repeat(count) { MidrowRankedRowSkeleton() } }
+}
+
+@Composable
+private fun rankedRowGap() = if (currentWindowWidth() == WindowWidth.Compact) 14.dp else 17.dp

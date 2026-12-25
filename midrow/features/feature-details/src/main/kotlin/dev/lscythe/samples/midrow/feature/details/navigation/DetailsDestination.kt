@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import dev.lscythe.samples.midrow.core.model.MediaType
 import dev.lscythe.samples.midrow.core.navigation.MidrowNavigationDestination
+import dev.lscythe.samples.midrow.core.ui.WithoutBottomBar
 import dev.lscythe.samples.midrow.feature.details.DetailsRoute
 
 object DetailsDestination : MidrowNavigationDestination {
@@ -53,10 +54,12 @@ fun NavGraphBuilder.detailsGraph(
         navArgument(DetailsDestination.mediaTypeArgument) { type = NavType.StringType }
     )
 ) {
-    DetailsRoute(
-        onBackButtonClick = onBackButtonClick,
-        onShowMessage = onShowMessage
-    )
+    WithoutBottomBar {
+        DetailsRoute(
+            onBackButtonClick = onBackButtonClick,
+            onShowMessage = onShowMessage
+        )
+    }
 }
 
 private const val MediaIdNullMessage = "Media id is null."
