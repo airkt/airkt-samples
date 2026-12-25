@@ -28,7 +28,7 @@ plugins {
     alias(libs.plugins.aboutlibraries.android)
 }
 
-val appVersion = "1.0.0" // x-release-please-version
+val appVersion = "1.0.1" // x-release-please-version
 
 android {
     namespace = "dev.lscythe.samples.midrow"
