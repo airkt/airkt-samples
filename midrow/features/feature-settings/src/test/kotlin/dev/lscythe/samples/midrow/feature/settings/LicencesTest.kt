@@ -17,9 +17,11 @@
 package dev.lscythe.samples.midrow.feature.settings
 
 import com.mikepenz.aboutlibraries.entity.Library
+import com.mikepenz.aboutlibraries.entity.License
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 
 class LicencesTest : FunSpec({
     test("Cinemax and the fonts come before the libraries, which are sorted by name") {
@@ -33,6 +35,14 @@ class LicencesTest : FunSpec({
 
         libraries.inReadingOrder().map(Library::name) shouldBe
             listOf("Cinemax", "Gabarito", "Figtree", "Activity", "okhttp")
+    }
+
+    test("a library without a version shows only its licence") {
+        val apache = License(name = "Apache License 2.0", url = null, hash = "Apache-2.0")
+
+        listOf(null, "", "2.1.5").map { version ->
+            library("a:b", "B").copy(artifactVersion = version, licenses = persistentSetOf(apache)).detail
+        } shouldBe listOf("Apache License 2.0", "Apache License 2.0", "2.1.5, Apache License 2.0")
     }
 })
 

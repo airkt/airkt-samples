@@ -54,6 +54,7 @@ import com.mikepenz.aboutlibraries.entity.License
 import dev.lscythe.samples.midrow.core.designsystem.theme.MidrowTheme
 import dev.lscythe.samples.midrow.core.ui.MidrowScreenHeader
 import dev.lscythe.samples.midrow.core.ui.R
+import dev.lscythe.samples.midrow.core.ui.screenTopPadding
 
 @Composable
 internal fun LicencesRoute(
@@ -76,14 +77,14 @@ internal fun LicencesRoute(
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         MidrowScreenHeader(
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = screenTopPadding()),
             titleResourceId = R.string.open_source_licences,
             style = MidrowTheme.typography.screenTitle,
             onBackClick = onBackButtonClick
         )
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp)
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp)
         ) {
             itemsIndexed(items = libraries, key = { _, library -> library.uniqueId }) { index, library ->
                 SettingsRow(
@@ -147,13 +148,13 @@ private fun cardSliceShape(isFirst: Boolean, isLast: Boolean) = with(MidrowTheme
     )
 }
 
-private val Library.detail: String
+internal val Library.detail: String
     get() {
         val licenceNames = licenses.joinToString(transform = License::name)
         val copyright = description?.takeIf { it.startsWith(prefix = "Copyright") }
         return if (copyright != null) {
             "$copyright\n$licenceNames"
         } else {
-            listOfNotNull(artifactVersion, licenceNames).joinToString()
+            listOfNotNull(artifactVersion?.ifEmpty { null }, licenceNames).joinToString()
         }
     }

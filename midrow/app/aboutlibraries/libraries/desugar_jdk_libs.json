@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.android.tools:desugar_jdk_libs",
+  "name": "desugar_jdk_libs",
+  "description": "Small subset of OpenJDK libraries",
+  "website": "https://github.com/google/desugar_jdk_libs",
+  "developers": [{ "name": "Google and the OpenJDK contributors" }],
+  "licenses": ["GPL-2.0-only", "Classpath-exception-2.0"]
+}
