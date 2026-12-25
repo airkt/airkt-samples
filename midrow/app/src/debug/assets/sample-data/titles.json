@@ -1,0 +1,220 @@
+{
+  "lists": {
+    "movie/upcoming": [7, 8, 9],
+    "movie/top_rated": [1, 2, 3, 4],
+    "movie/popular": [4, 5, 6, 2, 3, 1, 9, 7],
+    "movie/now_playing": [5, 2, 4],
+    "discover/movie": [3, 1, 6, 2, 5, 4, 8, 9],
+    "trending/movie/day": [2, 5, 4, 7, 1, 6, 3, 8],
+    "tv/top_rated": [101, 102, 103],
+    "tv/popular": [102, 103, 101],
+    "tv/on_the_air": [101, 102],
+    "discover/tv": [102, 101, 103],
+    "trending/tv/day": [103, 102, 101]
+  },
+  "defaults": {
+    "movie": {
+      "adult": false,
+      "budget": 0,
+      "original_language": "en",
+      "original_title": "",
+      "popularity": 100.0,
+      "production_companies": [],
+      "production_countries": [],
+      "revenue": 0,
+      "spoken_languages": [],
+      "status": "Released",
+      "video": false,
+      "vote_count": 1000,
+      "credits": { "cast": [], "crew": [] }
+    },
+    "tv": {
+      "adult": false,
+      "created_by": [],
+      "episode_run_time": [45],
+      "homepage": "",
+      "in_production": true,
+      "languages": ["en"],
+      "networks": [],
+      "number_of_episodes": 8,
+      "number_of_seasons": 1,
+      "origin_country": ["US"],
+      "original_language": "en",
+      "original_name": "",
+      "popularity": 100.0,
+      "production_companies": [],
+      "production_countries": [],
+      "seasons": [],
+      "spoken_languages": [],
+      "status": "Returning Series",
+      "tagline": "",
+      "type": "Scripted",
+      "vote_count": 1000,
+      "credits": { "cast": [], "crew": [] }
+    }
+  },
+  "movie": [
+    {
+      "id": 1,
+      "title": "The Quiet Kiln",
+      "overview": "A potter returns to her late teacher’s workshop and finds that one kiln has been fired every night since the funeral. As the first pieces come out of the ash, the village starts to recognise the faces on them.",
+      "release_date": "2026-10-09",
+      "runtime": 118,
+      "vote_average": 8.4,
+      "genres": [{ "id": 18, "name": "Drama" }, { "id": 9648, "name": "Mystery" }],
+      "poster_path": "/the-quiet-kiln.webp",
+      "backdrop_path": "/the-quiet-kiln-wide.webp",
+      "credits": {
+        "cast": [
+          { "id": 11, "name": "Ines Morrow", "character": "Hana", "order": 0, "profile_path": "/person-1.webp", "adult": false, "credit_id": "c11", "known_for_department": "Acting", "original_name": "Ines Morrow", "popularity": 1.0 },
+          { "id": 12, "name": "Tomas Reed", "character": "Elias", "order": 1, "profile_path": "/person-2.webp", "adult": false, "credit_id": "c12", "known_for_department": "Acting", "original_name": "Tomas Reed", "popularity": 1.0 },
+          { "id": 13, "name": "Yuki Arden", "character": "The teacher", "order": 2, "profile_path": "/person-3.webp", "adult": false, "credit_id": "c13", "known_for_department": "Acting", "original_name": "Yuki Arden", "popularity": 1.0 },
+          { "id": 14, "name": "Pim Okoro", "character": "Sal", "order": 3, "profile_path": "/person-4.webp", "adult": false, "credit_id": "c14", "known_for_department": "Acting", "original_name": "Pim Okoro", "popularity": 1.0 },
+          { "id": 15, "name": "Noor Blythe", "character": "Mara", "order": 4, "profile_path": "/person-5.webp", "adult": false, "credit_id": "c15", "known_for_department": "Acting", "original_name": "Noor Blythe", "popularity": 1.0 },
+          { "id": 16, "name": "Otto Lund", "character": "The baker", "order": 5, "profile_path": "/person-6.webp", "adult": false, "credit_id": "c16", "known_for_department": "Acting", "original_name": "Otto Lund", "popularity": 1.0 },
+          { "id": 17, "name": "Isla Fenn", "character": "Young Hana", "order": 6, "profile_path": "/person-1.webp", "adult": false, "credit_id": "c17", "known_for_department": "Acting", "original_name": "Isla Fenn", "popularity": 1.0 },
+          { "id": 18, "name": "Remy Cho", "character": "Jonas", "order": 7, "profile_path": "/person-2.webp", "adult": false, "credit_id": "c18", "known_for_department": "Acting", "original_name": "Remy Cho", "popularity": 1.0 }
+        ],
+        "crew": [
+          { "id": 21, "name": "Lena Voss", "job": "Director", "department": "Directing", "profile_path": "/person-4.webp", "adult": false, "credit_id": "c21", "known_for_department": "Directing", "original_name": "Lena Voss", "popularity": 1.0 },
+          { "id": 22, "name": "Arlo Finch", "job": "Writer", "department": "Writing", "profile_path": "/person-5.webp", "adult": false, "credit_id": "c22", "known_for_department": "Writing", "original_name": "Arlo Finch", "popularity": 1.0 },
+          { "id": 23, "name": "Mira Sol", "job": "Composer", "department": "Sound", "profile_path": "/person-6.webp", "adult": false, "credit_id": "c23", "known_for_department": "Sound", "original_name": "Mira Sol", "popularity": 1.0 },
+          { "id": 24, "name": "Jun Hale", "job": "Editor", "department": "Editing", "profile_path": "/person-1.webp", "adult": false, "credit_id": "c24", "known_for_department": "Editing", "original_name": "Jun Hale", "popularity": 1.0 },
+          { "id": 25, "name": "Tess Aldo", "job": "Camera", "department": "Camera", "profile_path": "/person-6.webp", "adult": false, "credit_id": "c25", "known_for_department": "Camera", "original_name": "Tess Aldo", "popularity": 1.0 },
+          { "id": 26, "name": "Kit Rowan", "job": "Producer", "department": "Production", "profile_path": "/person-1.webp", "adult": false, "credit_id": "c26", "known_for_department": "Production", "original_name": "Kit Rowan", "popularity": 1.0 },
+          { "id": 27, "name": "Bea Norr", "job": "Sound", "department": "Sound", "profile_path": "/person-2.webp", "adult": false, "credit_id": "c27", "known_for_department": "Sound", "original_name": "Bea Norr", "popularity": 1.0 },
+          { "id": 28, "name": "Leo Marsh", "job": "Costumes", "department": "Costume & Make-Up", "profile_path": "/person-3.webp", "adult": false, "credit_id": "c28", "known_for_department": "Costume & Make-Up", "original_name": "Leo Marsh", "popularity": 1.0 }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Monsoon Radio",
+      "overview": "Two rival presenters share one studio, and one microphone, through the longest rain in years.",
+      "release_date": "2023-08-18",
+      "runtime": 112,
+      "vote_average": 8.3,
+      "genres": [{ "id": 10749, "name": "Romance" }, { "id": 10402, "name": "Music" }],
+      "poster_path": "/monsoon-radio.webp",
+      "backdrop_path": "/monsoon-radio-wide.webp"
+    },
+    {
+      "id": 3,
+      "title": "The Cold Ferry",
+      "overview": "A detective has one crossing, four hours and ninety passengers to find out who is not on the list.",
+      "release_date": "2024-09-27",
+      "runtime": 124,
+      "vote_average": 7.9,
+      "genres": [{ "id": 80, "name": "Crime" }, { "id": 18, "name": "Drama" }],
+      "poster_path": "/the-cold-ferry.webp",
+      "backdrop_path": "/the-cold-ferry-wide.webp"
+    },
+    {
+      "id": 5,
+      "title": "Low Orbit Laundry",
+      "overview": "Two sisters run the only laundromat on a mining moon, and the only one with a secret in the dryer.",
+      "release_date": "2025-06-20",
+      "runtime": 101,
+      "vote_average": 7.2,
+      "genres": [{ "id": 35, "name": "Comedy" }, { "id": 878, "name": "Science Fiction" }],
+      "poster_path": "/low-orbit-laundry.webp",
+      "backdrop_path": "/low-orbit-laundry-wide.webp"
+    },
+    {
+      "id": 4,
+      "title": "Last Bus to Lembah",
+      "overview": "The driver of the last night service counts eleven passengers aboard, and twelve getting off.",
+      "release_date": "2025-11-14",
+      "runtime": 97,
+      "vote_average": 7.6,
+      "genres": [{ "id": 53, "name": "Thriller" }],
+      "poster_path": "/last-bus-to-lembah.webp",
+      "backdrop_path": "/last-bus-to-lembah-wide.webp"
+    },
+    {
+      "id": 6,
+      "title": "Salt Harbor Nights",
+      "overview": "The last keeper of a lighthouse gets a new neighbour on the day it is due to be switched off.",
+      "release_date": "2022-05-13",
+      "runtime": 106,
+      "vote_average": 7.5,
+      "genres": [{ "id": 18, "name": "Drama" }, { "id": 10749, "name": "Romance" }],
+      "poster_path": "/salt-harbor-nights.webp",
+      "backdrop_path": "/salt-harbor-nights-wide.webp"
+    },
+    {
+      "id": 7,
+      "title": "Nine Lanterns",
+      "overview": "Every lantern in the valley holds a promise. A boy sets out to return the one that was never kept.",
+      "release_date": "2027-01-16",
+      "runtime": 109,
+      "vote_average": 0.0,
+      "vote_count": 0,
+      "status": "Post Production",
+      "genres": [{ "id": 14, "name": "Fantasy" }, { "id": 10751, "name": "Family" }],
+      "poster_path": "/nine-lanterns.webp",
+      "backdrop_path": "/nine-lanterns-wide.webp"
+    },
+    {
+      "id": 8,
+      "title": "Goat Season",
+      "overview": "A city lawyer inherits a mountain farm, forty goats and a lawsuit brought by the neighbours.",
+      "release_date": "2027-01-23",
+      "runtime": 92,
+      "vote_average": 0.0,
+      "vote_count": 0,
+      "status": "Post Production",
+      "genres": [{ "id": 35, "name": "Comedy" }],
+      "poster_path": "/goat-season.webp",
+      "backdrop_path": "/goat-season-wide.webp"
+    },
+    {
+      "id": 9,
+      "title": "Kite Weather",
+      "overview": "A girl who is afraid of heights builds the biggest kite on the coast.",
+      "release_date": "2027-02-06",
+      "runtime": 88,
+      "vote_average": 0.0,
+      "vote_count": 0,
+      "status": "Post Production",
+      "genres": [{ "id": 16, "name": "Animation" }, { "id": 10751, "name": "Family" }],
+      "poster_path": "/kite-weather.webp",
+      "backdrop_path": "/kite-weather-wide.webp"
+    }
+  ],
+  "tv": [
+    {
+      "id": 101,
+      "name": "Table for Ghosts",
+      "overview": "A failing restaurant finds its most loyal customers. They tip well, and they never leave.",
+      "first_air_date": "2025-03-04",
+      "episode_run_time": [44],
+      "vote_average": 8.6,
+      "genres": [{ "id": 35, "name": "Comedy" }, { "id": 18, "name": "Drama" }],
+      "poster_path": "/table-for-ghosts.webp",
+      "backdrop_path": "/table-for-ghosts-wide.webp"
+    },
+    {
+      "id": 102,
+      "name": "Fernlight",
+      "overview": "Botanists sent to map a forest find that the forest has been mapping them.",
+      "first_air_date": "2026-04-12",
+      "episode_run_time": [52],
+      "vote_average": 8.2,
+      "genres": [{ "id": 10765, "name": "Sci-Fi & Fantasy" }],
+      "poster_path": "/fernlight.webp",
+      "backdrop_path": "/fernlight-wide.webp"
+    },
+    {
+      "id": 103,
+      "name": "The Map Thieves of Orra",
+      "overview": "Four forgers steal a country, one province at a time.",
+      "first_air_date": "2024-02-08",
+      "episode_run_time": [48],
+      "vote_average": 7.8,
+      "genres": [{ "id": 10759, "name": "Action & Adventure" }],
+      "poster_path": "/the-map-thieves-of-orra.webp",
+      "backdrop_path": "/the-map-thieves-of-orra-wide.webp"
+    }
+  ]
+}

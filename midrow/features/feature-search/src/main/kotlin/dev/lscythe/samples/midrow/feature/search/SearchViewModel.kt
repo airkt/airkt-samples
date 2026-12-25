@@ -1,0 +1,182 @@
+/*
+ * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.lscythe.samples.midrow.feature.search
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.paging.cachedIn
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.lscythe.samples.midrow.core.common.result.handle
+import dev.lscythe.samples.midrow.core.domain.model.MovieModel
+import dev.lscythe.samples.midrow.core.domain.model.TvShowModel
+import dev.lscythe.samples.midrow.core.domain.usecase.GetMoviesUseCase
+import dev.lscythe.samples.midrow.core.domain.usecase.GetTvShowsUseCase
+import dev.lscythe.samples.midrow.core.domain.usecase.SearchMoviesUseCase
+import dev.lscythe.samples.midrow.core.domain.usecase.SearchTvShowsUseCase
+import dev.lscythe.samples.midrow.core.model.MediaType
+import dev.lscythe.samples.midrow.core.ui.common.EventHandler
+import dev.lscythe.samples.midrow.core.ui.mapper.asMediaTypeModel
+import dev.lscythe.samples.midrow.core.ui.mapper.asMovie
+import dev.lscythe.samples.midrow.core.ui.mapper.asTvShow
+import dev.lscythe.samples.midrow.core.ui.mapper.pagingMap
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@Suppress("TooManyFunctions")
+@HiltViewModel
+class SearchViewModel @Inject constructor(
+    private val getMoviesUseCase: GetMoviesUseCase,
+    private val getTvShowsUseCase: GetTvShowsUseCase,
+    private val searchMoviesUseCase: SearchMoviesUseCase,
+    private val searchTvShowsUseCase: SearchTvShowsUseCase
+) : ViewModel(), EventHandler<SearchEvent> {
+    private val _uiState = MutableStateFlow(SearchUiState())
+    val uiState = _uiState.asStateFlow()
+
+    private var searchJob: Job? = null
+    private var contentJobs = loadContent()
+
+    override fun onEvent(event: SearchEvent) = when (event) {
+        is SearchEvent.ChangeQuery -> onQueryChange(event.value)
+        SearchEvent.Refresh -> onRefresh()
+        SearchEvent.Retry -> onRetry()
+        SearchEvent.ClearError -> onClearError()
+    }
+
+    private fun onQueryChange(query: String) {
+        val isSearching = query.isNotBlank()
+        _uiState.update {
+            it.copy(query = query, isSearching = isSearching)
+        }
+        searchDebounced(query)
+    }
+
+    private fun searchDebounced(query: String) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(SEARCH_DEBOUNCE_DURATION)
+            search(query)
+        }
+    }
+
+    private fun search(query: String) = _uiState.update {
+        val searchMovies = if (it.isSearching) {
+            searchMoviesUseCase(query)
+                .pagingMap(MovieModel::asMovie)
+                .cachedIn(viewModelScope)
+        } else {
+            emptyFlow()
+        }
+
+        val searchTvShows = if (it.isSearching) {
+            searchTvShowsUseCase(query)
+                .pagingMap(TvShowModel::asTvShow)
+                .cachedIn(viewModelScope)
+        } else {
+            emptyFlow()
+        }
+
+        it.copy(
+            searchMovies = searchMovies,
+            searchTvShows = searchTvShows
+        )
+    }
+
+    private fun loadContent() = listOf(
+        loadMovies(MediaType.Movie.Discover),
+        loadMovies(MediaType.Movie.Trending),
+        loadTvShows(MediaType.TvShow.Discover),
+        loadTvShows(MediaType.TvShow.Trending)
+    )
+
+    private fun onRefresh() {
+        contentJobs.forEach(Job::cancel)
+        contentJobs = loadContent()
+    }
+
+    private fun onRetry() {
+        onClearError()
+        onRefresh()
+    }
+
+    private fun onClearError() = _uiState.update { it.copy(error = null) }
+
+    private fun loadMovies(mediaType: MediaType.Movie) = viewModelScope.launch {
+        getMoviesUseCase(mediaType.asMediaTypeModel()).handle {
+            onLoading { movies ->
+                _uiState.update {
+                    it.copy(
+                        movies = it.movies + (
+                            mediaType to movies?.map(MovieModel::asMovie).orEmpty()
+                            ),
+                        loadStates = it.loadStates + (mediaType to true)
+                    )
+                }
+            }
+            onSuccess { movies ->
+                _uiState.update {
+                    it.copy(
+                        movies = it.movies + (mediaType to movies.map(MovieModel::asMovie)),
+                        loadStates = it.loadStates + (mediaType to false)
+                    )
+                }
+            }
+            onFailure { error -> handleFailure(error = error, mediaType = mediaType) }
+        }
+    }
+
+    private fun loadTvShows(mediaType: MediaType.TvShow) = viewModelScope.launch {
+        getTvShowsUseCase(mediaType.asMediaTypeModel()).handle {
+            onLoading { tvShows ->
+                _uiState.update {
+                    it.copy(
+                        tvShows = it.tvShows + (
+                            mediaType to tvShows?.map(TvShowModel::asTvShow).orEmpty()
+                            ),
+                        loadStates = it.loadStates + (mediaType to true)
+                    )
+                }
+            }
+            onSuccess { tvShows ->
+                _uiState.update {
+                    it.copy(
+                        tvShows = it.tvShows + (mediaType to tvShows.map(TvShowModel::asTvShow)),
+                        loadStates = it.loadStates + (mediaType to false)
+                    )
+                }
+            }
+            onFailure { error -> handleFailure(error = error, mediaType = mediaType) }
+        }
+    }
+
+    private fun handleFailure(error: Throwable, mediaType: MediaType) =
+        _uiState.update {
+            it.copy(
+                error = error,
+                loadStates = it.loadStates + (mediaType to false)
+            )
+        }
+}
+
+private const val SEARCH_DEBOUNCE_DURATION = 500L

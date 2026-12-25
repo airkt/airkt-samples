@@ -1,0 +1,33 @@
+/*
+ * Copyright 2022 Afig Aliyev
+ * Modified by AirKt for Midrow, 2026.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+plugins {
+    id("midrow.android.library")
+    id("midrow.android.library.compose")
+}
+
+android.namespace = "dev.lscythe.samples.midrow.core.designsystem"
+
+dependencies {
+    api(libs.bundles.androidx.compose)
+    api(libs.coil.compose)
+
+    implementation(libs.androidx.compose.material)
+
+    debugApi(libs.androidx.compose.ui.tooling)
+    debugApi(libs.androidx.compose.ui.test.manifest)
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Midrow. Light theme colors. Same names in values and values-night. -->
+<resources>
+    <color name="midrow_ground">#FFF0F3</color>
+    <color name="midrow_surface">#FFFFFF</color>
+    <color name="midrow_raised">#FFDAE4</color>
+    <color name="midrow_line">#F0BFCD</color>
+    <color name="midrow_text">#10261F</color>
+    <color name="midrow_text_quiet">#4F665D</color>
+    <color name="midrow_accent">#12483B</color>
+    <color name="midrow_on_accent">#FFF0F3</color>
+    <color name="midrow_accent_second">#1F6553</color>
+    <color name="midrow_seat_arm">#FF9FBE</color>
+    <color name="midrow_star">#8A5200</color>
+    <color name="midrow_error">#A3301A</color>
+    <color name="midrow_scene_beam">#FFDDE6</color>
+    <color name="midrow_scene_seat_in_beam">#F3BCCB</color>
+    <color name="midrow_scene_cushion_in_beam">#EDADBF</color>
+    <color name="midrow_scene_seat">#F3BCCB</color>
+    <color name="midrow_scene_cushion">#EDADBF</color>
+    <color name="midrow_no_artwork_beam">#FFEAF0</color>
+    <!-- The same in both themes -->
+    <color name="midrow_splash">#12483B</color>
+</resources>

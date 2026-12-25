@@ -1,0 +1,8 @@
+{
+  "uniqueId": "font:gabarito",
+  "name": "Gabarito",
+  "description": "Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)",
+  "website": "https://github.com/naipefoundry/gabarito",
+  "developers": [{ "name": "The Gabarito Project Authors" }],
+  "licenses": ["OFL-1.1"]
+}
