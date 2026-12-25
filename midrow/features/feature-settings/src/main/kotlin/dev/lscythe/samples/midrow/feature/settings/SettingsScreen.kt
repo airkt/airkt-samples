@@ -153,10 +153,20 @@ private fun AppCard(modifier: Modifier = Modifier) {
             }
         }
         HorizontalDivider(thickness = 2.dp, color = MidrowTheme.colors.divider)
-        Text(
-            text = stringResource(id = R.string.tmdb_attribution),
-            style = MidrowTheme.typography.small
-        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                modifier = Modifier.size(width = 76.dp, height = 48.dp),
+                painter = painterResource(id = R.drawable.logo_tmdb),
+                contentDescription = null
+            )
+            Text(
+                text = stringResource(id = R.string.tmdb_attribution),
+                style = MidrowTheme.typography.small
+            )
+        }
     }
 }
 

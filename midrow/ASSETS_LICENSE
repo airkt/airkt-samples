@@ -1,4 +1,6 @@
 All font files are licensed under the SIL Open Font License, Version 1.1.
+The TMDB logo (core/core-ui/src/main/res/drawable/logo_tmdb.xml) belongs to TMDB. It is not licensed here:
+use it only under TMDB's terms, https://www.themoviedb.org/api-terms-of-use, and do not alter it.
 All other files are licensed under the Apache License, Version 2.0.
 
 Figtree: licenses/figtree-OFL.txt
