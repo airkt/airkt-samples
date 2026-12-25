@@ -37,7 +37,7 @@ class AndroidBenchmarkConventionPlugin : Plugin<Project> {
 
             @Suppress("MagicNumber")
             defaultConfig {
-                minSdk = 23
+                minSdk = libs.versions.android.minSdk.get().toInt()
                 targetSdk = libs.versions.android.targetSdk.get().toInt()
 
                 testOptions.managedDevices.devices.create<ManagedVirtualDevice>("pixel2Api31") {
