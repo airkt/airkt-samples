@@ -31,9 +31,9 @@ AirCast (`dev.airkt.app.aircast`) is an Android podcast app built with Jetpack C
 ## Build & Test
 
 ```bash
-./gradlew :mobile:assembleDebug
-./gradlew :mobile:assembleRelease
-./gradlew testDebugUnitTest
+./gradlew :mobile:installDebug
+mise run aircast:verify
+mise run aircast:release
 ```
 
 ## Release Signing

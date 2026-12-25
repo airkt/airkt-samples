@@ -1,0 +1,28 @@
+[tools]
+java = "temurin-21"
+
+[tasks."aircast:verify"]
+description = "AirCast's tests and lint, and a release build without a key"
+dir = "{{config_root}}/aircast"
+# No spotlessCheck: its header file would replace AirKt's copyright with AOSP's.
+run = "./gradlew testDebugUnitTest :mobile:lintDebug :mobile:assembleRelease"
+
+[tasks."aircast:release"]
+description = "Build AirCast's release APK and app bundle"
+dir = "{{config_root}}/aircast"
+run = "./gradlew :mobile:assembleRelease :mobile:bundleRelease"
+
+[tasks."midrow:verify"]
+description = "Every Midrow check, and an optimized build without a TMDB key"
+dir = "{{config_root}}/midrow"
+run = "./gradlew detekt spotlessCheck testDebugUnitTest :app:lintDebug :app:assembleBenchmark"
+
+[tasks."midrow:install"]
+description = "Install Midrow's debug build on a connected device"
+dir = "{{config_root}}/midrow"
+run = "./gradlew :app:installDebug"
+
+[tasks."midrow:release"]
+description = "Build Midrow's release APK and app bundle"
+dir = "{{config_root}}/midrow"
+run = "./gradlew :app:assembleRelease :app:bundleRelease"

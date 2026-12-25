@@ -55,14 +55,18 @@ private fun BaseAppModuleExtension.createSigningConfigFromProperties(
     name: String,
     properties: Properties
 ): SigningConfig? {
+    fun signingValue(property: String, environmentVariable: String) =
+        properties.getProperty(property)
+            ?: target.providers.environmentVariable(environmentVariable).orNull.orEmpty()
+
     val keystore = mapOf(
-        "keyAlias" to properties.getProperty("keyAlias"),
-        "keyPassword" to properties.getProperty("keyPassword"),
-        "storeFile" to properties.getProperty("storeFile"),
-        "storePassword" to properties.getProperty("storePassword")
+        "keyAlias" to signingValue("keyAlias", "MIDROW_KEY_ALIAS"),
+        "keyPassword" to signingValue("keyPassword", "MIDROW_KEY_PASSWORD"),
+        "storeFile" to signingValue("storeFile", "MIDROW_KEYSTORE_PATH"),
+        "storePassword" to signingValue("storePassword", "MIDROW_KEYSTORE_PASSWORD")
     )
 
-    if (keystore.values.any(String::isNullOrBlank)) return null
+    if (keystore.values.any(String::isBlank)) return null
 
     return signingConfigs.create(name) {
         keyAlias = keystore.getValue("keyAlias")

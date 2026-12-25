@@ -18,6 +18,8 @@
 <lint>
     <issue id="AndroidGradlePluginVersion" severity="ignore" />
     <issue id="GradleDependency" severity="ignore" />
+    <!-- Midrow targets 36 on purpose, and lint knows a newer version. -->
+    <issue id="OldTargetApi" severity="ignore" />
     <!-- Full-width scenes and the splash, which Android wants at 288 dp. They are not icons. -->
     <issue id="VectorRaster">
         <ignore path="**/drawable/scene_*.xml" />

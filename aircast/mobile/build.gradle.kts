@@ -25,6 +25,8 @@ plugins {
     alias(libs.plugins.compose)
 }
 
+val appVersion = "1.0.0" // x-release-please-version
+
 android {
     compileSdk =
         libs.versions.compileSdk
@@ -43,8 +45,12 @@ android {
             libs.versions.targetSdk
                 .get()
                 .toInt()
-        versionCode = 1
-        versionName = "1.0.0"
+        versionName = appVersion
+        versionCode =
+            appVersion.split(".").map(String::toInt).fold(0) { code, part ->
+                require(part < 100) { "Each part of the version must stay below 100: $appVersion" }
+                code * 100 + part
+            }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

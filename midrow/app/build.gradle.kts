@@ -28,13 +28,18 @@ plugins {
     alias(libs.plugins.aboutlibraries.android)
 }
 
+val appVersion = "1.0.0" // x-release-please-version
+
 android {
     namespace = "dev.lscythe.samples.midrow"
 
     defaultConfig {
         applicationId = "dev.lscythe.samples.midrow"
-        versionCode = 1
-        versionName = "1.0"
+        versionName = appVersion
+        versionCode = appVersion.split(".").map(String::toInt).fold(0) { code, part ->
+            require(part < 100) { "Each part of the version must stay below 100: $appVersion" }
+            code * 100 + part
+        }
     }
 
     buildFeatures.buildConfig = true
