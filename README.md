@@ -6,12 +6,12 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 
 ## Samples
 
-- **AirCast** (`aircast/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), branded and adapted for [AirKt](https://github.com/airkt/airkt).
+- **Galepod** (`galepod/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
 - **Midrow** (`midrow/`): movie and TV show app derived from Cinemax ([AfigAliyev/Cinemax](https://github.com/AfigAliyev/Cinemax)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
 
 ## Checks
 
-Install [mise](https://mise.jdx.dev) and the Android SDK, then run `mise run aircast:verify` or `mise run midrow:verify`. `mise tasks` lists the rest.
+Install [mise](https://mise.jdx.dev) and the Android SDK, then run `mise run galepod:verify` or `mise run midrow:verify`. `mise tasks` lists the rest.
 
 ## Releases
 
@@ -19,7 +19,7 @@ Each app is released on its own, with tags such as `midrow-v1.0.0`:
 
 1. release-please opens a release pull request for an app after a `feat` or `fix` in its folder reaches `main`.
 2. Merging that pull request creates the tag and the GitHub Release.
-3. The build waits for approval of the app's GitHub environment, `aircast` or `midrow`. Then it attaches the signed APK, the app bundle and `SHA256SUMS`.
+3. The build waits for approval of the app's GitHub environment, `galepod` or `midrow`. Then it attaches the signed APK, the app bundle and `SHA256SUMS`.
 
 If a build fails, use "Re-run failed jobs" on that run.
 
@@ -38,4 +38,4 @@ Each environment needs these secrets:
 
 ## Licence
 
-Every sample in this repository is under the [Apache License 2.0](LICENSE). AirCast is based on Jetcaster from android/compose-samples, and Midrow is based on Cinemax by Afig Aliyev; see [NOTICE](NOTICE).
+Every sample in this repository is under the [Apache License 2.0](LICENSE). Galepod is based on Jetcaster from android/compose-samples, and Midrow is based on Cinemax by Afig Aliyev; see [NOTICE](NOTICE).

@@ -21,10 +21,10 @@ jobs:
         # A file outside the app folders, such as mise.toml, can affect every app
         run: |
           changed=$(git diff --name-only HEAD^1)
-          if grep -qvE '^(aircast|midrow)/|^[^/]+\.md$' <<< "$changed"; then
-            apps='["aircast","midrow"]'
+          if grep -qvE '^(galepod|midrow)/|^[^/]+\.md$' <<< "$changed"; then
+            apps='["galepod","midrow"]'
           else
-            apps=$(grep -oE '^(aircast|midrow)/' <<< "$changed" | tr -d / | sort -u | jq -Rnc '[inputs]')
+            apps=$(grep -oE '^(galepod|midrow)/' <<< "$changed" | tr -d / | sort -u | jq -Rnc '[inputs]')
           fi
           echo "apps=$apps" | tee -a "$GITHUB_OUTPUT"
 

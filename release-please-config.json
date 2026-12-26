@@ -4,8 +4,8 @@
   "separate-pull-requests": true,
   "pull-request-title-pattern": "chore: release${component} ${version}",
   "packages": {
-    "aircast": {
-      "component": "aircast",
+    "galepod": {
+      "component": "galepod",
       "extra-files": [{ "type": "generic", "path": "mobile/build.gradle.kts" }]
     },
     "midrow": {
