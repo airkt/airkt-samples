@@ -220,7 +220,7 @@ private fun EpisodeListItemFooter(
             } else {
                 Image(
                     painter = painterResource(
-                        id = if (isPlaying) R.drawable.ic_pause_circle else R.drawable.ic_play_circle,
+                        id = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow,
                     ),
                     contentDescription = stringResource(
                         if (isPlaying) R.string.cd_pause else R.string.cd_play,

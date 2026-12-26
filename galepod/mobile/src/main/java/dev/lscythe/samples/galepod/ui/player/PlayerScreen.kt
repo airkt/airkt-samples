@@ -884,7 +884,7 @@ private fun NowPlayingBanner(title: String, isPlaying: Boolean, onClick: () -> U
         ) {
             Icon(
                 painter = painterResource(
-                    id = if (isPlaying) R.drawable.ic_pause_circle else R.drawable.ic_play_circle,
+                    id = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play_arrow,
                 ),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.secondary,
@@ -948,7 +948,7 @@ private fun PlayerSecondaryControls(
         )
         if (hasNotes) {
             SecondaryControlPill(
-                iconRes = R.drawable.ic_library_music,
+                iconRes = R.drawable.ic_notes,
                 label = stringResource(R.string.show_notes),
                 active = false,
                 onClick = onOpenNotes,

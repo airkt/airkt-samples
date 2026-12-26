@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Flying: something plays, or is ready to. For empty and error states. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="90"
+    android:viewportHeight="90">
+    <group
+        android:translateX="-8"
+        android:translateY="-2">
+        <path
+            android:pathData="M16 7V94"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="5.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M16 17L22 17M16 31L22 31"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="3" />
+        <path
+            android:pathData="M22.00 38.00L23.65 37.85L25.29 37.71L26.94 37.58L28.58 37.45L30.22 37.33L31.86 37.21L33.50 37.10L35.14 36.99L35.90 11.41L34.18 11.21L32.45 11.02L30.71 10.83L28.98 10.65L27.24 10.48L25.50 10.31L23.75 10.15L22.00 10.00z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M35.14 36.99L36.77 36.90L38.41 36.80L40.04 36.72L41.67 36.64L43.30 36.56L44.93 36.50L46.56 36.43L48.18 36.38L49.58 13.22L47.88 12.97L46.18 12.73L44.48 12.49L42.77 12.26L41.06 12.04L39.34 11.82L37.62 11.61L35.90 11.41z"
+            android:fillColor="@color/galepod_sock_stripe" />
+        <path
+            android:pathData="M48.18 36.38L49.81 36.33L51.43 36.29L53.05 36.25L54.67 36.22L56.29 36.19L57.90 36.18L59.52 36.16L61.13 36.16L63.03 15.44L61.36 15.14L59.69 14.85L58.01 14.56L56.33 14.28L54.65 14.01L52.96 13.74L51.27 13.48L49.58 13.22z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M61.13 36.16L62.75 36.16L64.36 36.16L65.97 36.18L67.57 36.19L69.18 36.22L70.79 36.25L72.39 36.29L73.99 36.33L76.25 18.07L74.61 17.72L72.96 17.38L71.32 17.04L69.67 16.71L68.01 16.38L66.35 16.06L64.69 15.75L63.03 15.44z"
+            android:fillColor="@color/galepod_sock_stripe" />
+        <path
+            android:pathData="M73.99 36.33L75.59 36.38L77.19 36.44L78.79 36.50L80.39 36.57L81.99 36.64L83.58 36.72L85.17 36.81L86.76 36.90L89.24 21.10L87.62 20.70L86.01 20.30L84.39 19.91L82.77 19.53L81.14 19.16L79.52 18.79L77.88 18.43L76.25 18.07z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M22.00 39.00L22.00 9.00"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="4.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

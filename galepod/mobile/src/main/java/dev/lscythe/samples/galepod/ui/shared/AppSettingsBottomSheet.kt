@@ -141,7 +141,7 @@ fun AppSettingsBottomSheet(
                     .padding(vertical = 8.dp, horizontal = 4.dp),
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_speed),
+                    painter = painterResource(id = R.drawable.ic_skip_silence),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(22.dp),
@@ -191,7 +191,7 @@ fun AppSettingsBottomSheet(
                 )
             }
             SheetActionRow(
-                iconRes = R.drawable.ic_library_music,
+                iconRes = R.drawable.ic_document,
                 label = stringResource(R.string.open_source_licenses),
                 onClick = { showLicensesDialog = true },
             )

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Small windsock beside the episode that plays. Has its own colors: draw it with tint = Color.Unspecified. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="92"
+    android:viewportHeight="92">
+    <group
+        android:translateX="-4"
+        android:translateY="0">
+        <path
+            android:pathData="M12 8V90"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M20.00 58.00L21.82 57.63L23.67 57.28L25.55 56.94L27.44 56.61L29.36 56.30L31.31 56.01L33.28 55.73L35.27 55.46L37.73 13.54L35.49 13.04L33.25 12.55L31.03 12.09L28.81 11.64L26.59 11.20L24.39 10.78L22.19 10.38L20.00 10.00z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M35.27 55.46L37.28 55.21L39.32 54.98L41.38 54.76L43.46 54.55L45.56 54.36L47.69 54.19L49.84 54.03L52.01 53.89L55.99 18.11L53.67 17.48L51.37 16.87L49.08 16.28L46.79 15.70L44.51 15.13L42.24 14.58L39.98 14.05L37.73 13.54z"
+            android:fillColor="@color/galepod_sock_stripe_small" />
+        <path
+            android:pathData="M52.01 53.89L54.21 53.76L56.42 53.65L58.66 53.56L60.92 53.48L63.19 53.41L65.50 53.36L67.82 53.33L70.16 53.32L74.84 23.68L72.45 22.93L70.07 22.20L67.70 21.48L65.33 20.77L62.98 20.08L60.64 19.41L58.31 18.75L55.99 18.11z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M70.16 53.32L72.52 53.32L74.91 53.33L77.31 53.36L79.74 53.41L82.19 53.48L84.65 53.56L87.14 53.65L89.65 53.77L94.35 30.23L91.88 29.36L89.41 28.51L86.95 27.66L84.51 26.84L82.08 26.03L79.65 25.23L77.24 24.45L74.84 23.68z"
+            android:fillColor="@color/galepod_sock_stripe_small" />
+    </group>
+</vector>

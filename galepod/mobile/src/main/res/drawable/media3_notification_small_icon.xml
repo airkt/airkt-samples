@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Status bar icon. The name overrides the default of Media3, so nothing has to be set in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group
+        android:translateX="0"
+        android:translateY="4">
+        <path
+            android:pathData="M12 8V90"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M20.00 58.00L21.82 57.63L23.67 57.28L25.55 56.94L27.44 56.61L29.36 56.30L31.31 56.01L33.28 55.73L35.27 55.46L37.73 13.54L35.49 13.04L33.25 12.55L31.03 12.09L28.81 11.64L26.59 11.20L24.39 10.78L22.19 10.38L20.00 10.00z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M52.01 53.89L54.21 53.76L56.42 53.65L58.66 53.56L60.92 53.48L63.19 53.41L65.50 53.36L67.82 53.33L70.16 53.32L74.84 23.68L72.45 22.93L70.07 22.20L67.70 21.48L65.33 20.77L62.98 20.08L60.64 19.41L58.31 18.75L55.99 18.11z"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>

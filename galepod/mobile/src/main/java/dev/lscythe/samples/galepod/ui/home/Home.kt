@@ -624,9 +624,9 @@ private fun SearchResultsContent(
                             Icon(
                                 painter = painterResource(
                                     id = if (isCurrent && isPlaying) {
-                                        R.drawable.ic_pause_circle
+                                        R.drawable.ic_pause
                                     } else {
-                                        R.drawable.ic_play_circle
+                                        R.drawable.ic_play_arrow
                                     },
                                 ),
                                 contentDescription = stringResource(
@@ -950,7 +950,7 @@ fun PillToolbar(selectedHomeCategory: HomeCategory, onHomeAction: (HomeAction) -
             ) {
                 Row {
                     Icon(
-                        painterResource(id = R.drawable.ic_library_music),
+                        painterResource(id = R.drawable.ic_library),
                         modifier = Modifier.padding(end = 8.dp),
                         contentDescription = stringResource(
                             R.string.library_toolbar_content_description,
@@ -984,7 +984,7 @@ fun PillToolbar(selectedHomeCategory: HomeCategory, onHomeAction: (HomeAction) -
             ) {
                 Row {
                     Icon(
-                        painterResource(R.drawable.genres),
+                        painterResource(R.drawable.ic_discover),
                         modifier = Modifier.padding(end = 8.dp),
                         contentDescription = stringResource(
                             R.string.discover_toolbar_content_description,
