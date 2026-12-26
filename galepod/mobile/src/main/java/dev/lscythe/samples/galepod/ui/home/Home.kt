@@ -129,6 +129,7 @@ import dev.lscythe.samples.galepod.core.model.PodcastToEpisodeInfo
 import dev.lscythe.samples.galepod.core.player.EpisodePlayerState
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.player.EpisodeProgress
 import dev.lscythe.samples.galepod.ui.home.discover.discoverItems
 import dev.lscythe.samples.galepod.ui.home.library.libraryItems
@@ -137,13 +138,11 @@ import dev.lscythe.samples.galepod.ui.podcast.PodcastDetailsViewModel
 import dev.lscythe.samples.galepod.ui.shared.AppSettingsBottomSheet
 import dev.lscythe.samples.galepod.ui.shared.MiniPlayerBar
 import dev.lscythe.samples.galepod.ui.shared.QueueBottomSheet
-import dev.lscythe.samples.galepod.ui.theme.GalepodTheme
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.ToggleFollowPodcastIconButton
 import dev.lscythe.samples.galepod.util.fullWidthItem
 import dev.lscythe.samples.galepod.util.isCompact
 import dev.lscythe.samples.galepod.util.quantityStringResource
-import dev.lscythe.samples.galepod.util.radialGradientScrim
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -690,11 +689,6 @@ private fun HomeScreenBackground(modifier: Modifier = Modifier, content: @Compos
     Box(
         modifier = modifier.background(MaterialTheme.colorScheme.background),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .radialGradientScrim(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-        )
         content()
     }
 }

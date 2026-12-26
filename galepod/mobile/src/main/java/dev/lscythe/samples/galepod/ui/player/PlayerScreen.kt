@@ -93,7 +93,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -116,21 +115,19 @@ import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.core.player.EpisodePlayerState
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.HtmlTextContainer
-import dev.lscythe.samples.galepod.designsystem.component.ImageBackground
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.ui.LocalAnimatedVisibilityScope
 import dev.lscythe.samples.galepod.ui.LocalSharedTransitionScope
 import dev.lscythe.samples.galepod.ui.shared.PLAYER_ARTWORK_SHARED_KEY
 import dev.lscythe.samples.galepod.ui.shared.PLAYER_CONTAINER_SHARED_KEY
 import dev.lscythe.samples.galepod.ui.shared.QueueBottomSheet
 import dev.lscythe.samples.galepod.ui.shared.episodeArtworkSharedKey
-import dev.lscythe.samples.galepod.ui.theme.GalepodTheme
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.isBookPosture
 import dev.lscythe.samples.galepod.util.isSeparatingPosture
 import dev.lscythe.samples.galepod.util.isTableTopPosture
 import dev.lscythe.samples.galepod.util.shareEpisode
-import dev.lscythe.samples.galepod.util.verticalGradientScrim
 import java.time.Duration
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -300,27 +297,6 @@ private fun PlayerScreen(
 }
 
 @Composable
-private fun PlayerBackground(episode: PlayerEpisode?, modifier: Modifier) {
-    val topColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
-    val midColor = MaterialTheme.colorScheme.background.copy(alpha = 0.97f)
-    val bottomColor = MaterialTheme.colorScheme.background
-    ImageBackground(
-        url = episode?.podcastImageUrl,
-        overlay = {
-            drawRect(
-                brush = Brush.verticalGradient(
-                    0.0f to topColor,
-                    0.38f to midColor,
-                    0.65f to bottomColor,
-                    1.0f to bottomColor,
-                ),
-            )
-        },
-        modifier = modifier,
-    )
-}
-
-@Composable
 fun PlayerContentWithBackground(
     uiState: PlayerUiState,
     windowSizeClass: WindowSizeClass,
@@ -359,13 +335,10 @@ fun PlayerContentWithBackground(
         Modifier
     }
 
-    Box(modifier = modifier.then(containerModifier), contentAlignment = Alignment.Center) {
-        PlayerBackground(
-            episode = uiState.displayedEpisode,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(contentPadding),
-        )
+    Box(
+        modifier = modifier.then(containerModifier).background(GalepodTheme.colors.sky),
+        contentAlignment = Alignment.Center,
+    ) {
         PlayerContent(
             uiState = uiState,
             windowSizeClass = windowSizeClass,
@@ -456,11 +429,6 @@ fun PlayerContent(
             Column(
                 modifier = modifier
                     .fillMaxSize()
-                    .verticalGradientScrim(
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                        startYPercentage = 1f,
-                        endYPercentage = 0f,
-                    )
                     .systemBarsPadding()
                     .padding(horizontal = 8.dp),
             ) {
@@ -529,11 +497,6 @@ private fun PlayerContentRegular(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalGradientScrim(
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                startYPercentage = 1f,
-                endYPercentage = 0f,
-            )
             .systemBarsPadding()
             .padding(horizontal = 8.dp),
     ) {
@@ -646,11 +609,6 @@ private fun PlayerContentTableTopTop(uiState: PlayerUiState, modifier: Modifier 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalGradientScrim(
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                startYPercentage = 1f,
-                endYPercentage = 0f,
-            )
             .windowInsetsPadding(
                 WindowInsets.systemBars.only(
                     WindowInsetsSides.Horizontal + WindowInsetsSides.Top,

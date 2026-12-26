@@ -50,9 +50,9 @@ import dev.lscythe.samples.galepod.core.model.PodcastInfo
 import dev.lscythe.samples.galepod.core.model.PodcastToEpisodeInfo
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.player.EpisodeProgress
 import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
-import dev.lscythe.samples.galepod.ui.theme.GalepodTheme
 import dev.lscythe.samples.galepod.util.ToggleFollowPodcastIconButton
 import dev.lscythe.samples.galepod.util.fullWidthItem
 

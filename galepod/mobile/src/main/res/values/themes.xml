@@ -18,9 +18,9 @@
 <resources>
 
     <style name="Theme.Galepod" parent="android:Theme.Material.NoActionBar">
-        <item name="android:colorPrimary">#7F50FE</item>
-        <item name="android:colorAccent">#FE873B</item>
-        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:colorPrimary">@color/galepod_ground</item>
+        <item name="android:colorAccent">@color/galepod_signal</item>
+        <item name="android:windowBackground">@color/galepod_ground</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

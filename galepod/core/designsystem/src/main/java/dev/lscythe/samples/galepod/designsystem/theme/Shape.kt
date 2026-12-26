@@ -22,7 +22,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 val GalepodShapes = Shapes(
-    small = RoundedCornerShape(percent = 50),
-    medium = RoundedCornerShape(size = 8.dp),
-    large = RoundedCornerShape(size = 16.dp),
+    small = RoundedCornerShape(size = 12.dp),
+    medium = RoundedCornerShape(size = 18.dp),
+    large = RoundedCornerShape(size = 28.dp),
 )

@@ -35,8 +35,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.google.accompanist.adaptive.calculateDisplayFeatures
 import dagger.hilt.android.AndroidEntryPoint
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.player.PlaybackService
-import dev.lscythe.samples.galepod.ui.theme.GalepodTheme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -53,10 +53,8 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         requestNotificationPermissionIfNeeded()
 
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-        )
+        val barStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
         setContent {
             val displayFeatures = calculateDisplayFeatures(this)
 
