@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>The Pigeon Desk</title>
+    <link>https://sample.invalid/pigeon</link>
+    <description>Bad news, delivered by birds.</description>
+    <language>en</language>
+    <itunes:author>Bex and Lou</itunes:author>
+    <itunes:summary>Bad news, delivered by birds.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/pigeon.png"/>
+    <itunes:category text="Comedy"/>
+    <item>
+      <title>We lost a pigeon on air</title>
+      <guid isPermaLink="false">sample-pigeon</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Bex and Lou</itunes:author>
+      <itunes:duration>29:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/pigeon.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

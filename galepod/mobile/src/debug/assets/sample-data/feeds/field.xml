@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Deep Field Notes</title>
+    <link>https://sample.invalid/field</link>
+    <description>An astronomer reads from old observing notebooks, then calls the people who wrote them. Stories about long nights, cold domes and very small dots of light that turned out to matter.</description>
+    <language>en</language>
+    <itunes:author>Ona Lindqvist</itunes:author>
+    <itunes:summary>An astronomer reads from old observing notebooks, then calls the people who wrote them. Stories about long nights, cold domes and very small dots of light that turned out to matter.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/field.png"/>
+    <itunes:category text="Science"/>
+    <item>
+      <title>Finding a planet by its own shadow</title>
+      <guid isPermaLink="false">sample-field</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Ona Lindqvist</itunes:author>
+      <itunes:duration>52:08</itunes:duration>
+      <description>&lt;p&gt;The notebook says “probably dust”. It was not dust.&lt;/p&gt;&lt;p&gt;In 1987 Ona’s mentor wrote “probably dust” next to a tiny dip in a star’s light. This week we find out what was really passing in front of it.&lt;/p&gt;&lt;p&gt;Also in this episode: why the best nights are the coldest ones, a dome door that would not close, and a reader who measured the same star from her balcony.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Chapters&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;0:00 The notebook&lt;/li&gt;&lt;li&gt;9:40 Shadows, explained with a torch&lt;/li&gt;&lt;li&gt;27:15 Calling the observatory&lt;/li&gt;&lt;li&gt;44:30 Letters&lt;/li&gt;&lt;/ul&gt;</description>
+      <enclosure url="asset:///sample-data/audio/field.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>Cold domes, warm gloves</title>
+      <guid isPermaLink="false">sample-field2</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Ona Lindqvist</itunes:author>
+      <itunes:duration>49:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/field2.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

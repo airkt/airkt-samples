@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Volcano Office Hours</title>
+    <link>https://sample.invalid/volcano</link>
+    <description>Two geologists take questions from people who live near the hot parts of the planet. New episodes on Thursdays, or whenever something erupts.</description>
+    <language>en</language>
+    <itunes:author>Priya Sandoval</itunes:author>
+    <itunes:summary>Two geologists take questions from people who live near the hot parts of the planet. New episodes on Thursdays, or whenever something erupts.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/volcano.png"/>
+    <itunes:category text="Science"/>
+    <item>
+      <title>The mountain that hums at night</title>
+      <guid isPermaLink="false">sample-volcano</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Priya Sandoval</itunes:author>
+      <itunes:duration>38:00</itunes:duration>
+      <description>&lt;p&gt;A village in the hills has slept next to the same low note for forty years. We bring a microphone and a very patient geologist.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/volcano.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>How to knock on lava</title>
+      <guid isPermaLink="false">sample-volcano2</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Priya Sandoval</itunes:author>
+      <itunes:duration>35:00</itunes:duration>
+      <description>&lt;p&gt;What a hammer tells you that a satellite can’t.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/volcano2.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>Ash, and how to sweep it</title>
+      <guid isPermaLink="false">sample-volcano3</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Priya Sandoval</itunes:author>
+      <itunes:duration>47:00</itunes:duration>
+      <description>&lt;p&gt;A town cleans up, one roof at a time.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/volcano3.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

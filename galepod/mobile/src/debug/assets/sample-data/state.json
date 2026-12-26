@@ -1,0 +1,70 @@
+{
+  "note": "What the screenshots assume. Positions in milliseconds. Episode ids are the guid values in feeds/.",
+  "today": "2026-12-25",
+  "feed_order": [
+    "volcano",
+    "field",
+    "moss",
+    "umbrella",
+    "ferry",
+    "bridges",
+    "pigeon",
+    "lift",
+    "tomato"
+  ],
+  "followed_podcasts": [
+    "field",
+    "moss",
+    "ferry",
+    "pigeon",
+    "bridges",
+    "tomato"
+  ],
+  "now_playing": {
+    "episode": "sample-field",
+    "positionMs": 2112000,
+    "durationMs": 3128000,
+    "speed": 1.25
+  },
+  "queue": [
+    "sample-ferry",
+    "sample-volcano",
+    "sample-pigeon"
+  ],
+  "progress": {
+    "sample-field": {
+      "positionMs": 2112000,
+      "durationMs": 3128000,
+      "played": false
+    },
+    "sample-moss": {
+      "positionMs": 2640000,
+      "durationMs": 2640000,
+      "played": true
+    },
+    "sample-umbrella": {
+      "positionMs": 1740000,
+      "durationMs": 2460000,
+      "played": false
+    },
+    "sample-pigeon": {
+      "positionMs": 900000,
+      "durationMs": 1740000,
+      "played": false
+    },
+    "sample-volcano2": {
+      "positionMs": 840000,
+      "durationMs": 2100000,
+      "played": false
+    },
+    "sample-volcano3": {
+      "positionMs": 2820000,
+      "durationMs": 2820000,
+      "played": true
+    }
+  },
+  "podcast_speed": {
+    "field": 1.25
+  },
+  "skip_silence": false
+}

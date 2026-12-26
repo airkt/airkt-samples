@@ -12,6 +12,8 @@ You need [mise](https://mise.jdx.dev), which installs JDK 21, and the Android SD
 mise exec -- ./gradlew :mobile:installDebug
 ```
 
+To run a debug build on invented podcasts, no network needed, add `-Pgalepod.sampleData=true`. It fills in followed podcasts, positions and the queue only when the app has no data yet, so clear the app's data first if it was installed before.
+
 ## Checks
 
 ```sh

@@ -34,9 +34,11 @@ private fun feed(cover: String, audio: String) = """
         <title>Field notes</title>
         <link>https://example.com</link>
         <description>Notes from the field</description>
+        <itunes:author>Ona</itunes:author>
         <itunes:image href="$cover"/>
         <item>
           <title>One</title>
+          <itunes:author>Bo</itunes:author>
           <guid>one</guid>
           <enclosure url="$audio" length="1" type="audio/mpeg"/>
         </item>
@@ -75,5 +77,12 @@ class PodcastsFetcherTest :
 
             response.podcast.imageUrl shouldBe "file:///android_asset/cover.png"
             response.episodes.single().mediaUrls shouldContainExactly listOf("asset:///one.flac")
+        }
+
+        test("names the author the podcast gives in its iTunes tags") {
+            val response = fetch(feed(cover = "", audio = ""))
+
+            response.podcast.author shouldBe "Ona"
+            response.episodes.single().author shouldBe "Bo"
         }
     })

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Umbrella Economics</title>
+    <link>https://sample.invalid/umbrella</link>
+    <description>What the weather does to prices.</description>
+    <language>en</language>
+    <itunes:author>Marguerite Osei</itunes:author>
+    <itunes:summary>What the weather does to prices.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/umbrella.png"/>
+    <itunes:category text="Science"/>
+    <itunes:category text="Business"/>
+    <item>
+      <title>Why rain costs more on weekends</title>
+      <guid isPermaLink="false">sample-umbrella</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Marguerite Osei</itunes:author>
+      <itunes:duration>41:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/umbrella.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>The price of a dry summer</title>
+      <guid isPermaLink="false">sample-umbrella2</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Marguerite Osei</itunes:author>
+      <itunes:duration>40:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/umbrella2.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>How deep is a puddle worth?</title>
+      <guid isPermaLink="false">sample-umbrella3</guid>
+      <pubDate>Fri, 20 Nov 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Marguerite Osei</itunes:author>
+      <itunes:duration>37:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/umbrella3.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

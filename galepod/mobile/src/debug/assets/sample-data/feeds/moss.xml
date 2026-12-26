@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Moss Court</title>
+    <link>https://sample.invalid/moss</link>
+    <description>Plants go on trial. You are the jury.</description>
+    <language>en</language>
+    <itunes:author>Teodor Vale</itunes:author>
+    <itunes:summary>Plants go on trial. You are the jury.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/moss.png"/>
+    <itunes:category text="Science"/>
+    <item>
+      <title>The case of the shrinking lawn</title>
+      <guid isPermaLink="false">sample-moss</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Teodor Vale</itunes:author>
+      <itunes:duration>44:00</itunes:duration>
+      <description>&lt;p&gt;Two neighbours, one hedge and a missing metre of grass.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/moss.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>Ivy versus the drainpipe</title>
+      <guid isPermaLink="false">sample-moss2</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Teodor Vale</itunes:author>
+      <itunes:duration>36:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/moss2.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>Who planted the bamboo?</title>
+      <guid isPermaLink="false">sample-moss3</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Teodor Vale</itunes:author>
+      <itunes:duration>42:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/moss3.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

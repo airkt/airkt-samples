@@ -26,6 +26,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.Multibinds
 import dev.lscythe.samples.galepod.core.data.BuildConfig
 import dev.lscythe.samples.galepod.core.data.Dispatcher
 import dev.lscythe.samples.galepod.core.data.GalepodDispatchers
@@ -36,6 +37,7 @@ import dev.lscythe.samples.galepod.core.data.database.dao.PodcastCategoryEntryDa
 import dev.lscythe.samples.galepod.core.data.database.dao.PodcastFollowedEntryDao
 import dev.lscythe.samples.galepod.core.data.database.dao.PodcastsDao
 import dev.lscythe.samples.galepod.core.data.database.dao.TransactionRunner
+import dev.lscythe.samples.galepod.core.data.network.ReplacementFeeds
 import dev.lscythe.samples.galepod.core.data.repository.CategoryStore
 import dev.lscythe.samples.galepod.core.data.repository.EpisodeStore
 import dev.lscythe.samples.galepod.core.data.repository.LocalCategoryStore
@@ -52,14 +54,25 @@ import okhttp3.logging.LoggingEventListener
 
 @Module
 @InstallIn(SingletonComponent::class)
+internal interface ReplacementFeedsModule {
+    @Multibinds
+    fun replacementFeeds(): Set<ReplacementFeeds>
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
 object DataDiModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkHttpClient(
+        @ApplicationContext context: Context,
+        replacementFeeds: Set<@JvmSuppressWildcards ReplacementFeeds>,
+    ): OkHttpClient = OkHttpClient.Builder()
         .cache(Cache(File(context.cacheDir, "http_cache"), (20 * 1024 * 1024).toLong()))
         .apply {
             if (BuildConfig.DEBUG) eventListenerFactory(LoggingEventListener.Factory())
+            replacementFeeds.forEach { addInterceptor(it.interceptor) }
         }
         .build()
 

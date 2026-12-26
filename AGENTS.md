@@ -9,6 +9,13 @@ Sample Android apps for [Airkt](https://github.com/airkt/airkt). Each folder is 
 - Never edit `appVersion`, a `CHANGELOG.md` or `.release-please-manifest.json` by hand. The version code comes from the version: 1.2.3 is 10203.
 - Signing keys and the TMDB key for releases live only in the GitHub environments `galepod` and `midrow`. Pull request workflows get no secrets.
 
+## Galepod
+
+- Build, signing and module list: `galepod/README.md`.
+- `-Pgalepod.sampleData=true` fills a debug build with invented podcasts, positions and a queue, for screenshots and work without a network. The data lives in `mobile/src/debug` and must never reach a release.
+- Colors and type come from `GalepodTheme.colors` and `GalepodType`. Screens share their rows, buttons, sheets, dock and empty states through `mobile`'s `ui/shared`.
+- A change to a Room entity needs a new database version, a migration and the exported schema in `core/data/schemas`. The database holds what people follow, so never fall back to a destructive migration.
+
 ## Midrow
 
 - Build, key, signing and module list: `midrow/README.md`.
@@ -20,7 +27,7 @@ Sample Android apps for [Airkt](https://github.com/airkt/airkt). Each folder is 
 ## Rules
 
 - Never commit a TMDB key, a keystore, `local.properties` or `keystore.properties`.
-- Ask before adding a permission, a network host or a library that collects data to Midrow: each one breaks its published privacy policy.
+- Ask before adding a permission, a network host or a library that collects data to either app: each one breaks its published privacy policy.
 - A file that comes from Cinemax keeps its Afig Aliyev copyright header plus a line saying AirKt modified it. New files get the AirKt header.
 - Tests use Kotest, and new code is Kotlin only. `midrow/benchmark` keeps its JUnit runner.
 - Branches, commits and PR titles follow [CONTRIBUTING.md](https://github.com/airkt/.github/blob/main/CONTRIBUTING.md).

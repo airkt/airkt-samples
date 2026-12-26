@@ -123,6 +123,7 @@ private suspend fun TestScope.homeViewModel(podcasts: Int, categoryStore: Catego
             categoryStore,
             NoTransaction,
             dispatcher,
+            replacementFeeds = emptySet(),
         ),
         podcastStore = podcastStore,
         episodeStore = episodeStore,

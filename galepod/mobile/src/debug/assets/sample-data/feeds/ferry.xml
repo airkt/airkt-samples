@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Night Ferry Radio</title>
+    <link>https://sample.invalid/ferry</link>
+    <description>Sounds and talk from the last boat.</description>
+    <language>en</language>
+    <itunes:author>Samir Holt</itunes:author>
+    <itunes:summary>Sounds and talk from the last boat.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/ferry.png"/>
+    <itunes:category text="Society &amp; Culture"/>
+    <itunes:category text="History"/>
+    <item>
+      <title>Last crossing before the storm</title>
+      <guid isPermaLink="false">sample-ferry</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Samir Holt</itunes:author>
+      <itunes:duration>1:01:20</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/ferry.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

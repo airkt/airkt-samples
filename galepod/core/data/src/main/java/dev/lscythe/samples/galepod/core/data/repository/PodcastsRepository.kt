@@ -20,9 +20,10 @@ package dev.lscythe.samples.galepod.core.data.repository
 import dev.lscythe.samples.galepod.core.data.Dispatcher
 import dev.lscythe.samples.galepod.core.data.GalepodDispatchers
 import dev.lscythe.samples.galepod.core.data.database.dao.TransactionRunner
+import dev.lscythe.samples.galepod.core.data.network.PodcastFeedUrls
 import dev.lscythe.samples.galepod.core.data.network.PodcastRssResponse
 import dev.lscythe.samples.galepod.core.data.network.PodcastsFetcher
-import dev.lscythe.samples.galepod.core.data.network.SampleFeeds
+import dev.lscythe.samples.galepod.core.data.network.ReplacementFeeds
 import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
@@ -40,7 +41,9 @@ class PodcastsRepository @Inject constructor(
     private val categoryStore: CategoryStore,
     private val transactionRunner: TransactionRunner,
     @Dispatcher(GalepodDispatchers.Main) mainDispatcher: CoroutineDispatcher,
+    replacementFeeds: Set<@JvmSuppressWildcards ReplacementFeeds>,
 ) {
+    private val feedUrls = replacementFeeds.singleOrNull()?.urls ?: PodcastFeedUrls
     private var refreshingJob: Job? = null
     private val scope = CoroutineScope(mainDispatcher)
 
@@ -56,7 +59,7 @@ class PodcastsRepository @Inject constructor(
         var successCount = 0
         var errorCount = 0
         val job = scope.launch {
-            podcastsFetcher(SampleFeeds).collect { response ->
+            podcastsFetcher(feedUrls).collect { response ->
                 when (response) {
                     is PodcastRssResponse.Success -> {
                         successCount++

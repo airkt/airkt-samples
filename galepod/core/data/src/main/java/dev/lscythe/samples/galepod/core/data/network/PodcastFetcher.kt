@@ -127,7 +127,7 @@ private fun SyndFeed.toPodcastResponse(feedUrl: String): PodcastRssResponse {
         uri = podcastUri,
         title = title,
         description = feedInfo?.summary ?: description,
-        author = author,
+        author = feedInfo?.author ?: author,
         copyright = copyright,
         imageUrl = feedInfo?.imageUri?.toString()?.toHttps(),
     )
@@ -148,7 +148,7 @@ private fun SyndEntry.toEpisode(podcastUri: String, enclosures: List<SyndEnclosu
         uri = uri,
         podcastUri = podcastUri,
         title = title,
-        author = author,
+        author = entryInformation?.author ?: author,
         summary = entryInformation?.summary ?: description?.value,
         subtitle = entryInformation?.subtitle,
         published = (publishedDate?.toInstant() ?: Instant.now()).atOffset(ZoneOffset.UTC),

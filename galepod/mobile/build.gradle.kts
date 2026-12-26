@@ -80,6 +80,8 @@ android {
 
     buildTypes {
         getByName("debug") {
+            val isSampleData = providers.gradleProperty("galepod.sampleData").map(String::toBoolean)
+            buildConfigField("boolean", "SAMPLE_DATA", isSampleData.getOrElse(false).toString())
         }
 
         getByName("release") {
@@ -159,6 +161,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.okhttp3)
 
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.androidx.lifecycle.viewModelCompose)
@@ -194,4 +197,7 @@ dependencies {
     testRuntimeOnly(libs.junit.vintage.engine)
 }
 
-tasks.withType<Test>().configureEach { useJUnitPlatform() }
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+    inputs.dir("src/debug/assets").withPathSensitivity(PathSensitivity.RELATIVE)
+}
