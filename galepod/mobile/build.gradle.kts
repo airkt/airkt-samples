@@ -185,4 +185,9 @@ dependencies {
     coreLibraryDesugaring(libs.core.jdk.desugaring)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotest.assertions)
+    testImplementation(libs.kotest.runner)
+    testRuntimeOnly(libs.junit.vintage.engine)
 }
+
+tasks.withType<Test>().configureEach { useJUnitPlatform() }

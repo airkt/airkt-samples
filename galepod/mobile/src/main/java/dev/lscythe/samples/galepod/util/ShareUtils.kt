@@ -24,7 +24,7 @@ fun shareEpisode(context: Context, title: String, podcastName: String, audioUrl:
     val shareText = buildString {
         append(title)
         if (podcastName.isNotBlank()) {
-            append(" — ")
+            append(" · ")
             append(podcastName)
         }
         if (!audioUrl.isNullOrBlank()) {

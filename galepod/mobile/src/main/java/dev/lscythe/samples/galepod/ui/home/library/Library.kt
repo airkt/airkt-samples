@@ -17,69 +17,68 @@
 
 package dev.lscythe.samples.galepod.ui.home.library
 
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.core.model.EpisodeInfo
 import dev.lscythe.samples.galepod.core.model.LibraryInfo
-import dev.lscythe.samples.galepod.core.model.PodcastToEpisodeInfo
+import dev.lscythe.samples.galepod.core.model.PodcastInfo
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
-import dev.lscythe.samples.galepod.designsystem.theme.Keyline1
-import dev.lscythe.samples.galepod.player.EpisodeProgress
-import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
+import dev.lscythe.samples.galepod.ui.home.latestEpisodes
+import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
+import dev.lscythe.samples.galepod.ui.shared.PodcastCard
+import dev.lscythe.samples.galepod.ui.shared.SectionTitle
 import dev.lscythe.samples.galepod.util.fullWidthItem
 
 fun LazyGridScope.libraryItems(
+    followedPodcasts: List<PodcastInfo>,
     library: LibraryInfo,
-    currentEpisodeUri: String?,
-    isPlaying: Boolean,
-    isBuffering: Boolean,
-    episodeProgress: Map<String, EpisodeProgress>,
+    rowState: (EpisodeInfo) -> EpisodeRowState,
     enableListSharedTransition: Boolean,
-    onEpisodeClick: (PodcastToEpisodeInfo) -> Unit,
+    onPodcastClick: (PodcastInfo) -> Unit,
+    onUnfollowPodcast: (PodcastInfo) -> Unit,
+    onEpisodeClick: (EpisodeInfo) -> Unit,
     onPlayClick: (PlayerEpisode) -> Unit,
     onQueueEpisode: (PlayerEpisode) -> Unit,
     onToggleEpisodePlayed: (EpisodeInfo, Boolean) -> Unit,
 ) {
-    fullWidthItem(key = "latest_episodes_header", contentType = "section_header") {
-        Text(
-            text = stringResource(id = R.string.latest_episodes),
-            modifier = Modifier.padding(
-                start = Keyline1,
-                top = 16.dp,
-            ),
-            style = MaterialTheme.typography.headlineMedium,
-        )
+    if (followedPodcasts.isNotEmpty()) {
+        fullWidthItem(key = "followed_podcasts_header", contentType = "section_header") {
+            SectionTitle(stringResource(R.string.your_podcasts))
+        }
+        fullWidthItem(key = "followed_podcasts", contentType = "podcast_cards") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp),
+                modifier = Modifier.padding(bottom = 16.dp),
+            ) {
+                itemsIndexed(followedPodcasts, key = { _, podcast -> podcast.uri }) { index, podcast ->
+                    PodcastCard(
+                        podcast = podcast,
+                        width = if (index == 0) 200.dp else 164.dp,
+                        onClick = { onPodcastClick(podcast) },
+                        onToggleFollow = { onUnfollowPodcast(podcast) },
+                        showsLastUpdate = true,
+                    )
+                }
+            }
+        }
     }
 
-    items(
-        items = library,
-        key = { it.episode.uri },
-        contentType = { "episode" },
-    ) { item ->
-        val isCurrent = currentEpisodeUri == item.episode.uri
-        EpisodeListItem(
-            episode = item.episode,
-            podcast = item.podcast,
-            onClick = { onEpisodeClick(item) },
-            onPlayClick = onPlayClick,
-            onQueueEpisode = onQueueEpisode,
-            isCurrent = isCurrent,
-            isPlaying = isCurrent && isPlaying,
-            isBuffering = isCurrent && isBuffering,
-            progress = episodeProgress[item.episode.uri],
-            onTogglePlayed = onToggleEpisodePlayed,
-            enableSharedTransition = enableListSharedTransition,
-            modifier = Modifier
-                .fillMaxWidth()
-                .animateItem(),
-        )
-    }
+    latestEpisodes(
+        episodes = library,
+        rowState = rowState,
+        enableListSharedTransition = enableListSharedTransition,
+        onEpisodeClick = onEpisodeClick,
+        onPlayClick = onPlayClick,
+        onQueueEpisode = onQueueEpisode,
+        onToggleEpisodePlayed = onToggleEpisodePlayed,
+    )
 }

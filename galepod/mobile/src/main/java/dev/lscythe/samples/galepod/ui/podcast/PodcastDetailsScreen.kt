@@ -32,12 +32,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -74,6 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.lscythe.samples.galepod.R
@@ -86,9 +88,15 @@ import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
 import dev.lscythe.samples.galepod.designsystem.theme.Keyline1
 import dev.lscythe.samples.galepod.player.EpisodeProgress
+import dev.lscythe.samples.galepod.ui.shared.Dock
+import dev.lscythe.samples.galepod.ui.shared.DockContentGap
+import dev.lscythe.samples.galepod.ui.shared.DockSnackbarGap
 import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
+import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
+import dev.lscythe.samples.galepod.ui.shared.GalepodSnackbarHost
 import dev.lscythe.samples.galepod.ui.shared.Loading
 import dev.lscythe.samples.galepod.ui.shared.MiniPlayerBar
+import dev.lscythe.samples.galepod.ui.shared.rememberEpisodeRowStates
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.fullWidthItem
 import kotlinx.coroutines.launch
@@ -176,6 +184,7 @@ fun PodcastDetailsScreen(
     }
 
     val hasMiniPlayer = showMiniPlayer && playerState.currentEpisode != null
+    var dockHeight by remember { mutableStateOf(0.dp) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -188,15 +197,12 @@ fun PodcastDetailsScreen(
             }
         },
         snackbarHost = {
-            SnackbarHost(
+            GalepodSnackbarHost(
                 hostState = snackbarHostState,
-                modifier = if (hasMiniPlayer) {
-                    Modifier.padding(bottom = 76.dp)
-                } else {
-                    Modifier
-                },
+                modifier = Modifier.padding(bottom = dockHeight + DockSnackbarGap),
             )
         },
+        contentWindowInsets = WindowInsets.statusBars,
     ) { contentPadding ->
         Box(
             modifier = Modifier
@@ -206,12 +212,9 @@ fun PodcastDetailsScreen(
             PodcastDetailsContent(
                 podcast = podcast,
                 episodes = episodes,
+                rowState = rememberEpisodeRowStates(playerState, episodeProgress),
                 isNotificationsEnabled = isNotificationsEnabled,
-                currentEpisodeUri = playerState.currentEpisode?.uri,
-                isPlaying = playerState.isPlaying,
-                isBuffering = playerState.isBuffering,
-                episodeProgress = episodeProgress,
-                bottomPadding = if (hasMiniPlayer) 96.dp else 24.dp,
+                bottomPadding = dockHeight + DockContentGap,
                 toggleSubscribe = toggleSubscribe,
                 onNotificationToggle = {
                     val enabled = toggleNotifications()
@@ -240,24 +243,20 @@ fun PodcastDetailsScreen(
                 modifier = Modifier.fillMaxSize(),
             )
 
-            AnimatedVisibility(
-                visible = hasMiniPlayer,
-                enter = fadeIn() + slideInVertically { it / 2 },
-                exit = fadeOut() + slideOutVertically { it / 2 },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
-            ) {
-                MiniPlayerBar(
-                    playerState = playerState,
-                    onOpenPlayer = { navigateToPlayer(null) },
-                    onTogglePlayPause = onTogglePlayPause,
-                    onDismiss = onDismissMiniPlayer,
-                    enableSharedTransition = showMiniPlayer,
-                )
-            }
+            Dock(
+                hasMiniPlayer = hasMiniPlayer,
+                miniPlayer = {
+                    MiniPlayerBar(
+                        playerState = playerState,
+                        onOpenPlayer = { navigateToPlayer(null) },
+                        onTogglePlayPause = onTogglePlayPause,
+                        onDismiss = onDismissMiniPlayer,
+                        enableSharedTransition = showMiniPlayer,
+                    )
+                },
+                onHeightChange = { dockHeight = it },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
         }
     }
 }
@@ -266,15 +265,12 @@ fun PodcastDetailsScreen(
 fun PodcastDetailsContent(
     podcast: PodcastInfo,
     episodes: List<EpisodeInfo>,
+    rowState: (EpisodeInfo) -> EpisodeRowState,
     toggleSubscribe: (PodcastInfo) -> Unit,
     onQueueEpisode: (PlayerEpisode) -> Unit,
     modifier: Modifier = Modifier,
     isNotificationsEnabled: Boolean = false,
-    currentEpisodeUri: String? = null,
-    isPlaying: Boolean = false,
-    isBuffering: Boolean = false,
-    episodeProgress: Map<String, EpisodeProgress> = emptyMap(),
-    bottomPadding: androidx.compose.ui.unit.Dp = 24.dp,
+    bottomPadding: Dp = DockContentGap,
     onEpisodeClick: (EpisodeInfo) -> Unit = {},
     onPlayClick: (PlayerEpisode) -> Unit = {},
     onToggleEpisodePlayed: (EpisodeInfo, Boolean) -> Unit = { _, _ -> },
@@ -299,22 +295,16 @@ fun PodcastDetailsContent(
             key = { it.uri },
             contentType = { "episode" },
         ) { episode ->
-            val isCurrent = currentEpisodeUri == episode.uri
             EpisodeListItem(
                 episode = episode,
                 podcast = podcast,
+                state = rowState(episode),
                 onClick = onEpisodeClick,
                 onPlayClick = onPlayClick,
                 onQueueEpisode = onQueueEpisode,
-                isCurrent = isCurrent,
-                isPlaying = isCurrent && isPlaying,
-                isBuffering = isCurrent && isBuffering,
-                progress = episodeProgress[episode.uri],
                 onTogglePlayed = onToggleEpisodePlayed,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .animateItem(),
-                showPodcastImage = false,
+                modifier = Modifier.animateItem(),
+                showPodcast = false,
                 showSummary = true,
             )
         }

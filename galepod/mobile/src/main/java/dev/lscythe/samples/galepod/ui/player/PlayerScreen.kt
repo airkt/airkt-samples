@@ -97,6 +97,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -117,11 +119,13 @@ import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.HtmlTextContainer
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.ui.LocalAnimatedVisibilityScope
 import dev.lscythe.samples.galepod.ui.LocalSharedTransitionScope
 import dev.lscythe.samples.galepod.ui.shared.PLAYER_ARTWORK_SHARED_KEY
 import dev.lscythe.samples.galepod.ui.shared.PLAYER_CONTAINER_SHARED_KEY
 import dev.lscythe.samples.galepod.ui.shared.QueueBottomSheet
+import dev.lscythe.samples.galepod.ui.shared.SockBar
 import dev.lscythe.samples.galepod.ui.shared.episodeArtworkSharedKey
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.isBookPosture
@@ -538,7 +542,7 @@ private fun PlayerContentRegular(
                         sharedContentState = rememberSharedContentState(key = artworkKey),
                         animatedVisibilityScope = animatedVisibilityScope,
                         boundsTransform = { _, _ -> tween(320, easing = FastOutSlowInEasing) },
-                        clipInOverlayDuringTransition = OverlayClip(MaterialTheme.shapes.medium),
+                        clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(24.dp)),
                         zIndexInOverlay = 1f,
                     )
                 }
@@ -1281,17 +1285,15 @@ private fun ShowNotesBottomSheet(episode: PlayerEpisode, onDismissRequest: () ->
             )
             Spacer(modifier = Modifier.height(4.dp))
             val duration = episode.duration
-            val metaText = if (duration != null && duration > Duration.ZERO) {
-                stringResource(
-                    R.string.episode_date_duration,
-                    ShowNotesDateFormatter.format(episode.published),
-                    duration.toMinutes().toInt(),
-                )
-            } else {
-                episode.podcastName
-            }
+            val length = duration
+                ?.takeIf { it > Duration.ZERO }
+                ?.let { stringResource(R.string.episode_minutes, it.toMinutes().toInt()) }
             Text(
-                text = "${episode.podcastName} • $metaText",
+                text = listOfNotNull(
+                    episode.podcastName,
+                    ShowNotesDateFormatter.format(episode.published),
+                    length,
+                ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -1348,7 +1350,7 @@ private fun PlayerSlider(
         val maxDurationMs = (episodeDuration?.toMillis() ?: 0L).coerceAtLeast(0L)
         val hasDuration = maxDurationMs > 0L
         val currentMs = if (isSeeking) seekingPositionMs else timeElapsed.toMillis().coerceAtLeast(0L)
-        val displayPosition = Duration.ofMillis(currentMs)
+        val positionLabel = Duration.ofMillis(currentMs).formatString()
         val (activeFraction, bufferedFraction) = computeSliderFractions(
             positionMs = currentMs,
             bufferedMs = bufferedPosition.toMillis(),
@@ -1360,9 +1362,7 @@ private fun PlayerSlider(
             "--:--"
         }
 
-        val activeColor = MaterialTheme.colorScheme.primary
-        val bufferedColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.30f)
-        val inactiveColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.22f)
+        val positionDescription = stringResource(R.string.player_position, positionLabel, durationLabel)
         val interactionSource = remember(episodeUri) { MutableInteractionSource() }
         val sliderState = remember(episodeUri) {
             SliderState(value = activeFraction)
@@ -1387,60 +1387,23 @@ private fun PlayerSlider(
                 isSeeking = false
                 onSeekingFinished(target)
             },
-            thumb = {
-                val thumbSize = if (isSeeking) 18.dp else 14.dp
-                Box(
-                    modifier = Modifier
-                        .size(thumbSize)
-                        .clip(CircleShape)
-                        .background(if (hasDuration) activeColor else activeColor.copy(alpha = 0.5f)),
-                )
-            },
+            thumb = {},
             track = {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(inactiveColor),
-                ) {
-                    if (bufferedFraction > 0f) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxHeight()
-                                .fillMaxWidth(fraction = bufferedFraction)
-                                .clip(RoundedCornerShape(50))
-                                .background(bufferedColor),
-                        )
-                    }
-                    if (activeFraction > 0f) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxHeight()
-                                .fillMaxWidth(fraction = activeFraction)
-                                .clip(RoundedCornerShape(50))
-                                .background(activeColor),
-                        )
-                    }
-                }
+                SockBar(played = activeFraction, loaded = bufferedFraction, hasHandle = hasDuration)
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { stateDescription = positionDescription },
         )
 
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp),
         ) {
-            Text(
-                text = displayPosition.formatString(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = durationLabel,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Text(text = positionLabel, style = GalepodType.time)
+            Text(text = durationLabel, style = GalepodType.time)
         }
     }
 }

@@ -73,7 +73,6 @@ fun GalepodApp(
                         LocalAnimatedVisibilityScope provides this,
                     ) {
                         MainScreen(
-                            windowSizeClass = adaptiveInfo.windowSizeClass,
                             navigateToPlayer = { episodeUri ->
                                 appState.navigateToPlayer(episodeUri, backStackEntry)
                             },
