@@ -187,6 +187,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotest.assertions)
     testImplementation(libs.kotest.runner)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp3)
+    testImplementation(libs.rometools.rome)
+    testImplementation(projects.core.dataTesting)
     testRuntimeOnly(libs.junit.vintage.engine)
 }
 

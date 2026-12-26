@@ -66,11 +66,7 @@ object DataDiModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): GalepodDatabase =
-        Room.databaseBuilder(context, GalepodDatabase::class.java, "data.db")
-            // This is not recommended for normal apps, but the goal of this sample isn't to
-            // showcase all of Room.
-            .fallbackToDestructiveMigration()
-            .build()
+        Room.databaseBuilder(context, GalepodDatabase::class.java, "data.db").build()
 
     @Provides
     @Singleton

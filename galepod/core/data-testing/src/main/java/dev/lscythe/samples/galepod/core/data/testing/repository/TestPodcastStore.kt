@@ -55,7 +55,7 @@ class TestPodcastStore : PodcastStore {
     override fun followedPodcastsSortedByLastEpisode(limit: Int): Flow<List<PodcastWithExtraInfo>> = podcastFlow.map { podcasts ->
         podcasts.filter {
             followedPodcasts.contains(it.uri)
-        }.map { p ->
+        }.take(limit).map { p ->
             PodcastWithExtraInfo().apply {
                 podcast = p
                 isFollowed = true

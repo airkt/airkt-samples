@@ -79,8 +79,6 @@ interface PlaybackStateStore {
 
     fun savePodcastSpeed(podcastKey: String, speed: Float)
     fun loadPodcastSpeed(podcastKey: String): Float?
-    fun saveDefaultSpeed(speed: Float)
-    fun loadDefaultSpeed(): Float
 
     fun isPodcastNotificationsEnabled(podcastUri: String): Boolean
     fun setPodcastNotificationsEnabled(podcastUri: String, enabled: Boolean)
@@ -213,12 +211,6 @@ class SharedPreferencesPlaybackStateStore(private val prefs: SharedPreferences) 
         return readAllPodcastSpeeds()[key]?.coerceIn(MIN_SPEED, MAX_SPEED)
     }
 
-    override fun saveDefaultSpeed(speed: Float) {
-        prefs.edit().putFloat(KEY_DEFAULT_SPEED, speed.coerceIn(MIN_SPEED, MAX_SPEED)).apply()
-    }
-
-    override fun loadDefaultSpeed(): Float = prefs.getFloat(KEY_DEFAULT_SPEED, 1.0f).coerceIn(MIN_SPEED, MAX_SPEED)
-
     override fun isPodcastNotificationsEnabled(podcastUri: String): Boolean {
         if (podcastUri.isBlank()) return false
         return prefs.getStringSet(KEY_NOTIFIED_PODCASTS, emptySet()).orEmpty().contains(podcastUri)
@@ -280,7 +272,6 @@ class SharedPreferencesPlaybackStateStore(private val prefs: SharedPreferences) 
         const val KEY_EPISODE_PROGRESS_MAP = "episode_progress_map"
         const val KEY_QUEUE_URIS = "queue_uris"
         const val KEY_SKIP_SILENCE = "skip_silence"
-        const val KEY_DEFAULT_SPEED = "default_speed"
         const val KEY_PODCAST_SPEED_MAP = "podcast_speed_map"
         const val KEY_NOTIFIED_PODCASTS = "notified_podcasts"
         const val MIN_SPEED = 0.5f

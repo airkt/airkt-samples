@@ -34,7 +34,7 @@ abstract class CategoriesDao : BaseDao<Category> {
             SELECT category_id, COUNT(podcast_uri) AS podcast_count FROM podcast_category_entries
             GROUP BY category_id
         ) ON category_id = categories.id
-        ORDER BY podcast_count DESC
+        ORDER BY podcast_count DESC, categories.name
         LIMIT :limit
         """,
     )

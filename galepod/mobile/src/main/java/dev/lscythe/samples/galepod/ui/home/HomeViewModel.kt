@@ -45,17 +45,18 @@ import dev.lscythe.samples.galepod.player.PlaybackStateStore
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine as coroutinesCombine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -76,14 +77,15 @@ class HomeViewModel @Inject constructor(
     private val selectedCategory = MutableStateFlow<CategoryInfo?>(null)
     private val searchQuery = MutableStateFlow("")
     private val refreshing = MutableStateFlow(false)
-    private val refreshError = MutableStateFlow<String?>(null)
+    private val refreshFailed = MutableStateFlow(false)
 
-    private val subscribedPodcasts = podcastStore.followedPodcastsSortedByLastEpisode(limit = 10)
-        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
+    private val retryRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    // Not shared: a failure inside shareIn would crash the app instead of reaching retryWhen in state.
+    private val subscribedPodcasts = podcastStore.followedPodcastsSortedByLastEpisode()
 
     private val filterableCategoriesFlow = selectedCategory
         .flatMapLatest { category -> filterableCategoriesUseCase(category) }
-        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
     private val categoryFilterResultFlow = filterableCategoriesFlow
         .map { it.selectedCategory }
@@ -154,23 +156,20 @@ class HomeViewModel @Inject constructor(
         baseState,
         searchQuery,
         searchResultsFlow,
-        refreshError,
+        refreshFailed,
         playerAndProgressFlow,
-    ) { base, query, searchResults, errorMessage, (playerState, progressMap) ->
+    ) { base, query, searchResults, hasRefreshFailed, (playerState, progressMap) ->
         base.copy(
             searchQuery = query,
             searchResults = searchResults,
-            refreshErrorMessage = errorMessage,
+            hasRefreshFailed = hasRefreshFailed,
             playerState = playerState,
             episodeProgress = progressMap,
         )
-    }.catch { throwable ->
-        emit(
-            HomeScreenUiState(
-                isLoading = false,
-                errorMessage = throwable.message,
-            ),
-        )
+    }.retryWhen { _, _ ->
+        emit(HomeScreenUiState(isLoading = false, hasFailed = true))
+        retryRequests.first()
+        true
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -182,13 +181,14 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refresh(force: Boolean = true) {
+        retryRequests.tryEmit(Unit)
         viewModelScope.launch {
             refreshing.value = true
-            refreshError.value = null
+            refreshFailed.value = false
             runCatching {
                 podcastsRepository.updatePodcasts(force)
-            }.onFailure { throwable ->
-                refreshError.value = throwable.message ?: "Unable to fetch podcast feeds."
+            }.onFailure {
+                refreshFailed.value = true
             }
             refreshing.value = false
         }
@@ -220,7 +220,7 @@ class HomeViewModel @Inject constructor(
 
             HomeAction.Refresh -> refresh(force = true)
 
-            HomeAction.DismissRefreshError -> refreshError.value = null
+            HomeAction.DismissRefreshError -> refreshFailed.value = false
 
             HomeAction.TogglePlayPause -> togglePlayPause()
 
@@ -299,8 +299,8 @@ sealed interface HomeAction {
 
 data class HomeScreenUiState(
     val isLoading: Boolean = true,
-    val errorMessage: String? = null,
-    val refreshErrorMessage: String? = null,
+    val hasFailed: Boolean = false,
+    val hasRefreshFailed: Boolean = false,
     val searchQuery: String = "",
     val searchResults: SearchResults = SearchResults(),
     val featuredPodcasts: List<PodcastInfo> = emptyList(),

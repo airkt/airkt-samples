@@ -166,25 +166,22 @@ class PlaybackPreferencesTest {
     }
 
     @Test
-    fun podcastSpeed_isolatesPerPodcastAndFallsBackToDefault() {
+    fun podcastSpeed_isSavedForThatPodcastOnly() {
         val prefs = FakeSharedPreferences()
         val store = SharedPreferencesPlaybackStateStore(prefs)
-        assertEquals(1.0f, store.loadDefaultSpeed(), 0.001f)
         assertNull(store.loadPodcastSpeed("pod-a"))
 
-        store.saveDefaultSpeed(1.25f)
         store.savePodcastSpeed("pod-a", 1.5f)
         store.savePodcastSpeed("pod-b", 2.0f)
 
         val reloaded = SharedPreferencesPlaybackStateStore(prefs)
-        assertEquals(1.25f, reloaded.loadDefaultSpeed(), 0.001f)
         assertEquals(1.5f, reloaded.loadPodcastSpeed("pod-a") ?: 0f, 0.001f)
         assertEquals(2.0f, reloaded.loadPodcastSpeed("pod-b") ?: 0f, 0.001f)
         assertNull(reloaded.loadPodcastSpeed("pod-c"))
     }
 }
 
-private class FakeSharedPreferences : SharedPreferences {
+internal class FakeSharedPreferences : SharedPreferences {
     private val data = mutableMapOf<String, Any?>()
 
     override fun getAll(): MutableMap<String, *> = data.toMutableMap()

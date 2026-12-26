@@ -153,7 +153,7 @@ private fun getExcludedVerticalBounds(posture: Posture, hingePolicy: HingePolicy
 @Composable
 fun MainScreen(navigateToPlayer: (String?) -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
-    if (uiState.errorMessage != null) {
+    if (uiState.hasFailed) {
         HomeScreenError(onRetry = viewModel::refresh)
     } else {
         HomeScreenReady(
@@ -319,7 +319,7 @@ private fun HomeScreen(
     val isOfflineEmpty = !uiState.isLoading &&
         uiState.featuredPodcasts.isEmpty() &&
         uiState.podcastCategoryFilterResult.episodes.isEmpty() &&
-        uiState.refreshErrorMessage != null
+        uiState.hasRefreshFailed
 
     Box(
         modifier = Modifier
@@ -339,7 +339,7 @@ private fun HomeScreen(
             if (uiState.isLoading) {
                 RefreshLine(Modifier.padding(bottom = 16.dp))
             }
-            AnimatedVisibility(visible = uiState.refreshErrorMessage != null && !isOfflineEmpty) {
+            AnimatedVisibility(visible = uiState.hasRefreshFailed && !isOfflineEmpty) {
                 ErrorBanner(
                     message = stringResource(R.string.refresh_error_banner),
                     onRetry = { onHomeAction(HomeAction.Refresh) },

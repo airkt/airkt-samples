@@ -49,7 +49,17 @@ data class PlayerUiState(
     val isViewingActiveEpisode: Boolean = true,
     val isLoadingRequestedEpisode: Boolean = false,
     val episodePlayerState: EpisodePlayerState = EpisodePlayerState(),
-)
+) {
+    val displayedPosition: Duration
+        get() = when {
+            isViewingActiveEpisode -> episodePlayerState.timeElapsed
+            displayedEpisodeProgress?.hasStarted == true -> Duration.ofMillis(displayedEpisodeProgress.positionMs)
+            else -> Duration.ZERO
+        }
+
+    val speedPodcastName: String?
+        get() = episodePlayerState.currentEpisode?.podcastName
+}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel

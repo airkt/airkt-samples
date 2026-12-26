@@ -44,7 +44,7 @@ import dev.lscythe.samples.galepod.core.data.database.model.PodcastFollowedEntry
         PodcastFollowedEntry::class,
     ],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 @TypeConverters(DateTimeTypeConverters::class)
 abstract class GalepodDatabase : RoomDatabase() {

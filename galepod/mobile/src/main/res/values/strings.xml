@@ -109,6 +109,9 @@
     <string name="queue_empty_title">Your queue is empty</string>
     <string name="queue_empty_message">Tap the queue icon on any episode to listen next.</string>
     <string name="clear_queue">Clear</string>
+    <string name="playback_error">This episode couldn\'t be played. Check your connection and try again.</string>
+    <string name="playback_service_error">Playback couldn\'t start. Close Galepod and open it again.</string>
+    <string name="no_audio_address">This episode has no audio address</string>
     <string name="playback_speed">Playback speed</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="sleep_timer_off">Off</string>

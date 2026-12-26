@@ -30,6 +30,7 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
+import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.core.data.repository.EpisodeStore
 import dev.lscythe.samples.galepod.core.player.DefaultPlaybackSpeed
 import dev.lscythe.samples.galepod.core.player.EpisodePlayer
@@ -66,8 +67,6 @@ class Media3EpisodePlayer(
 
     private val _playerState = MutableStateFlow(
         EpisodePlayerState(
-            playbackSpeed = Duration.ofMillis((playbackStateStore.loadDefaultSpeed() * 1000f).toLong())
-                .coerceIn(MIN_SPEED_DURATION, MAX_SPEED_DURATION),
             skipSilenceEnabled = playbackStateStore.isSkipSilenceEnabled(),
         ),
     )
@@ -82,8 +81,7 @@ class Media3EpisodePlayer(
     private var positionTickerJob: Job? = null
     private var sleepTimerJob: Job? = null
     private var isUserSeeking = false
-    private var _playerSpeed: Duration = Duration.ofMillis((playbackStateStore.loadDefaultSpeed() * 1000f).toLong())
-        .coerceIn(MIN_SPEED_DURATION, MAX_SPEED_DURATION)
+    private var _playerSpeed: Duration = DefaultPlaybackSpeed
 
     private val playerListener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -155,7 +153,7 @@ class Media3EpisodePlayer(
                 it.copy(
                     isPlaying = false,
                     isBuffering = false,
-                    errorMessage = error.localizedMessage ?: "Gagal memutar audio",
+                    errorMessage = appContext.getString(R.string.playback_error),
                 )
             }
         }
@@ -194,11 +192,9 @@ class Media3EpisodePlayer(
                             }
                         }
                     }
-                    .onFailure { error ->
+                    .onFailure {
                         _playerState.update {
-                            it.copy(
-                                errorMessage = error.localizedMessage ?: "Gagal terhubung ke layanan audio",
-                            )
+                            it.copy(errorMessage = appContext.getString(R.string.playback_service_error))
                         }
                     }
             },
@@ -252,7 +248,7 @@ class Media3EpisodePlayer(
                     it.copy(
                         isPlaying = false,
                         isBuffering = false,
-                        errorMessage = "Audio URL tidak tersedia untuk episode ini",
+                        errorMessage = appContext.getString(R.string.no_audio_address),
                     )
                 }
                 return@withController
@@ -290,7 +286,6 @@ class Media3EpisodePlayer(
         set(value) {
             _playerSpeed = value.coerceIn(MIN_SPEED_DURATION, MAX_SPEED_DURATION)
             val floatSpeed = speedFloat(_playerSpeed)
-            playbackStateStore.saveDefaultSpeed(floatSpeed)
             _playerState.value.currentEpisode?.let { episode ->
                 val key = episode.podcastKey()
                 if (key.isNotBlank()) {
@@ -390,7 +385,7 @@ class Media3EpisodePlayer(
                         it.copy(
                             isPlaying = false,
                             isBuffering = false,
-                            errorMessage = "Audio URL tidak tersedia untuk episode ini",
+                            errorMessage = appContext.getString(R.string.no_audio_address),
                         )
                     }
                     return@withController
@@ -460,7 +455,7 @@ class Media3EpisodePlayer(
                     it.copy(
                         isPlaying = false,
                         isBuffering = false,
-                        errorMessage = "Audio URL tidak tersedia untuk episode ini",
+                        errorMessage = appContext.getString(R.string.no_audio_address),
                     )
                 }
                 return@withController
@@ -699,8 +694,8 @@ class Media3EpisodePlayer(
         val podcastSpeed = episode?.podcastKey()
             ?.takeIf { it.isNotBlank() }
             ?.let { playbackStateStore.loadPodcastSpeed(it) }
-        val resolved = podcastSpeed ?: playbackStateStore.loadDefaultSpeed()
-        return Duration.ofMillis((resolved * 1000f).toLong())
+            ?: return DefaultPlaybackSpeed
+        return Duration.ofMillis((podcastSpeed * 1000f).toLong())
             .coerceIn(MIN_SPEED_DURATION, MAX_SPEED_DURATION)
     }
 

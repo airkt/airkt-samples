@@ -269,7 +269,7 @@ private fun PlayerScreen(
 
     if (showSpeedSheet) {
         SpeedBottomSheet(
-            podcastName = displayedEpisode?.podcastName,
+            podcastName = uiState.speedPodcastName,
             currentSpeed = uiState.episodePlayerState.playbackSpeed.toMillis() / 1000f,
             skipSilenceEnabled = uiState.episodePlayerState.skipSilenceEnabled,
             onSelectSpeed = { speed ->
@@ -560,13 +560,9 @@ private fun PlayerContentRegular(
             Spacer(modifier = Modifier.height(24.dp))
             PodcastDescription(displayedEpisode.title, displayedEpisode.podcastName)
             Spacer(modifier = Modifier.height(20.dp))
-            val savedPosition = uiState.displayedEpisodeProgress
-                ?.takeIf { it.hasStarted }
-                ?.let { Duration.ofMillis(it.positionMs) }
-                ?: Duration.ZERO
             PlayerSlider(
                 episodeUri = displayedEpisode.uri,
-                timeElapsed = if (isActive) playerEpisode.timeElapsed else savedPosition,
+                timeElapsed = uiState.displayedPosition,
                 bufferedPosition = if (isActive) playerEpisode.bufferedPosition else Duration.ZERO,
                 episodeDuration = if (isActive) {
                     playerEpisode.duration.takeIf { it > Duration.ZERO } ?: displayedEpisode.duration
@@ -681,7 +677,7 @@ private fun PlayerContentTableTopBottom(
             )
             PlayerSlider(
                 episodeUri = episode.uri,
-                timeElapsed = if (isActive) episodePlayerState.timeElapsed else Duration.ZERO,
+                timeElapsed = uiState.displayedPosition,
                 bufferedPosition = if (isActive) episodePlayerState.bufferedPosition else Duration.ZERO,
                 episodeDuration = if (isActive) {
                     episodePlayerState.duration.takeIf { it > Duration.ZERO } ?: episode.duration
@@ -748,7 +744,7 @@ private fun PlayerContentBookEnd(
         )
         PlayerSlider(
             episodeUri = episode.uri,
-            timeElapsed = if (isActive) episodePlayerState.timeElapsed else Duration.ZERO,
+            timeElapsed = uiState.displayedPosition,
             bufferedPosition = if (isActive) episodePlayerState.bufferedPosition else Duration.ZERO,
             episodeDuration = if (isActive) {
                 episodePlayerState.duration.takeIf { it > Duration.ZERO } ?: episode.duration
