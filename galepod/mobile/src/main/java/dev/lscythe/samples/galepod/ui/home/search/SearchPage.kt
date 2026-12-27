@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -37,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -64,9 +66,11 @@ import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.ui.home.SearchResults
+import dev.lscythe.samples.galepod.ui.shared.DockSnackbarGap
 import dev.lscythe.samples.galepod.ui.shared.EmptyState
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowStatus
+import dev.lscythe.samples.galepod.ui.shared.GalepodSnackbarHost
 import dev.lscythe.samples.galepod.ui.shared.RoundIconButton
 import dev.lscythe.samples.galepod.ui.shared.SearchField
 import dev.lscythe.samples.galepod.ui.shared.SectionTitle
@@ -79,6 +83,7 @@ fun SearchPage(
     query: String,
     results: SearchResults,
     rowState: (EpisodeInfo) -> EpisodeRowState,
+    snackbarHostState: SnackbarHostState,
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,
     onPodcastClick: (PodcastInfo) -> Unit,
@@ -96,34 +101,44 @@ fun SearchPage(
         snapshotFlow { fieldState.text.toString() }.collect { currentOnQueryChange(it) }
     }
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .background(GalepodTheme.colors.ground)
             .statusBarsPadding()
             .imePadding(),
     ) {
-        SearchField(
-            state = fieldState,
-            onBack = onClose,
-            modifier = Modifier.padding(horizontal = 16.dp),
-            fieldModifier = Modifier.focusRequester(focusRequester),
-        )
-        val trimmedQuery = query.trim()
-        when {
-            trimmedQuery.isEmpty() -> EmptyState(
-                heading = stringResource(R.string.search_empty_prompt),
-                image = R.drawable.windsock_flying,
-                modifier = Modifier.fillMaxSize(),
+        Column {
+            SearchField(
+                state = fieldState,
+                onBack = onClose,
+                modifier = Modifier.padding(horizontal = 16.dp),
+                fieldModifier = Modifier.focusRequester(focusRequester),
             )
+            val trimmedQuery = query.trim()
+            when {
+                trimmedQuery.isEmpty() -> EmptyState(
+                    heading = stringResource(R.string.search_empty_prompt),
+                    image = R.drawable.windsock_flying,
+                    modifier = Modifier.fillMaxSize(),
+                )
 
-            results.podcasts.isEmpty() && results.episodes.isEmpty() -> EmptyState(
-                heading = stringResource(R.string.search_no_results, trimmedQuery),
-                modifier = Modifier.fillMaxSize(),
-            )
+                results.podcasts.isNotEmpty() || results.episodes.isNotEmpty() ->
+                    SearchResultList(results, rowState, onPodcastClick, onEpisodeClick, onPlayClick)
 
-            else -> SearchResultList(results, rowState, onPodcastClick, onEpisodeClick, onPlayClick)
+                results.query == trimmedQuery -> EmptyState(
+                    heading = stringResource(R.string.search_no_results, trimmedQuery),
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
         }
+        GalepodSnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = DockSnackbarGap),
+        )
     }
 }
 

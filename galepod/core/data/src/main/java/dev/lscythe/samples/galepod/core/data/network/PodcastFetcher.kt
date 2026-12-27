@@ -32,7 +32,6 @@ import dev.lscythe.samples.galepod.core.data.database.model.Podcast
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -59,15 +58,6 @@ class PodcastsFetcher @Inject constructor(
 ) {
 
     /**
-     * It seems that most podcast hosts do not implement HTTP caching appropriately.
-     * Instead of fetching data on every app open, we instead allow the use of 'stale'
-     * network responses (up to 8 hours).
-     */
-    private val cacheControl by lazy {
-        CacheControl.Builder().maxStale(8, TimeUnit.HOURS).build()
-    }
-
-    /**
      * Returns a [Flow] which fetches each podcast feed and emits it in turn.
      *
      * The feeds are fetched concurrently, meaning that the resulting emission order may not
@@ -91,7 +81,9 @@ class PodcastsFetcher @Inject constructor(
         return withContext(ioDispatcher) {
             val request = Request.Builder()
                 .url(url)
-                .cacheControl(cacheControl)
+                // Feeds are only fetched when someone refreshes, so a saved answer would hide new
+                // episodes and a lost connection. Unchanged feeds still answer with a short 304.
+                .cacheControl(CacheControl.FORCE_NETWORK)
                 .build()
 
             val response = okHttpClient.newCall(request).execute()

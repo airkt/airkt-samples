@@ -17,12 +17,18 @@
 package dev.lscythe.samples.galepod.core.data.network
 
 import com.rometools.rome.io.SyndFeedInput
+import com.sun.net.httpserver.HttpServer
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.engine.spec.tempdir
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
@@ -84,5 +90,29 @@ class PodcastsFetcherTest :
 
             response.podcast.author shouldBe "Ona"
             response.episodes.single().author shouldBe "Bo"
+        }
+
+        test("reports a feed it can no longer reach instead of answering from the cache") {
+            var isOffline = false
+            val client = OkHttpClient.Builder()
+                .cache(Cache(tempdir(), 1024 * 1024))
+                .addNetworkInterceptor { chain -> if (isOffline) throw IOException("offline") else chain.proceed(chain.request()) }
+                .build()
+            val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
+            server.createContext("/") { exchange ->
+                val body = feed(cover = "", audio = "").toByteArray()
+                exchange.responseHeaders.add("Cache-Control", "max-age=3600")
+                exchange.sendResponseHeaders(200, body.size.toLong())
+                exchange.responseBody.use { it.write(body) }
+            }
+            server.start()
+            autoClose(AutoCloseable { server.stop(0) })
+            val fetch = PodcastsFetcher(client, SyndFeedInput(), Dispatchers.Unconfined)
+            val address = listOf("http://localhost:${server.address.port}/")
+
+            fetch(address).first().shouldBeInstanceOf<PodcastRssResponse.Success>()
+            isOffline = true
+
+            fetch(address).first().shouldBeInstanceOf<PodcastRssResponse.Error>()
         }
     })

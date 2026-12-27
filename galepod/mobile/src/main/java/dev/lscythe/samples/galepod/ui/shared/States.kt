@@ -174,12 +174,11 @@ fun GalepodSnackbar(message: String, modifier: Modifier = Modifier) {
 fun ErrorBanner(message: String, onRetry: () -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val colors = GalepodTheme.colors
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
             .padding(horizontal = 20.dp)
             .fillMaxWidth()
             .background(colors.error, RoundedCornerShape(20.dp))
-            .padding(start = 18.dp, top = 16.dp, end = 12.dp, bottom = 12.dp),
+            .padding(start = 18.dp, top = 14.dp, end = 8.dp, bottom = 8.dp),
     ) {
         Text(
             text = message,

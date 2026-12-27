@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.em
@@ -104,7 +105,7 @@ internal val GalepodTypography = Typography(
 )
 
 private fun expanded(size: Int, lineHeight: Double) =
-    style(ArchivoExpanded, size, lineHeight, FontWeight.ExtraBold).copy(letterSpacing = (-0.3).sp)
+    style(ArchivoExpanded, size, lineHeight, FontWeight.ExtraBold).copy(letterSpacing = (-0.3).sp, lineBreak = LineBreak.Heading)
 
 private fun archivo(size: Int, lineHeight: Double, weight: FontWeight = FontWeight.Normal) = style(Archivo, size, lineHeight, weight)
 

@@ -60,7 +60,8 @@ fun LazyGridScope.discoverItems(
             contentPadding = PaddingValues(horizontal = 20.dp),
             modifier = Modifier.padding(bottom = 16.dp),
         ) {
-            items(filterableCategoriesModel.categories, key = { it.id }) { category ->
+            // Without keys the row stays at its start while the first feeds arrive and reorder it.
+            items(filterableCategoriesModel.categories) { category ->
                 TopicChip(
                     text = category.name,
                     isSelected = category == filterableCategoriesModel.selectedCategory,
@@ -77,7 +78,7 @@ fun LazyGridScope.discoverItems(
                 contentPadding = PaddingValues(horizontal = 20.dp),
                 modifier = Modifier.padding(bottom = 16.dp),
             ) {
-                items(podcastCategoryFilterResult.topPodcasts, key = { it.uri }) { podcast ->
+                items(podcastCategoryFilterResult.topPodcasts) { podcast ->
                     PodcastCard(
                         podcast = podcast,
                         width = 148.dp,

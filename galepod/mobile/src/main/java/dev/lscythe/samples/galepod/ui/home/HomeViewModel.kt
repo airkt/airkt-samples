@@ -105,6 +105,7 @@ class HomeViewModel @Inject constructor(
                     episodeStore.searchEpisodes(query, limit = 30),
                 ) { podcasts, episodes ->
                     SearchResults(
+                        query = query,
                         podcasts = podcasts.map { it.asExternalModel() },
                         episodes = episodes.map { it.asPodcastToEpisodeInfo() },
                     )
@@ -138,6 +139,7 @@ class HomeViewModel @Inject constructor(
             if (podcasts.isEmpty()) HomeCategory.Discover else homeCategory
         HomeScreenUiState(
             isLoading = isRefreshing,
+            isFirstLoad = isRefreshing && podcasts.isEmpty() && filterableCategories.isEmpty,
             homeCategories = homeCategories,
             selectedHomeCategory = effectiveHomeCategory,
             featuredPodcasts = podcasts.map { it.asExternalModel() },
@@ -275,7 +277,11 @@ enum class HomeCategory {
     Discover,
 }
 
-data class SearchResults(val podcasts: List<PodcastInfo> = emptyList(), val episodes: List<PodcastToEpisodeInfo> = emptyList())
+data class SearchResults(
+    val query: String = "",
+    val podcasts: List<PodcastInfo> = emptyList(),
+    val episodes: List<PodcastToEpisodeInfo> = emptyList(),
+)
 
 sealed interface HomeAction {
     data class CategorySelected(val category: CategoryInfo) : HomeAction
@@ -299,6 +305,7 @@ sealed interface HomeAction {
 
 data class HomeScreenUiState(
     val isLoading: Boolean = true,
+    val isFirstLoad: Boolean = false,
     val hasFailed: Boolean = false,
     val hasRefreshFailed: Boolean = false,
     val searchQuery: String = "",

@@ -42,9 +42,11 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import okhttp3.OkHttpClient
@@ -102,10 +104,41 @@ class HomeViewModelTest :
                 viewModel.state.value.featuredPodcasts shouldHaveSize 1
             }
         }
+
+        test("a refresh is a first load only while nothing is saved") {
+            runTest {
+                val neverAnswers = TestCoroutineScheduler()
+                val withoutPodcasts = homeViewModel(podcasts = 0, network = neverAnswers)
+                val withPodcasts = homeViewModel(podcasts = 1, network = neverAnswers)
+                withPodcasts.refresh()
+                advanceUntilIdle()
+
+                withoutPodcasts.state.value.isFirstLoad shouldBe true
+                withPodcasts.state.value.isLoading shouldBe true
+                withPodcasts.state.value.isFirstLoad shouldBe false
+            }
+        }
+
+        test("search results name the words they answer") {
+            runTest {
+                val viewModel = homeViewModel(podcasts = 1)
+
+                viewModel.onHomeAction(HomeAction.SearchQueryChanged(" nothing "))
+                runCurrent()
+                viewModel.state.value.searchResults.query shouldBe ""
+                advanceUntilIdle()
+
+                viewModel.state.value.searchResults.query shouldBe "nothing"
+            }
+        }
     })
 
 @OptIn(ExperimentalCoroutinesApi::class)
-private suspend fun TestScope.homeViewModel(podcasts: Int, categoryStore: CategoryStore = TestCategoryStore()): HomeViewModel {
+private suspend fun TestScope.homeViewModel(
+    podcasts: Int,
+    categoryStore: CategoryStore = TestCategoryStore(),
+    network: TestCoroutineScheduler = testScheduler,
+): HomeViewModel {
     val dispatcher = StandardTestDispatcher(testScheduler)
     Dispatchers.setMain(dispatcher)
     val podcastStore = TestPodcastStore()
@@ -117,7 +150,7 @@ private suspend fun TestScope.homeViewModel(podcasts: Int, categoryStore: Catego
     val offlineClient = OkHttpClient.Builder().addInterceptor { throw IOException("offline") }.build()
     val viewModel = HomeViewModel(
         podcastsRepository = PodcastsRepository(
-            PodcastsFetcher(offlineClient, SyndFeedInput(), dispatcher),
+            PodcastsFetcher(offlineClient, SyndFeedInput(), StandardTestDispatcher(network)),
             podcastStore,
             episodeStore,
             categoryStore,

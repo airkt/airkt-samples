@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -198,6 +199,15 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
     val isMainPaneHidden = navigator.isMainPaneHidden()
     val panesState = rememberSaveableStateHolder()
     var isSearchOpen by rememberSaveable { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(uiState.playerState.errorMessage) {
+        val message = uiState.playerState.errorMessage
+        if (message != null) {
+            snackbarHostState.showSnackbar(message)
+            onHomeAction(HomeAction.ClearPlayerError)
+        }
+    }
 
     val rowState = rememberEpisodeRowStates(uiState.playerState, uiState.episodeProgress)
     val openPodcast: (PodcastInfo) -> Unit = {
@@ -225,6 +235,7 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
             query = uiState.searchQuery,
             results = uiState.searchResults,
             rowState = rowState,
+            snackbarHostState = snackbarHostState,
             onQueryChange = { onHomeAction(HomeAction.SearchQueryChanged(it)) },
             onClose = closeSearch,
             onPodcastClick = {
@@ -248,6 +259,7 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
                 HomeScreen(
                     uiState = uiState,
                     rowState = rowState,
+                    snackbarHostState = snackbarHostState,
                     enableMiniPlayerSharedTransition = !isMainPaneHidden,
                     onHomeAction = onHomeAction,
                     onSearchClick = { isSearchOpen = true },
@@ -292,6 +304,7 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
 private fun HomeScreen(
     uiState: HomeScreenUiState,
     rowState: (EpisodeInfo) -> EpisodeRowState,
+    snackbarHostState: SnackbarHostState,
     enableMiniPlayerSharedTransition: Boolean,
     onHomeAction: (HomeAction) -> Unit,
     onSearchClick: () -> Unit,
@@ -300,20 +313,11 @@ private fun HomeScreen(
     onOpenPlayer: () -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
     val snackBarText = stringResource(id = R.string.episode_added_to_your_queue)
     var showSettingsSheet by remember { mutableStateOf(false) }
     var showQueueSheet by remember { mutableStateOf(false) }
     var dockHeight by remember { mutableStateOf(0.dp) }
     val playerState = uiState.playerState
-
-    LaunchedEffect(playerState.errorMessage) {
-        val message = playerState.errorMessage
-        if (message != null) {
-            snackbarHostState.showSnackbar(message)
-            onHomeAction(HomeAction.ClearPlayerError)
-        }
-    }
 
     val showHomeCategoryTabs = uiState.featuredPodcasts.isNotEmpty() && uiState.homeCategories.isNotEmpty()
     val isOfflineEmpty = !uiState.isLoading &&
@@ -326,14 +330,6 @@ private fun HomeScreen(
             .fillMaxSize()
             .background(GalepodTheme.colors.ground),
     ) {
-        if (isOfflineEmpty) {
-            EmptyState(
-                heading = stringResource(R.string.offline_empty_title),
-                text = stringResource(R.string.offline_empty_message),
-                action = { RetryButton(onClick = { onHomeAction(HomeAction.Refresh) }) },
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
         Column(modifier = Modifier.statusBarsPadding()) {
             HomeTopRow(onSearchClick = onSearchClick, onSettingsClick = { showSettingsSheet = true })
             if (uiState.isLoading) {
@@ -347,7 +343,16 @@ private fun HomeScreen(
                     modifier = Modifier.padding(bottom = 16.dp),
                 )
             }
-            if (!isOfflineEmpty) {
+            if (uiState.isFirstLoad) {
+                HomeLoading()
+            } else if (isOfflineEmpty) {
+                EmptyState(
+                    heading = stringResource(R.string.offline_empty_title),
+                    text = stringResource(R.string.offline_empty_message),
+                    action = { RetryButton(onClick = { onHomeAction(HomeAction.Refresh) }) },
+                    modifier = Modifier.fillMaxSize().navigationBarsPadding(),
+                )
+            } else {
                 PullToRefreshBox(
                     isRefreshing = uiState.isLoading,
                     onRefresh = { onHomeAction(HomeAction.Refresh) },
@@ -527,6 +532,7 @@ private fun PreviewHome() {
                 playerState = playerState,
             ),
             rowState = rememberEpisodeRowStates(playerState, episodeProgress = emptyMap()),
+            snackbarHostState = remember { SnackbarHostState() },
             enableMiniPlayerSharedTransition = false,
             onHomeAction = {},
             onSearchClick = {},
