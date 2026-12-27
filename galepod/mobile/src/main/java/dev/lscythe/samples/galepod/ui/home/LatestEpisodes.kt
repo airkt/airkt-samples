@@ -18,8 +18,6 @@
 package dev.lscythe.samples.galepod.ui.home
 
 import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.core.model.EpisodeInfo
@@ -28,10 +26,12 @@ import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.SectionTitle
+import dev.lscythe.samples.galepod.ui.shared.episodeRows
 import dev.lscythe.samples.galepod.util.fullWidthItem
 
 fun LazyGridScope.latestEpisodes(
     episodes: List<PodcastToEpisodeInfo>,
+    columns: Int,
     rowState: (EpisodeInfo) -> EpisodeRowState,
     enableListSharedTransition: Boolean,
     onEpisodeClick: (EpisodeInfo) -> Unit,
@@ -44,11 +44,7 @@ fun LazyGridScope.latestEpisodes(
     fullWidthItem(key = "latest_episodes_header", contentType = "section_header") {
         SectionTitle(stringResource(R.string.latest_episodes))
     }
-    items(
-        items = episodes,
-        key = { it.episode.uri },
-        contentType = { "episode" },
-    ) { item ->
+    episodeRows(episodes, columns, key = { it.episode.uri }) { item ->
         EpisodeListItem(
             episode = item.episode,
             podcast = item.podcast,
@@ -58,7 +54,6 @@ fun LazyGridScope.latestEpisodes(
             onQueueEpisode = onQueueEpisode,
             onTogglePlayed = onToggleEpisodePlayed,
             enableSharedTransition = enableListSharedTransition,
-            modifier = Modifier.animateItem(),
         )
     }
 }

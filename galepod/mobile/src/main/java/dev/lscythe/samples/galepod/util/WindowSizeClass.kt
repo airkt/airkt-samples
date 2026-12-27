@@ -17,7 +17,25 @@
 
 package dev.lscythe.samples.galepod.util
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+
+/** Whether the window is too wide for the phone layout. */
+@Composable
+fun isWideWindow(): Boolean = LocalWindowInfo.current.containerDpSize.width >= 600.dp
+
+/** The space to keep free above and beside a page. */
+@Composable
+fun pageInsets(): WindowInsets = WindowInsets.safeDrawing
+    .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+    .union(WindowInsets(top = if (isWideWindow()) 28.dp else 0.dp))
 
 /**
  * Returns true if the width or height size classes are compact.

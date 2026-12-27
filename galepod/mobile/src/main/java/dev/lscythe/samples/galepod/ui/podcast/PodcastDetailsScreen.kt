@@ -37,9 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -84,6 +81,7 @@ import dev.lscythe.samples.galepod.player.EpisodeProgress
 import dev.lscythe.samples.galepod.ui.shared.Dock
 import dev.lscythe.samples.galepod.ui.shared.DockContentGap
 import dev.lscythe.samples.galepod.ui.shared.DockSnackbarGap
+import dev.lscythe.samples.galepod.ui.shared.EpisodeGrid
 import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.GalepodSnackbarHost
@@ -92,6 +90,7 @@ import dev.lscythe.samples.galepod.ui.shared.MainButton
 import dev.lscythe.samples.galepod.ui.shared.MainButtonStyle
 import dev.lscythe.samples.galepod.ui.shared.MiniPlayerBar
 import dev.lscythe.samples.galepod.ui.shared.RoundIconButton
+import dev.lscythe.samples.galepod.ui.shared.episodeRows
 import dev.lscythe.samples.galepod.ui.shared.loadingPulse
 import dev.lscythe.samples.galepod.ui.shared.rememberEpisodeRowStates
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
@@ -290,11 +289,7 @@ private fun PodcastDetailsContent(
     onToggleEpisodePlayed: (EpisodeInfo, Boolean) -> Unit,
     onQueueEpisode: (PlayerEpisode) -> Unit,
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(362.dp),
-        contentPadding = PaddingValues(bottom = bottomPadding),
-        modifier = Modifier.fillMaxSize(),
-    ) {
+    EpisodeGrid(contentPadding = PaddingValues(bottom = bottomPadding)) { columns ->
         fullWidthItem(key = "podcast_header", contentType = "podcast_header") {
             PodcastHeader(
                 podcast = podcast,
@@ -304,11 +299,7 @@ private fun PodcastDetailsContent(
                 onNotificationToggle = onNotificationToggle,
             )
         }
-        items(
-            items = episodes,
-            key = { it.uri },
-            contentType = { "episode" },
-        ) { episode ->
+        episodeRows(episodes, columns, key = { it.uri }) { episode ->
             EpisodeListItem(
                 episode = episode,
                 podcast = podcast,
@@ -317,7 +308,6 @@ private fun PodcastDetailsContent(
                 onPlayClick = onPlayClick,
                 onQueueEpisode = onQueueEpisode,
                 onTogglePlayed = onToggleEpisodePlayed,
-                modifier = Modifier.animateItem(),
                 showPodcast = false,
                 showSummary = true,
             )

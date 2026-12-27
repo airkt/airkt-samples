@@ -32,7 +32,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -77,6 +77,7 @@ import dev.lscythe.samples.galepod.ui.shared.SectionTitle
 import dev.lscythe.samples.galepod.ui.shared.Spinner
 import dev.lscythe.samples.galepod.ui.shared.focusRing
 import dev.lscythe.samples.galepod.ui.shared.pressable
+import dev.lscythe.samples.galepod.util.pageInsets
 
 @Composable
 fun SearchPage(
@@ -105,7 +106,7 @@ fun SearchPage(
         modifier = modifier
             .fillMaxSize()
             .background(GalepodTheme.colors.ground)
-            .statusBarsPadding()
+            .windowInsetsPadding(pageInsets())
             .imePadding(),
     ) {
         Column {

@@ -20,33 +20,38 @@ package dev.lscythe.samples.galepod.ui.home
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.Posture
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
-import androidx.compose.material3.adaptive.allVerticalHingeBounds
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
-import androidx.compose.material3.adaptive.layout.HingePolicy
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
 import androidx.compose.material3.adaptive.layout.PaneScaffoldDirective
 import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
 import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
-import androidx.compose.material3.adaptive.occludingVerticalHingeBounds
 import androidx.compose.material3.adaptive.separatingVerticalHingeBounds
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -60,10 +65,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -88,6 +92,7 @@ import dev.lscythe.samples.galepod.ui.shared.Dock
 import dev.lscythe.samples.galepod.ui.shared.DockContentGap
 import dev.lscythe.samples.galepod.ui.shared.DockSnackbarGap
 import dev.lscythe.samples.galepod.ui.shared.EmptyState
+import dev.lscythe.samples.galepod.ui.shared.EpisodeGrid
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.ErrorBanner
 import dev.lscythe.samples.galepod.ui.shared.GalepodSnackbarHost
@@ -101,54 +106,29 @@ import dev.lscythe.samples.galepod.ui.shared.SearchFieldButton
 import dev.lscythe.samples.galepod.ui.shared.rememberEpisodeRowStates
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.isCompact
+import dev.lscythe.samples.galepod.util.isWideWindow
+import dev.lscythe.samples.galepod.util.pageInsets
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 private fun <T> ThreePaneScaffoldNavigator<T>.isMainPaneHidden(): Boolean =
     scaffoldValue[SupportingPaneScaffoldRole.Main] == PaneAdaptedValue.Hidden
 
-fun calculateScaffoldDirective(
-    windowAdaptiveInfo: WindowAdaptiveInfo,
-    verticalHingePolicy: HingePolicy = HingePolicy.AvoidSeparating,
-): PaneScaffoldDirective {
-    val maxHorizontalPartitions: Int
-    val verticalSpacerSize: Dp
-    if (windowAdaptiveInfo.windowSizeClass.isCompact) {
-        maxHorizontalPartitions = 1
-        verticalSpacerSize = 0.dp
-    } else if (windowAdaptiveInfo.windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)) {
-        maxHorizontalPartitions = 2
-        verticalSpacerSize = 24.dp
-    } else {
-        maxHorizontalPartitions = 1
-        verticalSpacerSize = 0.dp
-    }
+private val PodcastPaneWidth = 368.dp
+private val PodcastPaneMargin = 16.dp
+private val PodcastPaneShape = RoundedCornerShape(28.dp)
 
-    val maxVerticalPartitions: Int
-    val horizontalSpacerSize: Dp
-    if (windowAdaptiveInfo.windowPosture.isTabletop) {
-        maxVerticalPartitions = 2
-        horizontalSpacerSize = 24.dp
-    } else {
-        maxVerticalPartitions = 1
-        horizontalSpacerSize = 0.dp
-    }
-
+fun calculateScaffoldDirective(windowAdaptiveInfo: WindowAdaptiveInfo): PaneScaffoldDirective {
+    val sizeClass = windowAdaptiveInfo.windowSizeClass
+    val hasTwoPanes = !sizeClass.isCompact && sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
     return PaneScaffoldDirective(
-        maxHorizontalPartitions,
-        verticalSpacerSize,
-        maxVerticalPartitions,
-        horizontalSpacerSize,
-        360.dp,
-        getExcludedVerticalBounds(windowAdaptiveInfo.windowPosture, verticalHingePolicy),
+        maxHorizontalPartitions = if (hasTwoPanes) 2 else 1,
+        horizontalPartitionSpacerSize = if (hasTwoPanes) 12.dp else 0.dp,
+        maxVerticalPartitions = 1,
+        verticalPartitionSpacerSize = 0.dp,
+        defaultPanePreferredWidth = PodcastPaneWidth + PodcastPaneMargin,
+        excludedBounds = windowAdaptiveInfo.windowPosture.separatingVerticalHingeBounds,
     )
-}
-
-private fun getExcludedVerticalBounds(posture: Posture, hingePolicy: HingePolicy): List<Rect> = when (hingePolicy) {
-    HingePolicy.AvoidSeparating -> posture.separatingVerticalHingeBounds
-    HingePolicy.AvoidOccluding -> posture.occludingVerticalHingeBounds
-    HingePolicy.AlwaysAvoid -> posture.allVerticalHingeBounds
-    else -> emptyList()
 }
 
 @Composable
@@ -193,12 +173,16 @@ private fun HomeScreenErrorPreview() {
 @Composable
 private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (String?) -> Unit, onHomeAction: (HomeAction) -> Unit) {
     val navigator = rememberSupportingPaneScaffoldNavigator<String>(
-        scaffoldDirective = calculateScaffoldDirective(currentWindowAdaptiveInfo()),
+        scaffoldDirective = calculateScaffoldDirective(currentWindowAdaptiveInfoV2()),
     )
     val scope = rememberCoroutineScope()
-    val isMainPaneHidden = navigator.isMainPaneHidden()
+    val hasTwoPanes = navigator.scaffoldDirective.maxHorizontalPartitions > 1
     val panesState = rememberSaveableStateHolder()
+    // Kept here because the page with the list leaves the screen when a narrow window shows a podcast.
+    val gridStates = HomeCategory.entries.associateWith { rememberLazyGridState() }
     var isSearchOpen by rememberSaveable { mutableStateOf(false) }
+    var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
+    var showQueueSheet by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(uiState.playerState.errorMessage) {
@@ -260,9 +244,16 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
                     uiState = uiState,
                     rowState = rowState,
                     snackbarHostState = snackbarHostState,
-                    enableMiniPlayerSharedTransition = !isMainPaneHidden,
+                    gridStates = gridStates,
+                    cardSizes = when {
+                        hasTwoPanes -> PodcastCardSizes.BesidePodcastPane
+                        isWideWindow() -> PodcastCardSizes.WideWindow
+                        else -> PodcastCardSizes.Phone
+                    },
+                    enableMiniPlayerSharedTransition = !navigator.isMainPaneHidden(),
                     onHomeAction = onHomeAction,
                     onSearchClick = { isSearchOpen = true },
+                    onSettingsClick = { showSettingsSheet = true },
                     onPodcastClick = openPodcast,
                     onEpisodeClick = openEpisode,
                     onOpenPlayer = { navigateToPlayer(null) },
@@ -270,7 +261,15 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
             },
             supportingPane = {
                 val podcastUri = navigator.currentDestination?.contentKey
-                if (!podcastUri.isNullOrEmpty()) {
+                val paneModifier = if (hasTwoPanes) Modifier.podcastPane() else Modifier
+                if (podcastUri.isNullOrEmpty()) {
+                    EmptyState(
+                        heading = stringResource(R.string.podcast_pane_empty_title),
+                        text = stringResource(R.string.podcast_pane_empty_message),
+                        image = R.drawable.windsock_flying,
+                        modifier = paneModifier.fillMaxSize(),
+                    )
+                } else {
                     val podcastDetailsViewModel =
                         hiltViewModel<PodcastDetailsViewModel, PodcastDetailsViewModel.Factory>(
                             key = podcastUri,
@@ -287,17 +286,59 @@ private fun HomeScreenReady(uiState: HomeScreenUiState, navigateToPlayer: (Strin
                                 }
                             }
                         },
-                        showBackButton = isMainPaneHidden,
-                        showMiniPlayer = isMainPaneHidden,
+                        showBackButton = !hasTwoPanes,
+                        showMiniPlayer = !hasTwoPanes,
+                        modifier = paneModifier,
                     )
                 }
             },
             modifier = Modifier
                 .fillMaxSize()
-                .background(GalepodTheme.colors.ground),
+                .background(GalepodTheme.colors.ground)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+        )
+    }
+
+    val playerState = uiState.playerState
+    if (showSettingsSheet) {
+        AppSettingsBottomSheet(
+            subscribedCount = uiState.featuredPodcasts.size,
+            queueCount = playerState.queue.size,
+            sleepTimerRemaining = playerState.sleepTimerRemaining,
+            skipSilenceEnabled = playerState.skipSilenceEnabled,
+            onToggleSkipSilence = { onHomeAction(HomeAction.SetSkipSilence(it)) },
+            onDismissRequest = { showSettingsSheet = false },
+            onRefreshFeeds = { onHomeAction(HomeAction.Refresh) },
+            onOpenQueue = { showQueueSheet = true },
+            onClearQueue = { onHomeAction(HomeAction.ClearQueue) },
+        )
+    }
+
+    if (showQueueSheet) {
+        QueueBottomSheet(
+            queue = playerState.queue,
+            onDismissRequest = { showQueueSheet = false },
+            onPlayFromQueue = { index ->
+                onHomeAction(HomeAction.PlayFromQueue(index))
+                showQueueSheet = false
+            },
+            onRemoveFromQueue = { episode ->
+                onHomeAction(HomeAction.RemoveFromQueue(episode))
+            },
+            onClearQueue = { onHomeAction(HomeAction.ClearQueue) },
         )
     }
 }
+
+@Composable
+private fun Modifier.podcastPane(): Modifier = windowInsetsPadding(
+    WindowInsets.systemBars
+        .only(WindowInsetsSides.Vertical)
+        .union(WindowInsets(top = PodcastPaneMargin, bottom = PodcastPaneMargin)),
+)
+    .padding(end = PodcastPaneMargin)
+    .clip(PodcastPaneShape)
+    .border(2.dp, GalepodTheme.colors.fill, PodcastPaneShape)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -305,17 +346,18 @@ private fun HomeScreen(
     uiState: HomeScreenUiState,
     rowState: (EpisodeInfo) -> EpisodeRowState,
     snackbarHostState: SnackbarHostState,
+    gridStates: Map<HomeCategory, LazyGridState>,
+    cardSizes: PodcastCardSizes,
     enableMiniPlayerSharedTransition: Boolean,
     onHomeAction: (HomeAction) -> Unit,
     onSearchClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     onPodcastClick: (PodcastInfo) -> Unit,
     onEpisodeClick: (EpisodeInfo) -> Unit,
     onOpenPlayer: () -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
     val snackBarText = stringResource(id = R.string.episode_added_to_your_queue)
-    var showSettingsSheet by remember { mutableStateOf(false) }
-    var showQueueSheet by remember { mutableStateOf(false) }
     var dockHeight by remember { mutableStateOf(0.dp) }
     val playerState = uiState.playerState
 
@@ -330,8 +372,8 @@ private fun HomeScreen(
             .fillMaxSize()
             .background(GalepodTheme.colors.ground),
     ) {
-        Column(modifier = Modifier.statusBarsPadding()) {
-            HomeTopRow(onSearchClick = onSearchClick, onSettingsClick = { showSettingsSheet = true })
+        Column(modifier = Modifier.windowInsetsPadding(pageInsets())) {
+            HomeTopRow(onSearchClick = onSearchClick, onSettingsClick = onSettingsClick)
             if (uiState.isLoading) {
                 RefreshLine(Modifier.padding(bottom = 16.dp))
             }
@@ -361,6 +403,8 @@ private fun HomeScreen(
                     HomeContentGrid(
                         uiState = uiState,
                         rowState = rowState,
+                        gridState = gridStates.getValue(uiState.selectedHomeCategory),
+                        cardSizes = cardSizes,
                         enableListSharedTransition = enableMiniPlayerSharedTransition,
                         contentPadding = PaddingValues(bottom = dockHeight + DockContentGap),
                         onHomeAction = { action ->
@@ -409,35 +453,6 @@ private fun HomeScreen(
                 .padding(bottom = dockHeight + DockSnackbarGap),
         )
     }
-
-    if (showSettingsSheet) {
-        AppSettingsBottomSheet(
-            subscribedCount = uiState.featuredPodcasts.size,
-            queueCount = playerState.queue.size,
-            sleepTimerRemaining = playerState.sleepTimerRemaining,
-            skipSilenceEnabled = playerState.skipSilenceEnabled,
-            onToggleSkipSilence = { onHomeAction(HomeAction.SetSkipSilence(it)) },
-            onDismissRequest = { showSettingsSheet = false },
-            onRefreshFeeds = { onHomeAction(HomeAction.Refresh) },
-            onOpenQueue = { showQueueSheet = true },
-            onClearQueue = { onHomeAction(HomeAction.ClearQueue) },
-        )
-    }
-
-    if (showQueueSheet) {
-        QueueBottomSheet(
-            queue = playerState.queue,
-            onDismissRequest = { showQueueSheet = false },
-            onPlayFromQueue = { index ->
-                onHomeAction(HomeAction.PlayFromQueue(index))
-                showQueueSheet = false
-            },
-            onRemoveFromQueue = { episode ->
-                onHomeAction(HomeAction.RemoveFromQueue(episode))
-            },
-            onClearQueue = { onHomeAction(HomeAction.ClearQueue) },
-        )
-    }
 }
 
 @Composable
@@ -446,6 +461,7 @@ private fun HomeTopRow(onSearchClick: () -> Unit, onSettingsClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            .widthIn(max = 560.dp)
             .fillMaxWidth()
             .padding(start = 20.dp, end = 12.dp, bottom = 16.dp),
     ) {
@@ -464,21 +480,21 @@ private fun HomeTopRow(onSearchClick: () -> Unit, onSettingsClick: () -> Unit) {
 private fun HomeContentGrid(
     uiState: HomeScreenUiState,
     rowState: (EpisodeInfo) -> EpisodeRowState,
+    gridState: LazyGridState,
+    cardSizes: PodcastCardSizes,
     enableListSharedTransition: Boolean,
     contentPadding: PaddingValues,
     onHomeAction: (HomeAction) -> Unit,
     onPodcastClick: (PodcastInfo) -> Unit,
     onEpisodeClick: (EpisodeInfo) -> Unit,
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(362.dp),
-        contentPadding = contentPadding,
-        modifier = Modifier.fillMaxSize(),
-    ) {
+    EpisodeGrid(contentPadding = contentPadding, state = gridState) { columns ->
         when (uiState.selectedHomeCategory) {
             HomeCategory.Library -> libraryItems(
                 followedPodcasts = uiState.featuredPodcasts,
                 library = uiState.library,
+                columns = columns,
+                cardSizes = cardSizes,
                 rowState = rowState,
                 enableListSharedTransition = enableListSharedTransition,
                 onPodcastClick = onPodcastClick,
@@ -494,6 +510,8 @@ private fun HomeContentGrid(
             HomeCategory.Discover -> discoverItems(
                 filterableCategoriesModel = uiState.filterableCategoriesModel,
                 podcastCategoryFilterResult = uiState.podcastCategoryFilterResult,
+                columns = columns,
+                cardSizes = cardSizes,
                 rowState = rowState,
                 enableListSharedTransition = enableListSharedTransition,
                 onPodcastClick = onPodcastClick,
@@ -533,9 +551,12 @@ private fun PreviewHome() {
             ),
             rowState = rememberEpisodeRowStates(playerState, episodeProgress = emptyMap()),
             snackbarHostState = remember { SnackbarHostState() },
+            gridStates = HomeCategory.entries.associateWith { rememberLazyGridState() },
+            cardSizes = PodcastCardSizes.Phone,
             enableMiniPlayerSharedTransition = false,
             onHomeAction = {},
             onSearchClick = {},
+            onSettingsClick = {},
             onPodcastClick = {},
             onEpisodeClick = {},
             onOpenPlayer = {},

@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,7 +79,6 @@ fun EpisodeListItem(
     enableSharedTransition: Boolean = false,
     showPodcast: Boolean = true,
     showSummary: Boolean = false,
-    showDivider: Boolean = true,
 ) {
     Column(
         modifier = modifier
@@ -129,13 +127,6 @@ fun EpisodeListItem(
                     modifier = Modifier.padding(top = 9.dp),
                 )
             }
-        }
-        if (showDivider) {
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = GalepodTheme.colors.fill,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
         }
     }
 }

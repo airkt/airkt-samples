@@ -24,7 +24,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -35,15 +38,19 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -63,6 +70,7 @@ import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.ui.home.HomeCategory
+import dev.lscythe.samples.galepod.util.isWideWindow
 
 /** The free space between the end of a scrolling page and the dock. */
 val DockContentGap = 24.dp
@@ -72,9 +80,14 @@ val DockSnackbarGap = 14.dp
 
 private val ShadowHeight = 12.dp
 
+val FloatingDockShape = RoundedCornerShape(26.dp)
+private val FloatingDockMargin = 20.dp
+private val OneRowMinPageWidth = 700.dp
+private val TabsWidthInOneRow = 300.dp
+
 /**
- * The surface over the bottom of a page, for the mini player and the tabs. Without either it is only as tall as the
- * navigation bar, so [onHeightChange] is always what the page has to keep free.
+ * The surface over the bottom of a page, for the mini player and the tabs. It floats in a wide window. Without either
+ * content it is only as tall as the navigation bar, so [onHeightChange] is always what the page has to keep free.
  */
 @Composable
 fun Dock(
@@ -86,30 +99,58 @@ fun Dock(
 ) {
     val density = LocalDensity.current
     val isEmpty = !hasMiniPlayer && tabs == null
+    val isFloating = isWideWindow()
     val minBottomSpace = when {
         isEmpty -> 0.dp
+        isFloating -> FloatingDockMargin
         tabs != null -> 20.dp
         else -> 22.dp
     }
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .onSizeChanged { onHeightChange(with(density) { it.height.toDp() }) }
-            .then(if (isEmpty) Modifier else Modifier.dockSurface()),
-    ) {
-        AnimatedVisibility(
-            visible = hasMiniPlayer,
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            miniPlayer()
+    val bottomSpace = WindowInsets.navigationBars.union(WindowInsets(bottom = minBottomSpace))
+    val dockModifier = modifier
+        .fillMaxWidth()
+        .onSizeChanged { onHeightChange(with(density) { it.height.toDp() }) }
+    if (isFloating) {
+        BoxWithConstraints(dockModifier) {
+            val isOneRow = tabs != null && maxWidth >= OneRowMinPageWidth
+            val surfaceModifier = Modifier
+                .windowInsetsPadding(bottomSpace)
+                .padding(horizontal = FloatingDockMargin)
+                .then(if (isEmpty) Modifier else Modifier.floatingDockSurface())
+            if (isOneRow) {
+                Row(surfaceModifier, verticalAlignment = Alignment.CenterVertically) {
+                    if (hasMiniPlayer) Box(Modifier.weight(1f)) { miniPlayer() }
+                    Box(if (hasMiniPlayer) Modifier.width(TabsWidthInOneRow) else Modifier.weight(1f)) { tabs() }
+                }
+            } else {
+                Column(surfaceModifier) { StackedDockContent(hasMiniPlayer, miniPlayer, tabs) }
+            }
         }
-        tabs?.invoke()
-        Spacer(
-            Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars.union(WindowInsets(bottom = minBottomSpace))),
-        )
+    } else {
+        Column(dockModifier.then(if (isEmpty) Modifier else Modifier.dockSurface())) {
+            StackedDockContent(hasMiniPlayer, miniPlayer, tabs)
+            Spacer(Modifier.windowInsetsBottomHeight(bottomSpace))
+        }
     }
 }
+
+@Composable
+private fun ColumnScope.StackedDockContent(hasMiniPlayer: Boolean, miniPlayer: @Composable () -> Unit, tabs: (@Composable () -> Unit)?) {
+    AnimatedVisibility(
+        visible = hasMiniPlayer,
+        enter = fadeIn() + expandVertically(),
+        exit = fadeOut() + shrinkVertically(),
+    ) {
+        miniPlayer()
+    }
+    tabs?.invoke()
+}
+
+@Composable
+private fun Modifier.floatingDockSurface(): Modifier = shadow(14.dp, FloatingDockShape)
+    .background(GalepodTheme.colors.card)
+    // Without this a tap between the tabs would reach the list below the dock.
+    .pointerInput(Unit) {}
 
 @Composable
 private fun Modifier.dockSurface(): Modifier {
@@ -121,7 +162,6 @@ private fun Modifier.dockSurface(): Modifier {
         drawContext.transform.translate(0f, height)
     }
         .background(GalepodTheme.colors.card)
-        // Without this a tap between the tabs would reach the list below the dock.
         .pointerInput(Unit) {}
 }
 

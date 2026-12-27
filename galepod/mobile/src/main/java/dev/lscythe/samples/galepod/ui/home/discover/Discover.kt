@@ -31,6 +31,7 @@ import dev.lscythe.samples.galepod.core.model.FilterableCategoriesModel
 import dev.lscythe.samples.galepod.core.model.PodcastCategoryFilterResult
 import dev.lscythe.samples.galepod.core.model.PodcastInfo
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
+import dev.lscythe.samples.galepod.ui.home.PodcastCardSizes
 import dev.lscythe.samples.galepod.ui.home.latestEpisodes
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.PodcastCard
@@ -40,6 +41,8 @@ import dev.lscythe.samples.galepod.util.fullWidthItem
 fun LazyGridScope.discoverItems(
     filterableCategoriesModel: FilterableCategoriesModel,
     podcastCategoryFilterResult: PodcastCategoryFilterResult,
+    columns: Int,
+    cardSizes: PodcastCardSizes,
     rowState: (EpisodeInfo) -> EpisodeRowState,
     enableListSharedTransition: Boolean,
     onPodcastClick: (PodcastInfo) -> Unit,
@@ -74,14 +77,14 @@ fun LazyGridScope.discoverItems(
     if (podcastCategoryFilterResult.topPodcasts.isNotEmpty()) {
         fullWidthItem(key = "category_podcasts", contentType = "podcast_cards") {
             LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(cardSizes.gap),
                 contentPadding = PaddingValues(horizontal = 20.dp),
                 modifier = Modifier.padding(bottom = 16.dp),
             ) {
                 items(podcastCategoryFilterResult.topPodcasts) { podcast ->
                     PodcastCard(
                         podcast = podcast,
-                        width = 148.dp,
+                        width = cardSizes.discover,
                         onClick = { onPodcastClick(podcast) },
                         onToggleFollow = { onTogglePodcastFollowed(podcast) },
                     )
@@ -92,6 +95,7 @@ fun LazyGridScope.discoverItems(
 
     latestEpisodes(
         episodes = podcastCategoryFilterResult.episodes,
+        columns = columns,
         rowState = rowState,
         enableListSharedTransition = enableListSharedTransition,
         onEpisodeClick = onEpisodeClick,

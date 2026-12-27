@@ -51,6 +51,7 @@ import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.ui.LocalAnimatedVisibilityScope
 import dev.lscythe.samples.galepod.ui.LocalSharedTransitionScope
+import dev.lscythe.samples.galepod.util.isWideWindow
 import java.time.Duration
 
 const val PLAYER_CONTAINER_SHARED_KEY = "player_container"
@@ -95,7 +96,7 @@ fun MiniPlayerBar(
                 exit = fadeOut(tween(160)),
                 boundsTransform = { _, _ -> tween(320, easing = FastOutSlowInEasing) },
                 resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.FillWidth, Alignment.TopCenter),
-                clipInOverlayDuringTransition = OverlayClip(RectangleShape),
+                clipInOverlayDuringTransition = OverlayClip(if (isWideWindow()) FloatingDockShape else RectangleShape),
             )
         }
     } else {

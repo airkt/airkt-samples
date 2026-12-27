@@ -31,6 +31,7 @@ import dev.lscythe.samples.galepod.core.model.EpisodeInfo
 import dev.lscythe.samples.galepod.core.model.LibraryInfo
 import dev.lscythe.samples.galepod.core.model.PodcastInfo
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
+import dev.lscythe.samples.galepod.ui.home.PodcastCardSizes
 import dev.lscythe.samples.galepod.ui.home.latestEpisodes
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.PodcastCard
@@ -40,6 +41,8 @@ import dev.lscythe.samples.galepod.util.fullWidthItem
 fun LazyGridScope.libraryItems(
     followedPodcasts: List<PodcastInfo>,
     library: LibraryInfo,
+    columns: Int,
+    cardSizes: PodcastCardSizes,
     rowState: (EpisodeInfo) -> EpisodeRowState,
     enableListSharedTransition: Boolean,
     onPodcastClick: (PodcastInfo) -> Unit,
@@ -55,14 +58,14 @@ fun LazyGridScope.libraryItems(
         }
         fullWidthItem(key = "followed_podcasts", contentType = "podcast_cards") {
             LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(cardSizes.gap),
                 contentPadding = PaddingValues(horizontal = 20.dp),
                 modifier = Modifier.padding(bottom = 16.dp),
             ) {
                 itemsIndexed(followedPodcasts, key = { _, podcast -> podcast.uri }) { index, podcast ->
                     PodcastCard(
                         podcast = podcast,
-                        width = if (index == 0) 200.dp else 164.dp,
+                        width = if (index == 0) cardSizes.firstFollowed else cardSizes.followed,
                         onClick = { onPodcastClick(podcast) },
                         onToggleFollow = { onUnfollowPodcast(podcast) },
                         showsLastUpdate = true,
@@ -74,6 +77,7 @@ fun LazyGridScope.libraryItems(
 
     latestEpisodes(
         episodes = library,
+        columns = columns,
         rowState = rowState,
         enableListSharedTransition = enableListSharedTransition,
         onEpisodeClick = onEpisodeClick,
