@@ -148,12 +148,10 @@ class LocalPodcastStore constructor(
     }
 
     /**
-     * Add a new [Podcast] to this store.
-     *
-     * This automatically switches to the main thread to maintain thread consistency.
+     * Add a new [Podcast] to this store, or update it if it is already there.
      */
     override suspend fun addPodcast(podcast: Podcast) {
-        podcastDao.insert(podcast)
+        podcastDao.upsert(podcast)
     }
 
     override suspend fun isEmpty(): Boolean = podcastDao.count() == 0

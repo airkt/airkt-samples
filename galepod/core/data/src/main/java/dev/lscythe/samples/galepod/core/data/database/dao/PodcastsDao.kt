@@ -20,6 +20,7 @@ package dev.lscythe.samples.galepod.core.data.database.dao
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import dev.lscythe.samples.galepod.core.data.database.model.Podcast
 import dev.lscythe.samples.galepod.core.data.database.model.PodcastWithExtraInfo
 import kotlinx.coroutines.flow.Flow
@@ -29,6 +30,10 @@ import kotlinx.coroutines.flow.Flow
  */
 @Dao
 abstract class PodcastsDao : BaseDao<Podcast> {
+    // insert() replaces the row, and deleting the old one also deletes that the podcast is followed.
+    @Upsert
+    abstract suspend fun upsert(podcast: Podcast)
+
     @Query("SELECT * FROM podcasts WHERE uri = :uri")
     abstract fun podcastWithUri(uri: String): Flow<Podcast>
 
