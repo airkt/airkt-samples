@@ -1,0 +1,8 @@
+{
+  "uniqueId": "font:archivo",
+  "name": "Archivo",
+  "description": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
+  "website": "https://github.com/Omnibus-Type/Archivo",
+  "developers": [{ "name": "The Archivo Project Authors" }],
+  "licenses": ["OFL-1.1"]
+}

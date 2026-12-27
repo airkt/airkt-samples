@@ -16,6 +16,10 @@
 
 package dev.lscythe.samples.galepod.ui.shared
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,10 +33,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,18 +44,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import dev.lscythe.samples.galepod.BuildConfig
 import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.ui.player.formatString
 import java.time.Duration
+
+private const val PRIVACY_POLICY_URL = "https://policies.lscythe.dev/galepod/"
 
 @Composable
 fun AppSettingsBottomSheet(
@@ -67,7 +73,9 @@ fun AppSettingsBottomSheet(
     skipSilenceEnabled: Boolean = false,
     onToggleSkipSilence: (Boolean) -> Unit = {},
 ) {
+    val context = LocalContext.current
     var showLicensesDialog by rememberSaveable { mutableStateOf(false) }
+    var showLibraries by rememberSaveable { mutableStateOf(false) }
 
     GalepodSheet(onDismissRequest) {
         Column(
@@ -103,6 +111,9 @@ fun AppSettingsBottomSheet(
                         onDismissRequest()
                     }
                 }
+                SettingsRow(R.drawable.ic_privacy, stringResource(R.string.privacy_policy)) {
+                    context.openPrivacyPolicy()
+                }
                 SettingsRow(R.drawable.ic_document, stringResource(R.string.open_source_licenses)) {
                     showLicensesDialog = true
                 }
@@ -117,16 +128,24 @@ fun AppSettingsBottomSheet(
     }
 
     if (showLicensesDialog) {
-        AlertDialog(
+        LicensesDialog(
             onDismissRequest = { showLicensesDialog = false },
-            title = { Text(stringResource(R.string.open_source_licenses)) },
-            text = { Text(stringResource(R.string.open_source_licenses_body)) },
-            confirmButton = {
-                TextButton(onClick = { showLicensesDialog = false }) {
-                    Text(stringResource(R.string.ok))
-                }
+            onOpenLibraries = {
+                showLicensesDialog = false
+                showLibraries = true
             },
         )
+    }
+    if (showLibraries) {
+        LibrariesSheet(onDismissRequest = { showLibraries = false })
+    }
+}
+
+private fun Context.openPrivacyPolicy() {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, PRIVACY_POLICY_URL.toUri()))
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, getString(R.string.no_browser, PRIVACY_POLICY_URL), Toast.LENGTH_LONG).show()
     }
 }
 

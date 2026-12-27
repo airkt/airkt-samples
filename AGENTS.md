@@ -15,6 +15,7 @@ Sample Android apps for [Airkt](https://github.com/airkt/airkt). Each folder is 
 - `-Pgalepod.sampleData=true` fills a debug build with invented podcasts, positions and a queue, for screenshots and work without a network. The data lives in `mobile/src/debug` and must never reach a release.
 - Colors and type come from `GalepodTheme.colors` and `GalepodType`. Screens share their rows, buttons, sheets, dock and empty states through `mobile`'s `ui/shared`.
 - Window width decides the layout: a floating dock and larger cards from 600 dp (`isWideWindow()`), the dock in one row from 700 dp, and the podcast in a second pane from 840 dp. Card sizes come from `PodcastCardSizes`, and episode lists use `EpisodeGrid` for one or two columns.
+- The build collects the licenses that the app shows. Where a library's own data is wrong or missing, correct it in `mobile/aboutlibraries`. An entry there only adds licenses: to replace a wrong one, also exclude the library in `mobile/build.gradle.kts`, as JDOM does.
 - A change to a Room entity needs a new database version, a migration and the exported schema in `core/data/schemas`. The database holds what people follow, so never fall back to a destructive migration.
 
 ## Midrow

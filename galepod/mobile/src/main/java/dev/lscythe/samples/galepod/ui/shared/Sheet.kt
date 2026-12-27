@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
@@ -50,6 +51,7 @@ fun GalepodSheet(onDismissRequest: () -> Unit, content: @Composable ColumnScope.
     val colors = GalepodTheme.colors
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
+        modifier = Modifier.statusBarsPadding(),
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         sheetMaxWidth = 640.dp,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),

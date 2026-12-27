@@ -26,6 +26,7 @@ plugins {
     alias(libs.plugins.compose) apply false
     alias(libs.plugins.room) apply false
     alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.aboutlibraries.android) apply false
 }
 
 apply("${project.rootDir}/buildscripts/toml-updater-config.gradle")

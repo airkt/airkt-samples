@@ -16,6 +16,7 @@
  */
 
 import java.util.Properties
+import java.util.regex.Pattern
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -23,6 +24,13 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.compose)
+    alias(libs.plugins.aboutlibraries.android)
+}
+
+aboutLibraries {
+    collect.configPath = file("aboutlibraries")
+    // The plugin reads JDOM's own license as Apache 2.0. aboutlibraries/libraries/jdom2.json replaces its entry.
+    library.exclusionPatterns.add(Pattern.compile("org\\.jdom:jdom2"))
 }
 
 val appVersion = "1.0.0" // x-release-please-version
@@ -174,6 +182,8 @@ dependencies {
     implementation(libs.accompanist.adaptive)
 
     implementation(libs.coil.kt.compose)
+
+    implementation(libs.aboutlibraries.core)
 
     // Media3
     implementation(libs.androidx.media3.common.ktx)

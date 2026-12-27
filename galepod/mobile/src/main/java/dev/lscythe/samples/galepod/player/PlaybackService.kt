@@ -34,6 +34,7 @@ import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import dev.lscythe.samples.galepod.BuildConfig
 import dev.lscythe.samples.galepod.ui.MainActivity
 
 /**
@@ -50,7 +51,7 @@ class PlaybackService : MediaSessionService() {
 
         val httpDataSourceFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(false)
-            .setUserAgent("Galepod/1.0")
+            .setUserAgent("Galepod/${BuildConfig.VERSION_NAME}")
         val dataSourceFactory = DefaultDataSource.Factory(this, httpDataSourceFactory)
         val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory)
 

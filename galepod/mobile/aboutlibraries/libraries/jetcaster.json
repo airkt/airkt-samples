@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.example.jetcaster:jetcaster",
+  "name": "Jetcaster",
+  "description": "Copyright The Android Open Source Project",
+  "website": "https://github.com/android/compose-samples",
+  "developers": [{ "name": "The Android Open Source Project" }],
+  "licenses": ["Apache-2.0"]
+}

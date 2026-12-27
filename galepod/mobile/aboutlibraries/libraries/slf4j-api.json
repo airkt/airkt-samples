@@ -1,0 +1,8 @@
+{
+  "uniqueId": "org.slf4j:slf4j-api",
+  "name": "SLF4J API Module",
+  "description": "Copyright (c) 2004-2022 QOS.ch Sarl (Switzerland)",
+  "website": "http://www.slf4j.org",
+  "developers": [{ "name": "Ceki Gulcu" }],
+  "licenses": ["MIT"]
+}
