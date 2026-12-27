@@ -4,7 +4,11 @@ java = "temurin-21"
 [tasks."galepod:verify"]
 description = "Every Galepod check, and a release build without a key"
 dir = "{{config_root}}/galepod"
-run = "./gradlew spotlessCheck testDebugUnitTest :mobile:lintDebug :mobile:assembleRelease"
+# Two builds: lint reads generated release sources while assembleRelease rewrites them.
+run = [
+  "./gradlew spotlessCheck testDebugUnitTest :mobile:lintDebug",
+  "./gradlew :mobile:assembleRelease",
+]
 
 [tasks."galepod:release"]
 description = "Build Galepod's release APK and app bundle"
