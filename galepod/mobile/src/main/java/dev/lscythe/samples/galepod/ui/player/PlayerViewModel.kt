@@ -57,6 +57,24 @@ data class PlayerUiState(
             else -> Duration.ZERO
         }
 
+    val displayedDuration: Duration?
+        get() = episodePlayerState.duration.takeIf { isViewingActiveEpisode && it > Duration.ZERO } ?: displayedEpisode?.duration
+
+    val displayedBuffer: Duration
+        get() = if (isViewingActiveEpisode) episodePlayerState.bufferedPosition else Duration.ZERO
+
+    val showsPause: Boolean
+        get() = isViewingActiveEpisode && (episodePlayerState.isPlaying || episodePlayerState.isBuffering)
+
+    val canSkipNext: Boolean
+        get() = isViewingActiveEpisode && episodePlayerState.queue.isNotEmpty()
+
+    val otherEpisodePlaying: PlayerEpisode?
+        get() = episodePlayerState.currentEpisode.takeIf { !isViewingActiveEpisode }
+
+    val hasNotes: Boolean
+        get() = displayedEpisode?.summary?.isNotBlank() == true
+
     val speedPodcastName: String?
         get() = episodePlayerState.currentEpisode?.podcastName
 }

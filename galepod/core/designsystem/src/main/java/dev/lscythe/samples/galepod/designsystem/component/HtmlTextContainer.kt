@@ -21,17 +21,29 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.text.style.TextDecoration
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
 
 /**
  * A container for text that should be HTML formatted. This container will handle building the
  * annotated string from [text], and enable text selection if [text] has any selectable element.
  */
 @Composable
-fun HtmlTextContainer(text: String, modifier: Modifier = Modifier, content: @Composable (AnnotatedString) -> Unit) {
-    val annotatedString = remember(key1 = text) {
-        AnnotatedString.fromHtml(htmlString = text)
+fun HtmlTextContainer(
+    text: String,
+    modifier: Modifier = Modifier,
+    linkColor: Color = GalepodTheme.colors.signalText,
+    content: @Composable (AnnotatedString) -> Unit,
+) {
+    val annotatedString = remember(text, linkColor) {
+        val linkStyles = TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline))
+        // A closing </p> ends in a line break, which would show as an empty last line.
+        AnnotatedString.fromHtml(text, linkStyles).let { it.subSequence(0, it.text.trimEnd().length) }
     }
     SelectionContainer(modifier = modifier) {
         content(annotatedString)

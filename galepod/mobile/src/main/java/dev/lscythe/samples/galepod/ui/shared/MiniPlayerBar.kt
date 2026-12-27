@@ -94,7 +94,7 @@ fun MiniPlayerBar(
                 enter = fadeIn(tween(220)),
                 exit = fadeOut(tween(160)),
                 boundsTransform = { _, _ -> tween(320, easing = FastOutSlowInEasing) },
-                resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.Crop, Alignment.Center),
+                resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.FillWidth, Alignment.TopCenter),
                 clipInOverlayDuringTransition = OverlayClip(RectangleShape),
             )
         }

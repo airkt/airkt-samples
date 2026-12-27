@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -187,21 +186,8 @@ fun ErrorBanner(message: String, onRetry: () -> Unit, onDismiss: () -> Unit, mod
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.align(Alignment.End)) {
-            BannerButton(stringResource(R.string.dismiss), colors.onError, Color.Transparent, onDismiss)
-            BannerButton(stringResource(R.string.retry_label), colors.error, colors.onError, onRetry)
+            SmallButton(stringResource(R.string.dismiss), colors.onError, Color.Transparent, onDismiss)
+            SmallButton(stringResource(R.string.retry_label), colors.error, colors.onError, onRetry)
         }
-    }
-}
-
-@Composable
-private fun BannerButton(text: String, color: Color, fill: Color, onClick: () -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .heightIn(min = 44.dp)
-            .pressable(CircleShape, fill, onClick)
-            .padding(horizontal = 18.dp),
-    ) {
-        Text(text, style = GalepodType.pill, color = color, maxLines = 1)
     }
 }

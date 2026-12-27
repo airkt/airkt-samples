@@ -17,62 +17,53 @@
 
 package dev.lscythe.samples.galepod.ui.podcast
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.EaseOutExpo
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonGroup
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonColors
-import androidx.compose.material3.ToggleButtonShapes
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -85,8 +76,10 @@ import dev.lscythe.samples.galepod.core.model.EpisodeInfo
 import dev.lscythe.samples.galepod.core.model.PodcastInfo
 import dev.lscythe.samples.galepod.core.player.EpisodePlayerState
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
+import dev.lscythe.samples.galepod.designsystem.component.HtmlTextContainer
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
-import dev.lscythe.samples.galepod.designsystem.theme.Keyline1
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 import dev.lscythe.samples.galepod.player.EpisodeProgress
 import dev.lscythe.samples.galepod.ui.shared.Dock
 import dev.lscythe.samples.galepod.ui.shared.DockContentGap
@@ -94,12 +87,19 @@ import dev.lscythe.samples.galepod.ui.shared.DockSnackbarGap
 import dev.lscythe.samples.galepod.ui.shared.EpisodeListItem
 import dev.lscythe.samples.galepod.ui.shared.EpisodeRowState
 import dev.lscythe.samples.galepod.ui.shared.GalepodSnackbarHost
-import dev.lscythe.samples.galepod.ui.shared.Loading
+import dev.lscythe.samples.galepod.ui.shared.LoadingShape
+import dev.lscythe.samples.galepod.ui.shared.MainButton
+import dev.lscythe.samples.galepod.ui.shared.MainButtonStyle
 import dev.lscythe.samples.galepod.ui.shared.MiniPlayerBar
+import dev.lscythe.samples.galepod.ui.shared.RoundIconButton
+import dev.lscythe.samples.galepod.ui.shared.loadingPulse
 import dev.lscythe.samples.galepod.ui.shared.rememberEpisodeRowStates
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.fullWidthItem
 import kotlinx.coroutines.launch
+
+/** Off because nothing notifies about new episodes yet, so the bell would promise something the app does not do. */
+private const val SHOW_PODCAST_BELL = false
 
 @Composable
 fun PodcastDetailsScreen(
@@ -113,8 +113,9 @@ fun PodcastDetailsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     when (val s = state) {
         is PodcastUiState.Loading -> {
-            PodcastDetailsLoadingScreen(
-                modifier = Modifier.fillMaxSize(),
+            PodcastDetailsLoading(
+                navigateBack = navigateBack.takeIf { showBackButton },
+                modifier = modifier,
             )
         }
 
@@ -144,12 +145,38 @@ fun PodcastDetailsScreen(
 }
 
 @Composable
-private fun PodcastDetailsLoadingScreen(modifier: Modifier = Modifier) {
-    Loading(modifier = modifier)
+private fun PodcastDetailsLoading(navigateBack: (() -> Unit)?, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(372.dp)
+                .background(GalepodTheme.colors.sky)
+                .statusBarsPadding(),
+        ) {
+            if (navigateBack != null) BackButton(navigateBack)
+        }
+        Column(Modifier.loadingPulse()) {
+            repeat(2) { EpisodeLoadingShapes() }
+        }
+    }
 }
 
 @Composable
-fun PodcastDetailsScreen(
+private fun EpisodeLoadingShapes() {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp),
+    ) {
+        LoadingShape(Modifier.size(width = 60.dp, height = 12.dp))
+        LoadingShape(Modifier.widthIn(max = 260.dp).fillMaxWidth().height(18.dp))
+        LoadingShape(Modifier.fillMaxWidth().height(34.dp), MaterialTheme.shapes.small)
+        LoadingShape(Modifier.size(width = 104.dp, height = 44.dp))
+    }
+}
+
+@Composable
+private fun PodcastDetailsScreen(
     podcast: PodcastInfo,
     episodes: List<EpisodeInfo>,
     toggleSubscribe: (PodcastInfo) -> Unit,
@@ -188,21 +215,13 @@ fun PodcastDetailsScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = {
-            if (showBackButton) {
-                PodcastDetailsTopAppBar(
-                    navigateBack = navigateBack,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
         snackbarHost = {
             GalepodSnackbarHost(
                 hostState = snackbarHostState,
                 modifier = Modifier.padding(bottom = dockHeight + DockSnackbarGap),
             )
         },
-        contentWindowInsets = WindowInsets.statusBars,
+        contentWindowInsets = WindowInsets(),
     ) { contentPadding ->
         Box(
             modifier = Modifier
@@ -213,6 +232,7 @@ fun PodcastDetailsScreen(
                 podcast = podcast,
                 episodes = episodes,
                 rowState = rememberEpisodeRowStates(playerState, episodeProgress),
+                navigateBack = navigateBack.takeIf { showBackButton },
                 isNotificationsEnabled = isNotificationsEnabled,
                 bottomPadding = dockHeight + DockContentGap,
                 toggleSubscribe = toggleSubscribe,
@@ -225,12 +245,7 @@ fun PodcastDetailsScreen(
                     }
                 },
                 onEpisodeClick = { episode ->
-                    val targetUri = if (playerState.currentEpisode?.uri == episode.uri) {
-                        null
-                    } else {
-                        episode.uri
-                    }
-                    navigateToPlayer(targetUri)
+                    navigateToPlayer(episode.uri.takeIf { it != playerState.currentEpisode?.uri })
                 },
                 onPlayClick = onPlayOrToggleEpisode,
                 onToggleEpisodePlayed = onToggleEpisodePlayed,
@@ -240,7 +255,6 @@ fun PodcastDetailsScreen(
                     }
                     onQueueEpisode(it)
                 },
-                modifier = Modifier.fillMaxSize(),
             )
 
             Dock(
@@ -262,32 +276,32 @@ fun PodcastDetailsScreen(
 }
 
 @Composable
-fun PodcastDetailsContent(
+private fun PodcastDetailsContent(
     podcast: PodcastInfo,
     episodes: List<EpisodeInfo>,
     rowState: (EpisodeInfo) -> EpisodeRowState,
+    navigateBack: (() -> Unit)?,
+    isNotificationsEnabled: Boolean,
+    bottomPadding: Dp,
     toggleSubscribe: (PodcastInfo) -> Unit,
+    onNotificationToggle: () -> Unit,
+    onEpisodeClick: (EpisodeInfo) -> Unit,
+    onPlayClick: (PlayerEpisode) -> Unit,
+    onToggleEpisodePlayed: (EpisodeInfo, Boolean) -> Unit,
     onQueueEpisode: (PlayerEpisode) -> Unit,
-    modifier: Modifier = Modifier,
-    isNotificationsEnabled: Boolean = false,
-    bottomPadding: Dp = DockContentGap,
-    onEpisodeClick: (EpisodeInfo) -> Unit = {},
-    onPlayClick: (PlayerEpisode) -> Unit = {},
-    onToggleEpisodePlayed: (EpisodeInfo, Boolean) -> Unit = { _, _ -> },
-    onNotificationToggle: () -> Unit = {},
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(362.dp),
         contentPadding = PaddingValues(bottom = bottomPadding),
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
     ) {
         fullWidthItem(key = "podcast_header", contentType = "podcast_header") {
-            PodcastDetailsHeaderItem(
+            PodcastHeader(
                 podcast = podcast,
+                navigateBack = navigateBack,
                 isNotificationsEnabled = isNotificationsEnabled,
-                toggleSubscribe = toggleSubscribe,
+                onToggleFollow = { toggleSubscribe(podcast) },
                 onNotificationToggle = onNotificationToggle,
-                modifier = Modifier.fillMaxWidth(),
             )
         }
         items(
@@ -312,222 +326,154 @@ fun PodcastDetailsContent(
 }
 
 @Composable
-fun PodcastDetailsHeaderItem(
+private fun PodcastHeader(
     podcast: PodcastInfo,
-    toggleSubscribe: (PodcastInfo) -> Unit,
-    modifier: Modifier = Modifier,
-    isNotificationsEnabled: Boolean = false,
-    onNotificationToggle: () -> Unit = {},
+    navigateBack: (() -> Unit)?,
+    isNotificationsEnabled: Boolean,
+    onToggleFollow: () -> Unit,
+    onNotificationToggle: () -> Unit,
 ) {
-    Box(
-        modifier = modifier.padding(Keyline1),
+    val colors = GalepodTheme.colors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.sky)
+            .statusBarsPadding(),
     ) {
-        Column {
-            PodcastImage(
-                modifier = Modifier
-                    .size(280.dp)
-                    .clip(MaterialTheme.shapes.large)
-                    .align(Alignment.CenterHorizontally),
-                podcastImageUrl = podcast.imageUrl,
-                contentDescription = podcast.title,
-            )
-            Text(
-                text = podcast.title,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface,
-                style = MaterialTheme.typography.displayMedium,
-                modifier = Modifier.padding(top = 16.dp),
-            )
-            PodcastDetailsDescription(
-                podcast = podcast,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-            )
-            PodcastDetailsHeaderItemButtons(
-                isSubscribed = podcast.isSubscribed ?: false,
-                isNotificationOn = isNotificationsEnabled,
-                onClick = {
-                    toggleSubscribe(podcast)
-                },
-                onNotificationToggle = onNotificationToggle,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
-
-@Composable
-fun PodcastDetailsDescription(podcast: PodcastInfo, modifier: Modifier) {
-    var isExpanded by remember { mutableStateOf(false) }
-    var showSeeMore by remember { mutableStateOf(false) }
-    Box(
-        modifier = modifier.clickable {
-            val nextExpanded = !isExpanded
-            isExpanded = nextExpanded
-            if (nextExpanded) showSeeMore = false
-        },
-    ) {
-        Text(
-            text = podcast.description,
-            style = MaterialTheme.typography.bodyMedium,
-            maxLines = if (isExpanded) Int.MAX_VALUE else 3,
-            overflow = TextOverflow.Ellipsis,
-            onTextLayout = { result ->
-                if (!isExpanded && result.hasVisualOverflow != showSeeMore) {
-                    showSeeMore = result.hasVisualOverflow
-                }
-            },
-            modifier = Modifier.animateContentSize(
-                animationSpec = tween(
-                    durationMillis = 200,
-                    easing = EaseOutExpo,
-                ),
+        if (navigateBack != null) BackButton(navigateBack)
+        Column(
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.padding(
+                start = 20.dp,
+                top = if (navigateBack != null) 14.dp else 28.dp,
+                end = 20.dp,
+                bottom = 22.dp,
             ),
-        )
-        if (showSeeMore) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .background(MaterialTheme.colorScheme.surface),
-            ) {
-                Text(
-                    text = stringResource(id = R.string.see_more),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        textDecoration = TextDecoration.Underline,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    modifier = Modifier.padding(start = 16.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Bottom) {
+                PodcastImage(
+                    podcastImageUrl = podcast.imageUrl,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(132.dp)
+                        .clip(RoundedCornerShape(20.dp)),
                 )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = podcast.title,
+                        style = GalepodType.podcastTitle,
+                        color = colors.text,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(text = podcast.author, style = GalepodType.author, color = colors.textQuietOnSky)
+                }
+            }
+            if (podcast.description.isNotBlank()) PodcastDescription(podcast)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FollowPodcastButton(podcast, onToggleFollow, Modifier.weight(1f))
+                if (SHOW_PODCAST_BELL) BellButton(isNotificationsEnabled, onNotificationToggle)
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun PodcastDetailsHeaderItemButtons(
-    isSubscribed: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    isNotificationOn: Boolean = false,
-    onNotificationToggle: () -> Unit = {},
-) {
-    val interactionSource1 = remember { MutableInteractionSource() }
-    val interactionSource2 = remember { MutableInteractionSource() }
-    ButtonGroup(
-        overflowIndicator = {},
-        modifier = modifier,
-    ) {
-        customItem(
-            buttonGroupContent = {
-                ToggleButton(
-                    checked = isSubscribed,
-                    onCheckedChange = { onClick() },
-                    colors = ToggleButtonColors(
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        contentColor = MaterialTheme.colorScheme.onSecondary,
-                        disabledContainerColor = MaterialTheme.colorScheme.inverseSurface,
-                        disabledContentColor = MaterialTheme.colorScheme.surfaceVariant,
-                        checkedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        checkedContentColor = MaterialTheme.colorScheme.secondary,
-                    ),
-                    shapes = ToggleButtonShapes(
-                        shape = RoundedCornerShape(15.dp),
-                        pressedShape = RoundedCornerShape(if (isSubscribed) 15.dp else 60.dp),
-                        checkedShape = RoundedCornerShape(60.dp),
-                    ),
-                    modifier = Modifier
-                        .width(76.dp)
-                        .height(56.dp)
-                        .animateWidth(interactionSource = interactionSource1)
-                        .semantics(mergeDescendants = true) { },
-                    interactionSource = interactionSource1,
-                ) {
-                    Icon(
-                        painterResource(id = if (isSubscribed) R.drawable.ic_check else R.drawable.ic_add),
-                        contentDescription = null,
-                    )
-                }
-            },
-            menuContent = { },
-        )
+private fun BackButton(onClick: () -> Unit) {
+    RoundIconButton(
+        icon = R.drawable.ic_arrow_back,
+        label = stringResource(R.string.cd_back),
+        onClick = onClick,
+        size = 48.dp,
+        tint = GalepodTheme.colors.text,
+        modifier = Modifier.padding(start = 8.dp),
+    )
+}
 
-        customItem(
-            buttonGroupContent = {
-                ToggleButton(
-                    checked = isNotificationOn,
-                    onCheckedChange = { onNotificationToggle() },
-                    colors = ToggleButtonColors(
-                        containerColor = MaterialTheme.colorScheme.inverseSurface,
-                        contentColor = MaterialTheme.colorScheme.surfaceVariant,
-                        disabledContainerColor = MaterialTheme.colorScheme.inverseSurface,
-                        disabledContentColor = MaterialTheme.colorScheme.surfaceVariant,
-                        checkedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        checkedContentColor = MaterialTheme.colorScheme.secondary,
-                    ),
-                    shapes = ToggleButtonShapes(
-                        shape = RoundedCornerShape(100.dp),
-                        pressedShape = RoundedCornerShape(if (isNotificationOn) 100.dp else 20.dp),
-                        checkedShape = RoundedCornerShape(20.dp),
-                    ),
-                    interactionSource = interactionSource2,
-                    modifier = Modifier
-                        .size(56.dp)
-                        .animateWidth(interactionSource = interactionSource2),
-                ) {
-                    Icon(
-                        painterResource(id = if (isNotificationOn) R.drawable.ic_notifications_active else R.drawable.ic_notifications),
-                        contentDescription = stringResource(R.string.cd_toggle_notifications),
-                    )
-                }
-            },
-            menuContent = {},
-        )
-        customItem(
-            buttonGroupContent = { Spacer(modifier.weight(1f)) },
-            menuContent = { },
-        )
+@Composable
+private fun PodcastDescription(podcast: PodcastInfo) {
+    var isExpanded by rememberSaveable(podcast.uri) { mutableStateOf(false) }
+    var isCut by remember(podcast.uri) { mutableStateOf(false) }
+    Column(Modifier.animateContentSize(tween(durationMillis = 200, easing = EaseOutExpo))) {
+        // The signal text color is too weak to read on the sky background.
+        HtmlTextContainer(podcast.description, linkColor = GalepodTheme.colors.text) { description ->
+            Text(
+                text = description,
+                style = GalepodType.description,
+                color = GalepodTheme.colors.text,
+                maxLines = if (isExpanded) Int.MAX_VALUE else 2,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (!isExpanded) isCut = it.hasVisualOverflow },
+            )
+        }
+        if (isCut && !isExpanded) {
+            Text(
+                text = stringResource(R.string.see_more),
+                style = GalepodType.seeMore,
+                color = GalepodTheme.colors.text,
+                modifier = Modifier
+                    .clickable(role = Role.Button) { isExpanded = true }
+                    .heightIn(min = 32.dp)
+                    .padding(top = 8.dp),
+            )
+        }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PodcastDetailsTopAppBar(navigateBack: () -> Unit, modifier: Modifier = Modifier) {
-    TopAppBar(
-        title = { },
-        navigationIcon = {
-            IconButton(onClick = navigateBack) {
-                Icon(
-                    painterResource(id = R.drawable.ic_arrow_back),
-                    contentDescription = stringResource(id = R.string.cd_back),
-                )
-            }
-        },
-        modifier = modifier,
+private fun FollowPodcastButton(podcast: PodcastInfo, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val isFollowed = podcast.isSubscribed == true
+    val label = stringResource(if (isFollowed) R.string.cd_unfollow_podcast else R.string.cd_follow_podcast, podcast.title)
+    MainButton(
+        text = stringResource(if (isFollowed) R.string.following else R.string.follow),
+        onClick = onClick,
+        icon = if (isFollowed) R.drawable.ic_check else R.drawable.ic_add,
+        style = if (isFollowed) MainButtonStyle.Outlined else MainButtonStyle.Signal,
+        modifier = modifier.semantics { contentDescription = label },
+    )
+}
+
+@Composable
+private fun BellButton(isOn: Boolean, onClick: () -> Unit) {
+    val colors = GalepodTheme.colors
+    RoundIconButton(
+        icon = if (isOn) R.drawable.ic_notifications_active else R.drawable.ic_notifications,
+        label = stringResource(R.string.cd_toggle_notifications),
+        onClick = onClick,
+        size = 52.dp,
+        fill = if (isOn) colors.text else Color.Transparent,
+        tint = if (isOn) colors.sky else colors.text,
+        modifier = Modifier
+            .semantics { selected = isOn }
+            .border(2.dp, colors.text, CircleShape),
     )
 }
 
 @Preview
 @Composable
-fun PodcastDetailsHeaderItemPreview() {
-    PodcastDetailsHeaderItem(
-        podcast = PreviewPodcasts[0],
-        toggleSubscribe = { },
-    )
+private fun PodcastHeaderPreview() {
+    GalepodTheme {
+        PodcastHeader(
+            podcast = PreviewPodcasts[0],
+            navigateBack = {},
+            isNotificationsEnabled = false,
+            onToggleFollow = {},
+            onNotificationToggle = {},
+        )
+    }
 }
 
 @DevicePreviews
 @Composable
-fun PodcastDetailsScreenPreview() {
-    PodcastDetailsScreen(
-        podcast = PreviewPodcasts[0],
-        episodes = PreviewEpisodes,
-        toggleSubscribe = { },
-        onQueueEpisode = { },
-        navigateToPlayer = { },
-        navigateBack = { },
-        showBackButton = true,
-    )
+private fun PodcastDetailsScreenPreview() {
+    GalepodTheme {
+        PodcastDetailsScreen(
+            podcast = PreviewPodcasts[0],
+            episodes = PreviewEpisodes,
+            toggleSubscribe = {},
+            onQueueEpisode = {},
+            navigateToPlayer = {},
+            navigateBack = {},
+            showBackButton = true,
+        )
+    }
 }

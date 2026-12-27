@@ -26,7 +26,6 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -47,8 +46,6 @@ fun GalepodApp(
     onPlayerSignalHandled: () -> Unit = {},
     appState: GalepodAppState = rememberGalepodAppState(),
 ) {
-    val adaptiveInfo = currentWindowAdaptiveInfo()
-
     LaunchedEffect(openPlayerSignal) {
         if (openPlayerSignal > 0) {
             appState.navigateToPlayer(episodeUri = null)
@@ -93,7 +90,6 @@ fun GalepodApp(
                         LocalAnimatedVisibilityScope provides this,
                     ) {
                         PlayerScreen(
-                            windowSizeClass = adaptiveInfo.windowSizeClass,
                             displayFeatures = displayFeatures,
                             onBackPress = appState::navigateBack,
                         )

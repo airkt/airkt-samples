@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
@@ -103,19 +104,36 @@ fun RoundIconButton(
     iconSize: Dp = 24.dp,
     fill: Color = Color.Transparent,
     tint: Color = GalepodTheme.colors.textQuiet,
+    enabled: Boolean = true,
 ) {
+    val colors = GalepodTheme.colors
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .pressable(CircleShape, fill, onClick),
+            .alpha(if (enabled) 1f else 0.62f)
+            .pressable(CircleShape, if (enabled) fill else Color.Transparent, onClick, enabled)
+            .then(if (enabled) Modifier else Modifier.border(1.5.dp, colors.line, CircleShape)),
     ) {
         Icon(
             painter = painterResource(icon),
             contentDescription = label,
-            tint = tint,
+            tint = if (enabled) tint else colors.textQuietOnSky,
             modifier = Modifier.size(iconSize),
         )
+    }
+}
+
+@Composable
+fun SmallButton(text: String, color: Color, fill: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .heightIn(min = 44.dp)
+            .pressable(CircleShape, fill, onClick)
+            .padding(horizontal = 18.dp),
+    ) {
+        Text(text, style = GalepodType.pill, color = color, maxLines = 1)
     }
 }
 

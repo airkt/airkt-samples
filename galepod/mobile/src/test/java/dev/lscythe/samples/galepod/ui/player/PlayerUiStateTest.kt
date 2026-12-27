@@ -51,6 +51,36 @@ class PlayerUiStateTest :
             otherEpisode.displayedPosition shouldBe Duration.ZERO
         }
 
+        test("the playing episode is as long as the player says, or else the feed") {
+            val episode = PlayerEpisode(uri = "playing", duration = Duration.ofMinutes(50))
+            val state = PlayerUiState(displayedEpisode = episode, episodePlayerState = playing)
+
+            state.displayedDuration shouldBe Duration.ofMinutes(50)
+            state.copy(episodePlayerState = playing.copy(duration = Duration.ofMinutes(52)))
+                .displayedDuration shouldBe Duration.ofMinutes(52)
+        }
+
+        test("another episode doesn't take the length or the queue of the playing one") {
+            val state = otherEpisode.copy(
+                displayedEpisode = PlayerEpisode(uri = "other", duration = Duration.ofMinutes(10)),
+                episodePlayerState = playing.copy(
+                    duration = Duration.ofMinutes(52),
+                    bufferedPosition = Duration.ofMinutes(4),
+                    isPlaying = true,
+                    queue = listOf(PlayerEpisode(uri = "queued")),
+                ),
+            )
+
+            state.displayedDuration shouldBe Duration.ofMinutes(10)
+            state.displayedBuffer shouldBe Duration.ZERO
+            state.canSkipNext shouldBe false
+            state.showsPause shouldBe false
+        }
+
+        test("an episode that is still loading can be paused") {
+            PlayerUiState(episodePlayerState = playing.copy(isBuffering = true)).showsPause shouldBe true
+        }
+
         test("the speed belongs to the podcast that is playing, not the one on screen") {
             otherEpisode.speedPodcastName shouldBe "Field notes"
         }

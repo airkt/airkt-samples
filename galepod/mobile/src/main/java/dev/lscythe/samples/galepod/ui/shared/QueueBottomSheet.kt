@@ -19,40 +19,29 @@ package dev.lscythe.samples.galepod.ui.shared
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.lscythe.samples.galepod.R
 import dev.lscythe.samples.galepod.core.player.model.PlayerEpisode
 import dev.lscythe.samples.galepod.designsystem.component.PodcastImage
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodTheme
+import dev.lscythe.samples.galepod.designsystem.theme.GalepodType
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QueueBottomSheet(
     queue: List<PlayerEpisode>,
@@ -61,119 +50,86 @@ fun QueueBottomSheet(
     onRemoveFromQueue: (PlayerEpisode) -> Unit,
     onClearQueue: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(bottom = 16.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 4.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.queue_title, queue.size),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                if (queue.isNotEmpty()) {
-                    TextButton(onClick = onClearQueue) {
-                        Text(text = stringResource(R.string.clear_queue))
-                    }
-                }
+    GalepodSheet(onDismissRequest) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 44.dp)) {
+            SheetTitle(stringResource(R.string.queue_title, queue.size), Modifier.weight(1f))
+            if (queue.isNotEmpty()) {
+                val colors = GalepodTheme.colors
+                SmallButton(stringResource(R.string.clear), colors.text, colors.fill, onClearQueue)
             }
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
+        }
+        if (queue.isEmpty()) {
+            EmptyState(
+                heading = stringResource(R.string.queue_empty_title),
+                text = stringResource(R.string.queue_empty_message),
+                image = R.drawable.windsock_hanging_on_card,
             )
-
-            if (queue.isEmpty()) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_queue_music),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(40.dp),
+        } else {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.weight(1f, fill = false),
+            ) {
+                itemsIndexed(queue, key = { index, episode -> "${episode.uri}_$index" }) { index, episode ->
+                    QueueRow(
+                        position = index + 1,
+                        episode = episode,
+                        onPlay = { onPlayFromQueue(index) },
+                        onRemove = { onRemoveFromQueue(episode) },
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = stringResource(R.string.queue_empty_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.queue_empty_message),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            } else {
-                LazyColumn(
-                    contentPadding = PaddingValues(vertical = 4.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    itemsIndexed(
-                        items = queue,
-                        key = { index, episode -> "${episode.uri}_$index" },
-                        contentType = { _, _ -> "queue_item" },
-                    ) { index, episode ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onPlayFromQueue(index) }
-                                .padding(horizontal = 20.dp, vertical = 10.dp),
-                        ) {
-                            PodcastImage(
-                                podcastImageUrl = episode.podcastImageUrl,
-                                contentDescription = episode.podcastName,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .clip(RoundedCornerShape(8.dp)),
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = episode.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Text(
-                                    text = episode.podcastName,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                            IconButton(onClick = { onRemoveFromQueue(episode) }) {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.ic_delete),
-                                    contentDescription = stringResource(R.string.cd_remove_from_queue),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun QueueRow(position: Int, episode: PlayerEpisode, onPlay: () -> Unit, onRemove: () -> Unit) {
+    val colors = GalepodTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .focusRing(shape, gap = (-3).dp)
+            .clip(shape)
+            .clickable(onClick = onPlay),
+    ) {
+        Text(
+            text = position.toString(),
+            style = GalepodType.queuePosition,
+            color = colors.signalText,
+            modifier = Modifier.widthIn(min = 18.dp),
+        )
+        PodcastImage(
+            podcastImageUrl = episode.podcastImageUrl,
+            contentDescription = null,
+            modifier = Modifier
+                .padding(horizontal = 12.dp)
+                .size(48.dp)
+                .clip(RoundedCornerShape(10.dp)),
+        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = episode.title,
+                style = GalepodType.cardTitle,
+                color = colors.text,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = episode.podcastName,
+                style = GalepodType.caption,
+                color = colors.textQuiet,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        RoundIconButton(
+            icon = R.drawable.ic_delete,
+            label = stringResource(R.string.cd_remove_from_queue),
+            onClick = onRemove,
+            iconSize = 20.dp,
+        )
     }
 }
