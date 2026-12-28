@@ -6,8 +6,10 @@ Sample Android apps that update screens over the air with [Airkt](https://github
 
 ## Samples
 
-- **Galepod** (`galepod/`): podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
-- **Midrow** (`midrow/`): movie and TV show app derived from Cinemax ([AfigAliyev/Cinemax](https://github.com/AfigAliyev/Cinemax)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt).
+| Sample | Screen | About |
+| --- | --- | --- |
+| [**Galepod**](galepod/) | <img src="galepod/assets/discover.png" width="200" alt="Galepod's Discover screen with topics, podcast covers and the latest episodes"> | Podcast app derived from Jetcaster ([android/compose-samples](https://github.com/android/compose-samples)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt). |
+| [**Midrow**](midrow/) | <img src="midrow/assets/home.png" width="200" alt="Midrow's home screen with coming and popular titles"> | Movie and TV show app derived from Cinemax ([AfigAliyev/Cinemax](https://github.com/AfigAliyev/Cinemax)), redesigned and adapted for [AirKt](https://github.com/airkt/airkt). |
 
 ## Checks
 

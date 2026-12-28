@@ -4,6 +4,12 @@ Galepod is a podcast app for Android: find podcasts by category, follow them, se
 
 Its package is `dev.lscythe.samples.galepod`.
 
+| Discover | Player | Library | Playback speed |
+| --- | --- | --- | --- |
+| <img src="assets/discover.png" width="200" alt="Discover screen with topics, podcast covers and the latest episodes"> | <img src="assets/player.png" width="200" alt="Player with a striped progress bar at 35 minutes of 52 and the playback controls"> | <img src="assets/library.png" width="200" alt="Library screen with followed podcasts and their latest episodes"> | <img src="assets/playback-speed.png" width="200" alt="Playback speed set to 1.25x for one podcast, with Skip silence turned on"> |
+
+The podcasts in the pictures are invented sample data.
+
 ## Build
 
 You need [mise](https://mise.jdx.dev), which installs JDK 21, and the Android SDK. To install the debug build on a connected device, run this in this folder:
