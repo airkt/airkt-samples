@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Hanging, for the empty queue. The sheet is white in the light theme, so the second stripe is sky there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="90"
+    android:viewportHeight="90">
+    <group
+        android:translateX="13"
+        android:translateY="-2">
+        <path
+            android:pathData="M16 7V94"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="5.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M16 17L22 17M16 31L22 31"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="3" />
+        <path
+            android:pathData="M22.00 38.00L21.67 37.84L21.30 37.64L20.92 37.40L20.55 37.12L20.23 36.83L19.99 36.52L19.82 36.24L19.76 36.00L36.32 16.48L34.91 15.19L33.36 14.00L31.67 12.92L29.87 12.00L27.97 11.23L26.01 10.64L24.01 10.23L22.00 10.00z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M19.76 36.00L19.79 35.82L19.91 35.73L20.10 35.74L20.37 35.85L20.69 36.07L21.05 36.42L21.45 36.88L21.86 37.45L43.26 28.47L42.71 26.87L42.10 25.30L41.40 23.76L40.61 22.23L39.72 20.73L38.72 19.27L37.59 17.85L36.32 16.48z"
+            android:fillColor="@color/galepod_sock_stripe_on_card" />
+        <path
+            android:pathData="M21.86 37.45L22.30 38.14L22.74 38.93L23.18 39.84L23.62 40.85L24.06 41.96L24.49 43.17L24.90 44.47L25.30 45.87L45.82 42.45L45.64 40.56L45.42 38.71L45.17 36.91L44.88 35.15L44.54 33.43L44.17 31.75L43.74 30.09L43.26 28.47z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M25.30 45.87L25.69 47.36L26.05 48.94L26.40 50.61L26.73 52.36L27.04 54.20L27.33 56.12L27.60 58.12L27.85 60.21L46.23 59.47L46.28 57.15L46.29 54.88L46.28 52.67L46.25 50.52L46.18 48.42L46.09 46.38L45.97 44.39L45.82 42.45z"
+            android:fillColor="@color/galepod_sock_stripe_on_card" />
+        <path
+            android:pathData="M27.85 60.21L28.07 62.37L28.27 64.62L28.45 66.94L28.61 69.34L28.74 71.82L28.85 74.38L28.94 77.01L29.01 79.71L44.99 80.29L45.23 77.46L45.45 74.70L45.64 72.01L45.81 69.38L45.95 66.81L46.07 64.30L46.16 61.86L46.23 59.47z"
+            android:fillColor="@color/galepod_signal" />
+        <path
+            android:pathData="M22.00 39.00L22.00 9.00"
+            android:strokeColor="@color/galepod_text"
+            android:strokeWidth="4.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

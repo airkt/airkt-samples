@@ -1,0 +1,8 @@
+{
+  "uniqueId": "org.jdom:jdom2",
+  "name": "JDOM",
+  "description": "Copyright (C) 2000-2012 Jason Hunter & Brett McLaughlin",
+  "website": "http://www.jdom.org",
+  "developers": [{ "name": "Jason Hunter" }, { "name": "Rolf Lear" }],
+  "licenses": ["JDOM"]
+}

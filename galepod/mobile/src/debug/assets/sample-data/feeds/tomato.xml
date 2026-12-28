@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Nobody’s Tomatoes</title>
+    <link>https://sample.invalid/tomato</link>
+    <description>Arguments from a shared garden.</description>
+    <language>en</language>
+    <itunes:author>Greta Mbeki</itunes:author>
+    <itunes:summary>Arguments from a shared garden.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/tomato.png"/>
+    <itunes:category text="Comedy"/>
+    <item>
+      <title>Whose compost is it?</title>
+      <guid isPermaLink="false">sample-tomato</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Greta Mbeki</itunes:author>
+      <itunes:duration>33:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/tomato.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2020 The Android Open Source Project
+  ~ Modified by AirKt for Galepod, 2026.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources>
+    <string name="app_name">Galepod</string>
+
+    <string name="retry_label">Retry</string>
+
+    <string name="your_podcasts">Your podcasts</string>
+    <string name="latest_episodes">Latest episodes</string>
+
+    <string name="discover_toolbar">Discover</string>
+    <string name="library_toolbar">Library</string>
+
+    <string name="updated_longer">Updated a while ago</string>
+    <plurals name="updated_weeks_ago">
+        <item quantity="one">Updated %d week ago</item>
+        <item quantity="other">Updated %d weeks ago</item>
+    </plurals>
+    <plurals name="updated_days_ago">
+        <item quantity="one">Updated yesterday</item>
+        <item quantity="other">Updated %d days ago</item>
+    </plurals>
+    <string name="updated_today">Updated today</string>
+
+    <string name="episode_minutes">%1$d min</string>
+    <string name="episode_minutes_left">%1$d min left</string>
+    <string name="episode_less_than_minute_left">Less than 1 min left</string>
+    <string name="episode_played">Played</string>
+    <string name="cd_action_and_length">%1$s, %2$s</string>
+    <plurals name="cd_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="cd_minutes_left">
+        <item quantity="one">%d minute left</item>
+        <item quantity="other">%d minutes left</item>
+    </plurals>
+    <string name="cd_less_than_minute_left">less than 1 minute left</string>
+    <string name="cd_play_again">Play again, played</string>
+    <string name="cd_playing_now">Playing now</string>
+    <string name="cd_paused">Paused</string>
+    <string name="cd_close_player">Close player</string>
+    <string name="cd_follow_podcast">Follow %1$s</string>
+    <string name="cd_unfollow_podcast">Unfollow %1$s</string>
+    <string name="mark_as_played">Mark as played</string>
+    <string name="mark_as_unplayed">Mark as unplayed</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="skip_silence_subtitle">Shorten silent pauses in speech</string>
+    <string name="speed_saved_for_podcast">Saved for %1$s</string>
+
+    <string name="cd_settings">Settings and app info</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_forward10">Forward 10 seconds</string>
+    <string name="cd_more">More</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_replay10">Replay 10 seconds</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_remove_from_queue">Remove from queue</string>
+    <string name="cd_toggle_notifications">Toggle notifications</string>
+    <string name="search_empty_prompt">Search podcasts and episodes</string>
+    <string name="search_no_results">No results found for “%1$s”</string>
+    <string name="search_section_podcasts">Podcasts</string>
+    <string name="search_section_episodes">Episodes</string>
+    <string name="add_to_queue">Add to queue</string>
+    <string name="open_player">Open player</string>
+    <string name="player_position">%1$s of %2$s</string>
+    <string name="show_notes">Notes</string>
+    <string name="now_playing_banner">Playing: %1$s</string>
+    <string name="offline_empty_title">No podcasts loaded</string>
+    <string name="offline_empty_message">Check your internet connection and tap Retry.</string>
+    <string name="podcast_pane_empty_title">Pick a podcast</string>
+    <string name="podcast_pane_empty_message">Its episodes will open here.</string>
+    <string name="share_episode">Share episode</string>
+    <string name="share_episode_chooser">Share episode</string>
+    <string name="view_queue">Up next</string>
+    <string name="queue_title">Up next (%1$d)</string>
+    <string name="queue_empty_title">Your queue is empty</string>
+    <string name="queue_empty_message">Tap the queue icon on any episode to listen next.</string>
+    <string name="clear">Clear</string>
+    <string name="clear_queue">Clear queue</string>
+    <string name="playback_error">This episode couldn\'t be played. Check your connection and try again.</string>
+    <string name="playback_service_error">Playback couldn\'t start. Close Galepod and open it again.</string>
+    <string name="no_audio_address">This episode has no audio address</string>
+    <string name="playback_speed">Playback speed</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_timer_off">Off</string>
+    <string name="sleep_timer_minutes">%1$d min</string>
+    <string name="notifications_enabled">Notifications enabled for this podcast</string>
+    <string name="notifications_disabled">Notifications disabled</string>
+    <string name="refresh_feeds">Refresh podcast feeds</string>
+    <string name="refresh_error_banner">Could not refresh feeds. Showing cached episodes.</string>
+    <string name="profile_subtitle">Podcasts, by lscythe</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_followed_label">Followed</string>
+    <string name="profile_queue_label">In queue</string>
+    <string name="profile_sleep_label">Sleep timer</string>
+    <string name="open_source_licenses">Open-source licenses</string>
+    <string name="open_source_licenses_body">Galepod is licensed under the Apache License, Version 2.0.\n\nIncludes code derived from Jetcaster (android/compose-samples), Copyright The Android Open Source Project, licensed under the Apache License, Version 2.0.\n\nThe font Archivo is licensed under the SIL Open Font License 1.1.</string>
+    <string name="all_libraries">All libraries</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="no_browser">No browser found. The address is %1$s</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="ok">OK</string>
+    <string name="cd_skip_next">Skip next</string>
+    <string name="cd_skip_previous">Skip previous</string>
+    <string name="episode_added_to_your_queue">Episode added to your queue</string>
+    <string name="follow">Follow</string>
+    <string name="following">Following</string>
+    <string name="see_more">See more</string>
+  <string name="search_for_a_podcast">Search for a podcast</string>
+  <string name="an_error_has_occurred">An error has occurred.</string>
+
+</resources>

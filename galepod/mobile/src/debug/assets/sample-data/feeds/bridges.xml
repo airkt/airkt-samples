@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Eleven Small Bridges</title>
+    <link>https://sample.invalid/bridges</link>
+    <description>Letters, and the people they were meant for.</description>
+    <language>en</language>
+    <itunes:author>Aiko Marsh</itunes:author>
+    <itunes:summary>Letters, and the people they were meant for.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/bridges.png"/>
+    <itunes:category text="Society &amp; Culture"/>
+    <item>
+      <title>A letter in the wrong language</title>
+      <guid isPermaLink="false">sample-bridges</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Aiko Marsh</itunes:author>
+      <itunes:duration>47:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/bridges.flac" length="0" type="audio/flac"/>
+    </item>
+    <item>
+      <title>Deep breath, then open the letter</title>
+      <guid isPermaLink="false">sample-bridges2</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Aiko Marsh</itunes:author>
+      <itunes:duration>39:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/bridges2.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

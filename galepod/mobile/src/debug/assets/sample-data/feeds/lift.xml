@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Slow Lift</title>
+    <link>https://sample.invalid/lift</link>
+    <description>Conversations between floors.</description>
+    <language>en</language>
+    <itunes:author>Dario Penn</itunes:author>
+    <itunes:summary>Conversations between floors.</itunes:summary>
+    <itunes:image href="file:///android_asset/sample-data/covers/lift.png"/>
+    <itunes:category text="Comedy"/>
+    <itunes:category text="Technology"/>
+    <item>
+      <title>Stuck between four and five</title>
+      <guid isPermaLink="false">sample-lift</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
+      <itunes:author>Dario Penn</itunes:author>
+      <itunes:duration>26:00</itunes:duration>
+      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
+      <enclosure url="asset:///sample-data/audio/lift.flac" length="0" type="audio/flac"/>
+    </item>
+  </channel>
+</rss>

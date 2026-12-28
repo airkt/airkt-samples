@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Light theme colors. Same names in values and values-night. -->
+<resources>
+    <color name="galepod_ground">#DDEEFA</color>
+    <color name="galepod_card">#FFFFFF</color>
+    <color name="galepod_fill">#C0DDF2</color>
+    <color name="galepod_line">#5486AA</color>
+    <color name="galepod_text">#0C2133</color>
+    <color name="galepod_text_quiet">#3D5A73</color>
+    <color name="galepod_sky">#93CFF5</color>
+    <color name="galepod_sky_fill">#C3E4FA</color>
+    <color name="galepod_text_quiet_on_sky">#1D4260</color>
+    <color name="galepod_signal">#FF6F21</color>
+    <color name="galepod_on_signal">#0C2133</color>
+    <color name="galepod_signal_text">#A33900</color>
+    <color name="galepod_bar_stripe">#FFFFFF</color>
+    <color name="galepod_bar_loaded">#3C89C2</color>
+    <color name="galepod_bar_loaded_alt">#4A96CD</color>
+    <color name="galepod_bar_rest">#62ABDD</color>
+    <color name="galepod_bar_rest_alt">#70B6E5</color>
+    <color name="galepod_error">#FFD5C6</color>
+    <color name="galepod_on_error">#681C00</color>
+    <color name="galepod_scrim">#800C2133</color>
+    <color name="galepod_menu">#FFFFFF</color>
+    <color name="galepod_skeleton">#C0DDF2</color>
+    <color name="galepod_text_quiet_on_fill">#3D5A73</color>
+    <color name="galepod_sock_stripe">#FFFFFF</color>
+    <color name="galepod_sock_stripe_on_card">#93CFF5</color>
+    <color name="galepod_sock_stripe_small">#A33900</color>
+    <color name="galepod_sock_stripe_on_text">#FFFFFF</color>
+    <!-- The same in both themes -->
+    <color name="galepod_splash">#7CC4F4</color>
+</resources>

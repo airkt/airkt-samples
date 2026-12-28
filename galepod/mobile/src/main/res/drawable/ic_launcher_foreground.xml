@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 AirKt
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<!-- Galepod. Adaptive icon foreground: the flying windsock. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M37 28V112"
+        android:strokeColor="#0C2133"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M37 39h6M37 53h6"
+        android:strokeColor="#0C2133"
+        android:strokeWidth="2.8" />
+    <path
+        android:pathData="M43.50 60.00L44.42 59.82L45.35 59.64L46.28 59.47L47.21 59.30L48.14 59.15L49.07 59.00L50.01 58.85L50.95 58.72L52.41 33.76L51.31 33.51L50.21 33.27L49.10 33.04L47.98 32.82L46.87 32.60L45.75 32.39L44.63 32.19L43.50 32.00z"
+        android:fillColor="#FF6F21" />
+    <path
+        android:pathData="M50.95 58.72L51.89 58.59L52.83 58.47L53.77 58.35L54.72 58.24L55.67 58.14L56.62 58.05L57.57 57.96L58.53 57.88L61.11 36.04L60.04 35.72L58.96 35.42L57.88 35.12L56.79 34.84L55.70 34.56L54.61 34.28L53.51 34.02L52.41 33.76z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M58.53 57.88L59.49 57.81L60.45 57.75L61.41 57.69L62.37 57.64L63.34 57.60L64.31 57.56L65.28 57.53L66.25 57.51L69.59 38.81L68.54 38.43L67.49 38.07L66.43 37.71L65.38 37.36L64.32 37.02L63.25 36.68L62.18 36.36L61.11 36.04z"
+        android:fillColor="#FF6F21" />
+    <path
+        android:pathData="M66.25 57.51L67.23 57.50L68.21 57.49L69.19 57.50L70.17 57.51L71.15 57.52L72.14 57.55L73.13 57.58L74.12 57.62L77.84 42.06L76.82 41.63L75.80 41.20L74.77 40.78L73.74 40.37L72.71 39.97L71.67 39.58L70.63 39.19L69.59 38.81z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M74.12 57.62L75.12 57.67L76.11 57.73L77.11 57.79L78.11 57.86L79.11 57.94L80.12 58.03L81.12 58.12L82.13 58.23L85.87 45.77L84.88 45.28L83.88 44.80L82.88 44.33L81.88 43.86L80.88 43.40L79.87 42.94L78.85 42.50L77.84 42.06z"
+        android:fillColor="#FF6F21" />
+    <path
+        android:pathData="M43.500 31v30"
+        android:strokeColor="#0C2133"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
