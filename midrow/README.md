@@ -4,6 +4,12 @@ Midrow is a movie and TV show app for Android: browse what is coming up and what
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
+| Home | Details | Search | Wishlist |
+| --- | --- | --- | --- |
+| <img src="assets/home.png" alt="Midrow's home page with upcoming movies" width="200"> | <img src="assets/details.png" alt="The details of a movie, with a button to add it to the wishlist" width="200"> | <img src="assets/search.png" alt="The search page with movies to discover" width="200"> | <img src="assets/wishlist.png" alt="The wishlist with three saved movies" width="200"> |
+
+The movies in the pictures are invented sample data.
+
 ## Build
 
 You need [mise](https://mise.jdx.dev), which installs JDK 21, and the Android SDK.
