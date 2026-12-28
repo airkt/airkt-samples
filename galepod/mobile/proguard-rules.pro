@@ -23,11 +23,9 @@
 # Repackage classes into the top-level.
 -repackageclasses
 
-# Rome reflectively loads classes referenced in com/rometools/rome/rome.properties.
--adaptresourcefilecontents com/rometools/rome/rome.properties
--keep class * implements com.rometools.rome.feed.synd.Converter
--keep class * implements com.rometools.rome.io.ModuleParser
--keep class * implements com.rometools.rome.io.WireFeedParser
+# Rome loads its parsers by name from rome.properties, and copies feeds and their modules through constructors and
+# getters that it looks up at run time. Without this, feeds fail to load in the release build only.
+-keep class com.rometools.** { *; }
 
 # Disable warnings for missing classes from OkHttp.
 -dontwarn org.conscrypt.ConscryptHostnameVerifier
