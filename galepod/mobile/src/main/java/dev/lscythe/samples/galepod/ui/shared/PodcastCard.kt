@@ -65,7 +65,7 @@ fun PodcastCard(
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
-            .width(width)
+            .width(if (isLargeText()) width * 1.5f else width)
             .focusRing(cardShape)
             .clip(cardShape)
             .clickable(onClick = onClick),
@@ -84,7 +84,7 @@ fun PodcastCard(
                     text = podcast.title,
                     style = GalepodType.cardTitle,
                     color = colors.text,
-                    maxLines = 2,
+                    maxLines = linesUnlessLargeText(2),
                     overflow = TextOverflow.Ellipsis,
                 )
                 podcast.lastEpisodeDate?.takeIf { showsLastUpdate }?.let {
@@ -92,7 +92,7 @@ fun PodcastCard(
                         text = lastUpdated(it),
                         style = GalepodType.caption,
                         color = colors.textQuiet,
-                        maxLines = 2,
+                        maxLines = linesUnlessLargeText(2),
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

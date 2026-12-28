@@ -76,6 +76,7 @@ import dev.lscythe.samples.galepod.ui.shared.SearchField
 import dev.lscythe.samples.galepod.ui.shared.SectionTitle
 import dev.lscythe.samples.galepod.ui.shared.Spinner
 import dev.lscythe.samples.galepod.ui.shared.focusRing
+import dev.lscythe.samples.galepod.ui.shared.linesUnlessLargeText
 import dev.lscythe.samples.galepod.ui.shared.pressable
 import dev.lscythe.samples.galepod.util.pageInsets
 
@@ -218,7 +219,7 @@ private fun SearchRow(imageUrl: String, title: String, detail: String, onClick: 
             Text(
                 text = title,
                 style = GalepodType.searchTitle,
-                maxLines = 2,
+                maxLines = linesUnlessLargeText(2),
                 overflow = TextOverflow.Ellipsis,
             )
             if (detail.isNotBlank()) {
@@ -226,7 +227,7 @@ private fun SearchRow(imageUrl: String, title: String, detail: String, onClick: 
                     text = detail,
                     style = GalepodType.caption,
                     color = GalepodTheme.colors.textQuiet,
-                    maxLines = 1,
+                    maxLines = linesUnlessLargeText(1),
                     overflow = TextOverflow.Ellipsis,
                 )
             }

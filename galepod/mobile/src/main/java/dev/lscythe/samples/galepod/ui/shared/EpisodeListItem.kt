@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -155,14 +156,14 @@ private fun EpisodeHeading(episode: EpisodeInfo, podcastTitle: String?, state: E
                 text = listOfNotNull(episodeDate(episode.published), podcastTitle).joinToString(" · "),
                 style = GalepodType.caption,
                 color = colors.textQuiet,
-                maxLines = 1,
+                maxLines = linesUnlessLargeText(1),
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = episode.title,
                 style = GalepodType.episodeTitle,
                 color = if (state.status == EpisodeRowStatus.Played) colors.textQuiet else colors.text,
-                maxLines = 2,
+                maxLines = linesUnlessLargeText(2),
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -198,17 +199,19 @@ private fun EpisodeButtons(
     ) {
         PlayPill(state = state, onClick = { onPlayClick(playerEpisode()) })
         // Lines the drawing of the last icon up with the edge of the row, not its touch area.
-        Row(modifier = Modifier.offset(x = 10.dp)) {
+        Row(modifier = Modifier.offset(x = 12.dp)) {
             RoundIconButton(
                 icon = R.drawable.ic_playlist_add,
                 label = stringResource(R.string.add_to_queue),
                 onClick = { onQueueEpisode(playerEpisode()) },
+                modifier = Modifier.width(48.dp),
             )
             Box {
                 RoundIconButton(
                     icon = R.drawable.ic_more_vert,
                     label = stringResource(R.string.cd_more),
                     onClick = { isMenuOpen = true },
+                    modifier = Modifier.width(48.dp),
                 )
                 GalepodMenu(expanded = isMenuOpen, onDismissRequest = { isMenuOpen = false }) {
                     GalepodMenuItem(R.drawable.ic_playlist_add, stringResource(R.string.add_to_queue)) {

@@ -25,6 +25,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -85,7 +86,11 @@ fun AppSettingsBottomSheet(
                 .verticalScroll(rememberScrollState()),
         ) {
             AppHeader()
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                maxItemsInEachRow = if (isLargeText()) 2 else 3,
+            ) {
                 StatTile(subscribedCount.toString(), stringResource(R.string.profile_followed_label), Modifier.weight(1f))
                 StatTile(queueCount.toString(), stringResource(R.string.profile_queue_label), Modifier.weight(1f))
                 StatTile(

@@ -54,6 +54,7 @@ import dev.lscythe.samples.galepod.ui.shared.GalepodSheet
 import dev.lscythe.samples.galepod.ui.shared.QueueBottomSheet
 import dev.lscythe.samples.galepod.ui.shared.SheetTitle
 import dev.lscythe.samples.galepod.ui.shared.SkipSilenceRow
+import dev.lscythe.samples.galepod.ui.shared.linesUnlessLargeText
 import dev.lscythe.samples.galepod.ui.shared.pressable
 import java.time.Duration
 import java.time.format.DateTimeFormatter
@@ -201,7 +202,7 @@ private fun NotesSheet(episode: PlayerEpisode, onDismiss: () -> Unit) {
                 text = episode.title,
                 style = GalepodType.sheetTitle,
                 color = colors.text,
-                maxLines = 2,
+                maxLines = linesUnlessLargeText(2),
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics { heading() },
             )

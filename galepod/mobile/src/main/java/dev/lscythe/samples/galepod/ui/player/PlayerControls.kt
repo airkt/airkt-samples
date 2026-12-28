@@ -22,6 +22,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -64,6 +65,7 @@ import dev.lscythe.samples.galepod.ui.shared.RoundIconButton
 import dev.lscythe.samples.galepod.ui.shared.SockBar
 import dev.lscythe.samples.galepod.ui.shared.SockSize
 import dev.lscythe.samples.galepod.ui.shared.Spinner
+import dev.lscythe.samples.galepod.ui.shared.isLargeText
 import dev.lscythe.samples.galepod.ui.shared.pressable
 import java.time.Duration
 
@@ -313,8 +315,10 @@ internal fun PlayerTools(
     val speed = playerState.playbackSpeed.toMillis() / 1000f
     val sleepTimer = stringResource(R.string.sleep_timer)
     val timeLeft = playerState.sleepTimerRemaining?.takeIf { it > Duration.ZERO }?.formatString()
-    Row(
+    FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        maxItemsInEachRow = if (isLargeText()) 2 else 4,
         modifier = modifier.fillMaxWidth(),
     ) {
         PlayerTool(

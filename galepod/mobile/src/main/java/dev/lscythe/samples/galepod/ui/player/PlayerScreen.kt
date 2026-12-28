@@ -93,6 +93,7 @@ import dev.lscythe.samples.galepod.ui.shared.PLAYER_CONTAINER_SHARED_KEY
 import dev.lscythe.samples.galepod.ui.shared.SockSize
 import dev.lscythe.samples.galepod.ui.shared.Spinner
 import dev.lscythe.samples.galepod.ui.shared.episodeArtworkSharedKey
+import dev.lscythe.samples.galepod.ui.shared.linesUnlessLargeText
 import dev.lscythe.samples.galepod.ui.tooling.DevicePreviews
 import dev.lscythe.samples.galepod.util.isBookPosture
 import dev.lscythe.samples.galepod.util.isSeparatingPosture
@@ -494,14 +495,14 @@ private fun EpisodeHeading(episode: PlayerEpisode, dimensions: PlayerDimensions)
             text = episode.podcastName,
             style = dimensions.nameStyle,
             color = GalepodTheme.colors.textQuietOnSky,
-            maxLines = 1,
+            maxLines = linesUnlessLargeText(1),
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = episode.title,
             style = dimensions.titleStyle,
             color = GalepodTheme.colors.text,
-            maxLines = 3,
+            maxLines = linesUnlessLargeText(3),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { heading() },
         )

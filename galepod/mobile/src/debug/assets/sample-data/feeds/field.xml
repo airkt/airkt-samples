@@ -24,7 +24,6 @@
       <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
       <itunes:author>Ona Lindqvist</itunes:author>
       <itunes:duration>49:00</itunes:duration>
-      <description>&lt;p&gt;An invented episode for screenshots.&lt;/p&gt;</description>
       <enclosure url="asset:///sample-data/audio/field2.flac" length="0" type="audio/flac"/>
     </item>
   </channel>

@@ -114,14 +114,14 @@ private fun QueueRow(position: Int, episode: PlayerEpisode, onPlay: () -> Unit, 
                 text = episode.title,
                 style = GalepodType.cardTitle,
                 color = colors.text,
-                maxLines = 1,
+                maxLines = linesUnlessLargeText(1),
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = episode.podcastName,
                 style = GalepodType.caption,
                 color = colors.textQuiet,
-                maxLines = 1,
+                maxLines = linesUnlessLargeText(1),
                 overflow = TextOverflow.Ellipsis,
             )
         }
