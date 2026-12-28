@@ -28,18 +28,23 @@ internal val PodcastFeedUrls = listOf(
     "https://www.omnycontent.com/d/playlist/aaea4e69-af51-495e-afc9-a9760146922b/" +
         "dc5b55ca-5f00-4063-b47f-ab870163d2b7/ca63aa52-ef7b-43ee-8ba5-ab8701645231/podcast.rss", // No Stupid Questions
     "https://audioboom.com/channels/2399216.rss", // No Such Thing As A Fish
-    "https://fragmentedpodcast.com/feed/", // Fragmented
     "https://feeds.megaphone.fm/replyall", // Reply All
     "https://feeds.thisamericanlife.org/talpodcast", // This American Life
     "https://feeds.npr.org/510289/podcast.xml", // Planet Money
     "https://feeds.99percentinvisible.org/99percentinvisible", // 99% Invisible
-    "https://www.howstuffworks.com/podcasts/stuff-you-should-know.rss", // Stuff You Should Know
     "https://www.thenakedscientists.com/naked_scientists_podcast.xml", // The Naked Scientists
     "https://rss.art19.com/the-daily", // The Daily
     "https://rss.art19.com/lisk", // LISK: Long Island Serial Killer
-    "https://omny.fm/shows/silence-is-not-an-option/playlists/podcast.rss", // Silence Is Not an Option
     "https://audioboom.com/channels/5025217.rss", // Bare With Us
-    "https://feeds.simplecast.com/7PvD7RPL", // no longer answers, name unknown
-    "https://feeds.buzzsprout.com/1006078.rss", // Food, But We Digress...
-    "https://feeds.megaphone.fm/HSW9992617712", // no longer answers, name unknown
+    "https://feeds.megaphone.fm/nationalaeronauticsandspaceadministration8162188566", // NASA's Curious Universe
+    "https://feeds.megaphone.fm/nationalaeronauticsandspaceadministration1776343825", // Houston We Have a Podcast
+    "https://feeds.megaphone.fm/sciencevs", // Science Vs
+    "https://feeds.simplecast.com/kwWc0lhf", // Hidden Brain
+    "https://feeds.megaphone.fm/GLT4787413333", // The Rest Is History
+    "https://feeds.npr.org/510318/podcast.xml", // Up First
+    "https://feeds.npr.org/510325/podcast.xml", // The Indicator
+    "https://feeds.npr.org/344098539/podcast.xml", // Wait Wait... Don't Tell Me!
+    "https://feeds.simplecast.com/hNaFxXpO", // SmartLess
+    "https://podcast.darknetdiaries.com/", // Darknet Diaries
+    "https://anchor.fm/s/fdcf2fa8/podcast/rss", // Talking Kotlin
 )
